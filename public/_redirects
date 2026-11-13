@@ -1,0 +1,11 @@
+# Redirecionamentos permanentes. Formato: origem destino status
+
+# Nomes de seção em inglês ou no singular
+/cards/*        /cartas/:splat        301
+/carta/*        /cartas/:splat        301
+/equipment/*    /equipamentos/:splat  301
+/sets/*         /equipamentos/sets/:splat 301
+/runes/*        /runas/:splat         301
+/items/*        /itens/:splat         301
+/guides/*       /guias/:splat         301
+/codigos/       /guias/codigos/       301
