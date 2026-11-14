@@ -1,5 +1,6 @@
 import { PageHeader } from "@/components/layout/page-header";
 import { Topbar } from "@/components/layout/topbar";
+import { Callout } from "@/components/wiki/callout";
 import { CardsTable, type CardRow } from "@/components/wiki/cards-table";
 import { UNOBTAINABLE_LABEL } from "@/components/wiki/obtention";
 import { pageMetadata } from "@/lib/metadata";
@@ -41,9 +42,17 @@ export default async function CardsPage() {
       <PageHeader
         title="Cartas"
         icon="cartas"
-        lede="Personagens da equipe, com classe, status e jutsus. Escolha a estrela dos status (“Máx.” mostra cada carta na maior estrela registrada), some o adicional do conjunto e marque até 4 cartas no botão + para compará-las lado a lado."
+        kind="Catálogo"
+        lede="Todos os personagens do jogo, com classe, força e jutsus. Busque pelo nome, filtre por raridade ou classe e toque em uma carta para ver tudo sobre ela."
         mock={cards.some((card) => card.mock)}
       />
+      <Callout title="Dica: compare cartas lado a lado" tone="tip" className="mb-8">
+        <p>
+          Toque no botão <strong className="font-semibold text-foreground">+</strong> ao lado de até 4 cartas
+          e depois em <strong className="font-semibold text-foreground">Comparar</strong>. Os botões com{" "}
+          <strong className="font-semibold text-foreground">?</strong> explicam cada opção da lista.
+        </p>
+      </Callout>
       <CardsTable data={rows} />
     </>
   );

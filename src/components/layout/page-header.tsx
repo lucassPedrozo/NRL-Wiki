@@ -1,3 +1,4 @@
+import { CalendarCheck } from "lucide-react";
 import type { ReactNode } from "react";
 import { IconTile } from "@/components/wiki/icon-tile";
 import { MockBadge } from "@/components/wiki/mock-badge";
@@ -17,7 +18,7 @@ const KIND_ICONS: Record<string, string> = {
 
 interface PageHeaderProps {
   title: string;
-  /** Tipo do verbete ("Carta", "Guia"...). Define o ícone padrão; o texto fica só para leitores de tela. */
+  /** Tipo do verbete ("Carta", "Guia"...). Aparece acima do título e define o ícone padrão. */
   kind?: string;
   /** Ícone da seção. Sem ele, usa o ícone do `kind`. */
   icon?: string;
@@ -33,19 +34,20 @@ export function PageHeader({ title, kind, icon, lede, mock, updatedAt, children 
   return (
     <header className="mb-10">
       <div className="flex items-center gap-4">
-        {iconKey && <IconTile name={iconKey} />}
-        <h1 className="min-w-0 text-2xl @3xl/main:text-3xl">
-          {kind && <span className="sr-only">{kind}: </span>}
-          {title}
-        </h1>
+        {iconKey && <IconTile name={iconKey} size="lg" />}
+        <div className="min-w-0">
+          {kind && <p className="eyebrow mb-1">{kind}</p>}
+          <h1 className="text-2xl @3xl/main:text-3xl">{title}</h1>
+        </div>
       </div>
-      {lede && <p className="mt-4 max-w-[68ch] text-md text-muted-foreground">{lede}</p>}
+      {lede && <p className="mt-4 max-w-[68ch] text-md leading-relaxed text-muted-foreground">{lede}</p>}
       {(mock || updatedAt || children) && (
-        <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-muted-foreground">
+        <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-2 text-xs text-muted-foreground">
           {children}
           {mock && <MockBadge />}
           {updatedAt && (
-            <span>
+            <span className="inline-flex items-center gap-1.5">
+              <CalendarCheck className="size-3.5" aria-hidden />
               Revisado em <time dateTime={updatedAt}>{formatDate(updatedAt)}</time>
             </span>
           )}

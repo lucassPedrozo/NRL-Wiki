@@ -2,6 +2,8 @@
 {
   "name": "nrl-wiki",
   "compatibility_date": "2026-11-01",
+  // Domínio customizado: no deploy a Cloudflare cria o registro DNS e o certificado.
+  "routes": [{ "pattern": "nrl-wiki.pedrozo.dev.br", "custom_domain": true }],
   "assets": {
     "directory": "./out",
     "html_handling": "auto-trailing-slash",

@@ -53,7 +53,7 @@ export function NavMain({ label, items }: { label: string; items: NavLink[] }) {
                         <span className="sr-only">Mostrar itens de {item.title}</span>
                       </SidebarMenuAction>
                     </CollapsibleTrigger>
-                    <CollapsibleContent>
+                    <CollapsibleContent className="collapsible-content">
                       <SidebarMenuSub>
                         {item.items.map((sub) => (
                           <SidebarMenuSubItem key={sub.href}>

@@ -14,10 +14,7 @@ export const DialogDescription = DialogPrimitive.Description;
 function DialogOverlay({ className, ...props }: ComponentProps<typeof DialogPrimitive.Overlay>) {
   return (
     <DialogPrimitive.Overlay
-      className={cn(
-        "fixed inset-0 z-50 bg-black/55 transition-opacity duration-180 data-[state=closed]:opacity-0",
-        className,
-      )}
+      className={cn("fade-overlay fixed inset-0 z-50 bg-black/55 backdrop-blur-[2px]", className)}
       {...props}
     />
   );
@@ -36,8 +33,9 @@ export function DialogContent({
       <DialogPrimitive.Content
         className={cn(
           "fixed z-50 border-border bg-background text-foreground shadow-[var(--shadow-popover)] outline-none",
+          // Centralizado com margem automática (sem translate), para a animação de escala não brigar com a posição.
           side === "center" &&
-            "top-[12vh] left-1/2 w-[calc(100%-2rem)] max-w-xl -translate-x-1/2 rounded border",
+            "pop-in inset-x-0 top-[12vh] mx-auto w-[calc(100%-2rem)] max-w-xl origin-top rounded-xl border",
           side === "left" && "inset-y-0 left-0 flex w-[min(20rem,86vw)] flex-col border-r",
           className,
         )}

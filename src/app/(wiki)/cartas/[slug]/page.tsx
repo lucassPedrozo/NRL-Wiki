@@ -65,7 +65,11 @@ export default async function CardPage({ params }: Props) {
               mock={card.mock}
               updatedAt={card.updatedAt}
             />
-            <Section title="Status" className="mb-12">
+            <Section
+              title="Status"
+              className="mb-12"
+              description="A força da carta em cada estrela. Escolha a estrela para ver a arte e os números dela."
+            >
               <CardStats name={card.name} levels={card.levels} setBonuses={card.setBonuses} />
               <p className="mt-3 max-w-[68ch] text-sm text-muted-foreground">
                 Valores do nível 1 de cada estrela, como o Atlas do jogo exibe. A coluna “Sem rótulo” é um
@@ -77,13 +81,13 @@ export default async function CardPage({ params }: Props) {
         title={card.name}
         facts={
           <>
-            <InfoboxRow label="Classe">
+            <InfoboxRow label="Classe" hint="classe">
               <ClassBadge value={card.class} />
             </InfoboxRow>
-            <InfoboxRow label="Raridade inicial">
+            <InfoboxRow label="Raridade inicial" hint="raridade-inicial">
               <RarityStars stars={card.stars} />
             </InfoboxRow>
-            <InfoboxRow label="Estrela máxima">
+            <InfoboxRow label="Estrela máxima" hint="estrela-maxima">
               <RarityBadge stars={card.maxStars} />
             </InfoboxRow>
             <InfoboxRow label="Obtenção">
@@ -94,11 +98,15 @@ export default async function CardPage({ params }: Props) {
           </>
         }
       >
-        <Section title="Habilidades">
+        <Section title="Habilidades" hint="jutsu" description="Os jutsus que esta carta usa na batalha.">
           <JutsuList jutsus={card.jutsus} />
         </Section>
 
-        <Section title="Adicional do conjunto">
+        <Section
+          title="Adicional do conjunto"
+          hint="adicional-conjunto"
+          description="Bônus extra que a carta ganha nos estágios finais da evolução."
+        >
           {card.setBonuses.length === 0 ? (
             <p className="text-muted-foreground">Nenhum adicional registrado.</p>
           ) : (
@@ -130,7 +138,11 @@ export default async function CardPage({ params }: Props) {
           )}
         </Section>
 
-        <Section title="Caminho de melhoria">
+        <Section
+          title="Caminho de melhoria"
+          hint="reforco"
+          description="O que cada etapa de evolução consome, da estrela inicial até 6★."
+        >
           <UpgradePath steps={steps} cardName={card.name} />
           <p className="mt-3 max-w-[68ch] text-sm text-muted-foreground">
             A progressão é a mesma para todas as cartas. Veja o{" "}
@@ -142,7 +154,7 @@ export default async function CardPage({ params }: Props) {
         </Section>
 
         {recommended.length > 0 && (
-          <Section title="Equipamentos recomendados">
+          <Section title="Equipamentos recomendados" hint="equipamento">
             <Table>
               <TableHeader>
                 <TableRow className="hover:bg-transparent">

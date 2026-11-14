@@ -21,8 +21,9 @@ import {
   LayoutGrid,
   Rows3,
   Search,
+  SearchX,
 } from "lucide-react";
-import { type ReactNode, useState } from "react";
+import { type ReactNode, useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
@@ -88,6 +89,12 @@ export function DataTable<T>({
   const [globalFilter, setGlobalFilter] = useState("");
   const [view, setView] = useState<View>("tabela");
 
+  // Em telas de celular, listas com galeria abrem nela: os cartões são mais fáceis de ler que a tabela.
+  useEffect(() => {
+    if (renderGrid && window.matchMedia("(max-width: 639px)").matches) setView("galeria");
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   // TanStack Table não é compatível com a memoização automática; o componente não usa React Compiler.
   // eslint-disable-next-line react-hooks/incompatible-library
   const table = useReactTable({
@@ -111,10 +118,29 @@ export function DataTable<T>({
   const rows = table.getRowModel().rows;
   const pageCount = table.getPageCount();
   const { pageIndex } = table.getState().pagination;
+  const filtered = globalFilter !== "" || columnFilters.length > 0;
   const empty = (
-    <p className="rounded-lg border border-dashed border-border py-10 text-center text-sm text-muted-foreground">
-      Nenhum resultado com os filtros atuais.
-    </p>
+    <div className="flex animate-fade-in flex-col items-center gap-3 rounded-xl border border-dashed border-border-strong px-4 py-12 text-center">
+      <SearchX className="size-6 text-muted-foreground" aria-hidden />
+      <div>
+        <p className="font-medium">Nenhum resultado encontrado</p>
+        <p className="mt-1 text-sm text-muted-foreground">
+          Confira a grafia da busca ou desmarque algum filtro para ver mais resultados.
+        </p>
+      </div>
+      {filtered && (
+        <Button
+          variant="outline"
+          size="sm"
+          onClick={() => {
+            setGlobalFilter("");
+            table.resetColumnFilters();
+          }}
+        >
+          Limpar busca e filtros
+        </Button>
+      )}
+    </div>
   );
 
   return (

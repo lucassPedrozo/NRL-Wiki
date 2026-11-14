@@ -1,17 +1,24 @@
 import Link from "next/link";
-import { Topbar } from "@/components/layout/topbar";
+import type { CSSProperties } from "react";
 import { PageHeader } from "@/components/layout/page-header";
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import { Topbar } from "@/components/layout/topbar";
 import { Pending } from "@/components/wiki/pending";
 import { ITEM_CATEGORY_LABELS } from "@/lib/format";
 import { pageMetadata } from "@/lib/metadata";
 import { getItems } from "@/lib/repository";
+import type { ItemCategory } from "@/types/wiki";
 
 export const metadata = pageMetadata({
   title: "Itens",
   description: "Materiais, moedas e consumíveis de Ninja Return Legends: para que servem e como obter.",
   path: "/itens/",
 });
+
+const CATEGORY_STYLES: Record<ItemCategory, string> = {
+  material: "border-r3/50 text-r3",
+  moeda: "border-r6/50 text-r6",
+  consumivel: "border-stat-hp/50 text-stat-hp",
+};
 
 export default async function ItemsPage() {
   const items = await getItems();
@@ -21,36 +28,40 @@ export default async function ItemsPage() {
       <PageHeader
         title="Itens"
         icon="itens"
-        lede="Materiais, moedas e consumíveis usados na progressão. As fontes e taxas de obtenção ainda estão em confirmação."
+        kind="Catálogo"
+        lede="Materiais, moedas e consumíveis usados para evoluir cartas e avançar no jogo. Cada item mostra para que serve e onde conseguir."
         mock={items.some((item) => item.mock)}
       />
-      <Table aria-label="Lista de itens">
-        <TableHeader>
-          <TableRow className="hover:bg-transparent">
-            <TableHead>Item</TableHead>
-            <TableHead>Categoria</TableHead>
-            <TableHead>Uso</TableHead>
-            <TableHead>Obtenção</TableHead>
-          </TableRow>
-        </TableHeader>
-        <TableBody>
-          {items.map((item) => (
-            <TableRow key={item.slug}>
-              <TableCell>
-                <Link
-                  href={`/itens/${item.slug}/`}
-                  className="font-medium whitespace-nowrap hover:text-primary hover:underline"
+      <ul className="stagger grid gap-3 @3xl/main:grid-cols-2">
+        {items.map((item, index) => (
+          <li key={item.slug} style={{ "--i": index } as CSSProperties}>
+            <article className="lift group relative flex h-full flex-col gap-3 rounded-xl border border-border bg-card p-4">
+              <div className="flex items-start justify-between gap-3">
+                <h2 className="font-sans text-base font-semibold">
+                  <Link
+                    href={`/itens/${item.slug}/`}
+                    className="transition-colors group-hover:text-primary after:absolute after:inset-0 after:rounded-xl"
+                  >
+                    {item.name}
+                  </Link>
+                </h2>
+                <span
+                  className={`inline-flex h-5 shrink-0 items-center rounded-full border px-2 text-xs font-medium ${CATEGORY_STYLES[item.category]}`}
                 >
-                  {item.name}
-                </Link>
-              </TableCell>
-              <TableCell className="whitespace-nowrap">{ITEM_CATEGORY_LABELS[item.category]}</TableCell>
-              <TableCell>{item.usedFor}</TableCell>
-              <TableCell>{item.source ?? <Pending />}</TableCell>
-            </TableRow>
-          ))}
-        </TableBody>
-      </Table>
+                  {ITEM_CATEGORY_LABELS[item.category]}
+                </span>
+              </div>
+              <dl className="grid gap-x-4 gap-y-1.5 text-sm @xl/main:grid-cols-[6.5rem_minmax(0,1fr)]">
+                <dt className="text-muted-foreground">Para que serve</dt>
+                <dd>{item.usedFor}</dd>
+                <dt className="text-muted-foreground">Onde obter</dt>
+                {/* O selo "a confirmar" é um link próprio, acima do link do cartão. */}
+                <dd className="relative z-10 justify-self-start">{item.source ?? <Pending />}</dd>
+              </dl>
+            </article>
+          </li>
+        ))}
+      </ul>
     </>
   );
 }

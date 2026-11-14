@@ -25,7 +25,10 @@ export interface Crumb {
 export function Topbar({ items }: { items: Crumb[] }) {
   const trail: Crumb[] = [{ title: "Início", href: "/" }, ...items];
   return (
-    <header className="sticky top-0 z-20 -mx-4 mb-6 flex h-14 shrink-0 items-center gap-2 border-b border-border bg-background px-4 sm:-mx-6 sm:px-6 md:rounded-t-xl lg:-mx-8 lg:px-8">
+    <header
+      data-topbar
+      className="sticky top-0 z-20 -mx-4 mb-8 flex h-14 shrink-0 items-center gap-2 border-b border-border bg-background/80 px-4 backdrop-blur-md backdrop-saturate-150 sm:-mx-6 sm:px-6 md:rounded-t-xl lg:-mx-8 lg:px-8"
+    >
       <SidebarTrigger className="-ml-1" aria-label="Abrir ou fechar a barra lateral" />
       <Separator orientation="vertical" className="mr-1 data-[orientation=vertical]:h-4" />
       <Breadcrumb aria-label="Trilha de navegação" className="min-w-0 flex-1">

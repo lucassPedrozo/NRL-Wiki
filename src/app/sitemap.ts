@@ -39,6 +39,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     entry("/itens/"),
     entry("/guias/"),
     entry("/a-confirmar/"),
+    entry("/glossario/"),
     ...cards.map((c) => entry(`/cartas/${c.slug}/`, c.updatedAt)),
     ...equipment.map((e) => entry(`/equipamentos/${e.slug}/`, e.updatedAt)),
     ...sets.map((s) => entry(`/equipamentos/sets/${s.slug}/`, s.updatedAt)),

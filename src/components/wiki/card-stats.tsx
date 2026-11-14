@@ -9,6 +9,7 @@ import { cn } from "@/lib/utils";
 import type { CardSetBonus, CardStarLevel, Stars } from "@/types/wiki";
 import { BonusControl } from "./bonus-control";
 import { Segmented } from "./choice-group";
+import { InfoTip } from "./info-tip";
 import { RarityBadge } from "./rarity";
 import { StatMeter } from "./stat-meter";
 
@@ -88,17 +89,21 @@ export function CardStats({
         {level.image && (
           // eslint-disable-next-line @next/next/no-img-element
           <img
+            key={level.image.src}
             src={level.image.src}
             width={level.image.width}
             height={level.image.height}
             alt={level.image.alt}
             fetchPriority="high"
             decoding="async"
-            className="mx-auto aspect-[4/5] w-full max-w-52 rounded-lg border border-border bg-muted object-cover"
+            className="mx-auto aspect-[4/5] w-full max-w-52 animate-scale-in rounded-xl border border-border bg-muted object-cover shadow-[var(--shadow-lift)]"
           />
         )}
 
-        <dl className="divide-y divide-border rounded-lg border border-border bg-card" aria-live="polite">
+        <dl
+          className="divide-y divide-border rounded-xl border border-border bg-card shadow-[var(--shadow-card)]"
+          aria-live="polite"
+        >
           <div className="flex items-center justify-between gap-4 px-4 py-3">
             <dt className="text-sm text-muted-foreground">Estrela</dt>
             <dd className="flex items-center gap-2 text-sm">
@@ -114,7 +119,10 @@ export function CardStats({
           ).map(([key, label]) => (
             <div key={key} className="grid gap-1.5 px-4 py-3">
               <dt className="flex items-baseline justify-between gap-4">
-                <span className="text-sm text-muted-foreground">{label}</span>
+                <span className="flex items-center gap-1 text-sm text-muted-foreground">
+                  {label}
+                  <InfoTip term={key === "ataque" ? "ataque" : "hp"} />
+                </span>
                 {withBonus ? (
                   <span className="text-xs text-muted-foreground tabular-nums">
                     {formatNumber(level[key])} + {formatNumber(bonus[key])} do conjunto
@@ -138,9 +146,12 @@ export function CardStats({
       </div>
 
       <div>
-        <h3 className="mb-2 text-sm font-semibold text-muted-foreground">
+        <h3 className="text-sm font-semibold">
           Comparativo por estrela{withBonus && " (com adicional do conjunto)"}
         </h3>
+        <p className="mb-2 text-xs text-muted-foreground">
+          Toque em uma linha para ver aquela estrela acima.
+        </p>
         <Table aria-label={`Status de ${name} por estrela`}>
           <TableHeader>
             <TableRow className="hover:bg-transparent">
@@ -156,7 +167,10 @@ export function CardStats({
               <TableRow
                 key={item.stars}
                 onClick={() => setStars(item.stars)}
-                className={cn("cursor-pointer", item.stars === stars && "bg-accent hover:bg-accent")}
+                className={cn(
+                  "cursor-pointer",
+                  item.stars === stars && "bg-accent shadow-[inset_2px_0_0_var(--primary)] hover:bg-accent",
+                )}
               >
                 <TableCell>
                   <RarityBadge stars={item.stars} />

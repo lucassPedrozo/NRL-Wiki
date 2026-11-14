@@ -1,4 +1,5 @@
 import {
+  BookA,
   BookOpen,
   Boxes,
   CalendarDays,
@@ -38,6 +39,7 @@ export const ICONS = {
   eventos: CalendarDays,
   codigos: Ticket,
   "a-confirmar": CircleHelp,
+  glossario: BookA,
   externo: ExternalLink,
   "classe-ataque": Swords,
   "classe-defesa": Shield,

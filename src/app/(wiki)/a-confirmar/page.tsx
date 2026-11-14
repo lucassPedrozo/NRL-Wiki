@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Topbar } from "@/components/layout/topbar";
 import { PageHeader } from "@/components/layout/page-header";
 import { Toc } from "@/components/layout/toc";
+import { Callout } from "@/components/wiki/callout";
 import { pageMetadata } from "@/lib/metadata";
 import { getGaps } from "@/lib/repository";
 import { slugify } from "@/lib/slugify";
@@ -25,26 +26,33 @@ export default async function GapsPage() {
           <PageHeader
             title="A confirmar"
             kind="Em construção"
-            lede="Pontos do jogo que esta wiki ainda não conseguiu verificar. Enquanto uma regra estiver aqui, as páginas afetadas mostram “a confirmar” no lugar do valor, sem números inventados."
+            lede="Pontos do jogo que esta wiki ainda não conseguiu verificar. Enquanto uma regra estiver aqui, as páginas afetadas mostram “a confirmar” no lugar do valor."
           />
 
-          <p className="mb-8 text-sm text-muted-foreground">
-            <span className="text-foreground tabular-nums">{gaps.length}</span> lacunas abertas. A lista é
-            montada a partir dos campos vazios nos dados da wiki e atualiza sozinha quando uma informação é
-            preenchida.
-          </p>
+          <Callout title="Por que a wiki não mostra um valor aproximado?" className="mb-10">
+            <p>
+              Um número errado atrapalha mais do que um espaço em branco: você poderia gastar recursos com
+              base nele. Por isso, tudo o que ainda não foi visto no jogo fica marcado e listado aqui. Há{" "}
+              <strong className="font-semibold text-foreground tabular-nums">{gaps.length}</strong> pontos em
+              aberto, e esta lista se atualiza sozinha quando uma informação é preenchida.
+            </p>
+          </Callout>
 
-          <div className="space-y-10">
+          <div className="space-y-4">
             {gaps.map((gap) => {
               const id = slugify(gap.topic);
               return (
-                <section key={gap.topic} aria-labelledby={id}>
-                  <h2 id={id} className="mb-2 border-b border-border pb-1.5 text-xl">
+                <section
+                  key={gap.topic}
+                  aria-labelledby={id}
+                  className="reveal rounded-xl border border-dashed border-border-strong bg-card p-5"
+                >
+                  <h2 id={id} className="mb-2 text-lg">
                     {gap.topic}
                   </h2>
                   <p className="max-w-[68ch]">{gap.description}</p>
-                  <div className="mt-3 grid gap-x-4 text-sm sm:grid-cols-[5rem_minmax(0,1fr)]">
-                    <p className="text-muted-foreground">Afeta</p>
+                  <div className="mt-3 grid gap-x-4 gap-y-1 border-t border-border pt-3 text-sm sm:grid-cols-[8rem_minmax(0,1fr)]">
+                    <p className="text-muted-foreground">Páginas afetadas</p>
                     <ul className="flex flex-wrap gap-x-4 gap-y-1">
                       {gap.affects.map((page) => (
                         <li key={page.href}>

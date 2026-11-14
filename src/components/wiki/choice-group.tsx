@@ -11,7 +11,7 @@ interface Option<V> {
 }
 
 const itemClass =
-  "inline-flex h-8 items-center justify-center gap-1.5 rounded-md px-2.5 text-sm font-medium whitespace-nowrap transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring [&_svg]:size-3.5 [&_svg]:shrink-0";
+  "inline-flex h-8 items-center justify-center gap-1.5 rounded-md px-2.5 text-sm font-medium whitespace-nowrap transition-[color,background-color,border-color,box-shadow,transform] duration-150 outline-none focus-visible:ring-2 active:scale-[0.96] focus-visible:ring-ring [&_svg]:size-3.5 [&_svg]:shrink-0";
 
 /**
  * Seleção única em botões segmentados (ex.: estrela exibida, modo de visualização).

@@ -150,7 +150,9 @@ O índice de busca (`scripts/build-search-index.ts`) também usa o repositório,
 ## Direção visual
 
 - **Layout:** bloco `sidebar-08` do shadcn/ui (variante inset). No desktop, a barra lateral fica aberta e o botão da barra superior (ou Ctrl/Cmd+B) recolhe; abaixo de 768px ela vira uma gaveta que fecha ao escolher um link.
-- **Fontes:** Geist Sans (interface, títulos e dados, com números tabulares) e Geist Mono (códigos), do pacote `geist`, servidas pelo próprio site via `next/font`, sem CDN externo.
+- **Fontes:** Chakra Petch nos títulos (h1/h2, números de destaque), Geist Sans na interface e nos dados (com números tabulares) e Geist Mono nos códigos. Todas são servidas pelo próprio site via `next/font` (a Chakra Petch é baixada do Google Fonts no build), sem CDN externo em produção.
 - **Cor:** tokens no padrão do shadcn/ui (`background`, `foreground`, `primary`, `muted`, `sidebar`...). Tema escuro como padrão e tema claro opcional, com paleta neutra de papel/tinta e um único acento cinábrio. As cores de raridade (1★ a 6★) formam um sistema separado. Os tokens estão em `src/app/globals.css` e são validados por `npm run contrast`.
-- **Superfícies:** bordas de 1px, raio de 2 a 4px, sombra só em painéis flutuantes. As transições duram 120 a 180ms e são desligadas com `prefers-reduced-motion`.
+- **Superfícies:** bordas de 1px, cartões com raio de 10 a 12px e sombra leve (`--shadow-card`); itens clicáveis usam `.lift`, que sobe 2px no hover.
+- **Movimento:** animações curtas definidas em `globals.css`: entrada de página (`app/template.tsx` + `.page-enter`), listas em sequência (`.stagger` com `--i`), revelação ao rolar (`.reveal`, só onde há `animation-timeline`), barras de status que crescem, diálogos e popovers com escala. Tudo é desligado com `prefers-reduced-motion`.
+- **Explicações:** os termos ficam em `src/lib/glossary.ts`. A página `/glossario/` lista todos, e `<InfoTip term="..." />` mostra a mesma definição em um botão “?” que abre por clique ou toque. Para explicar um termo novo, acrescente-o no glossário e use a chave no `InfoTip`, no `hint` de `Section` ou de `InfoboxRow`.
 - **Ícones:** só lucide-react, um por seção, definidos em `src/lib/icons.ts` e reutilizados na barra lateral, nos títulos de página e no índice da página inicial. Nenhum emoji na interface.

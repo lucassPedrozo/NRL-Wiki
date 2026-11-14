@@ -24,6 +24,7 @@ export default async function EquipmentPage() {
       <PageHeader
         title="Equipamentos"
         icon="equipamentos"
+        kind="Catálogo"
         lede="Cada carta tem 3 slots de equipamento. Os equipamentos vão de 1★ a 6★ e somam seus bônus aos status da carta."
         mock={equipment.some((piece) => piece.mock)}
       />

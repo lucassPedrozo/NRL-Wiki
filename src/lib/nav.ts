@@ -75,6 +75,7 @@ export async function getNavData(): Promise<NavData> {
     wiki: [
       { title: "Início", href: "/", icon: "inicio" },
       { title: "Todos os guias", href: "/guias/", icon: "guias" },
+      { title: "Glossário", href: "/glossario/", icon: "glossario" },
       { title: "A confirmar", href: "/a-confirmar/", icon: "a-confirmar" },
     ],
     external: [{ title: "Site oficial", href: OFFICIAL_SITE, icon: "externo" }],

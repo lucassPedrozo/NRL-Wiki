@@ -3,7 +3,7 @@
 import type { ColumnDef, SortingState } from "@tanstack/react-table";
 import { ArrowDownWideNarrow, ArrowUpNarrowWide, Check, Plus, SlidersHorizontal, Star } from "lucide-react";
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { type CSSProperties, useMemo, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { COMPARE_LIMIT, compareHref, useCompareSelection } from "@/lib/compare";
 import { type BonusStage, setBonusTotal } from "@/lib/set-bonus";
@@ -13,6 +13,7 @@ import { BonusControl } from "./bonus-control";
 import { ChipGroup, Segmented } from "./choice-group";
 import { ClassBadge } from "./class-badge";
 import { DataTable } from "./data-table";
+import { InfoTip, LabelWithTip } from "./info-tip";
 import { RarityBadge } from "./rarity";
 import { StarFilter, starsFilterFn } from "./star-filter";
 import { StatMeter } from "./stat-meter";
@@ -81,7 +82,7 @@ function CardThumb({ src, size }: { src?: string; size: "sm" | "lg" }) {
       className={
         size === "sm"
           ? "h-10 w-8 shrink-0 rounded-sm object-cover"
-          : "aspect-[4/5] w-full rounded-md object-cover"
+          : "zoom-img aspect-[4/5] w-full object-cover"
       }
     />
   );
@@ -106,7 +107,13 @@ function CompareToggle({
       type="button"
       aria-pressed={checked}
       aria-label={checked ? `Remover ${name} da comparação` : `Adicionar ${name} à comparação`}
-      title={disabled && !checked ? `Limite de ${COMPARE_LIMIT} cartas na comparação` : undefined}
+      title={
+        disabled && !checked
+          ? `Limite de ${COMPARE_LIMIT} cartas na comparação`
+          : checked
+            ? "Remover da comparação"
+            : "Adicionar à comparação"
+      }
       disabled={disabled && !checked}
       onClick={(event) => {
         event.preventDefault();
@@ -114,7 +121,7 @@ function CompareToggle({
         onToggle();
       }}
       className={cn(
-        "flex size-6 shrink-0 items-center justify-center rounded-md border transition-colors disabled:cursor-not-allowed disabled:opacity-40",
+        "flex size-6 shrink-0 items-center justify-center rounded-md border transition-[background-color,border-color,color,transform] duration-150 active:scale-90 disabled:cursor-not-allowed disabled:opacity-40",
         checked
           ? "border-primary bg-primary text-primary-foreground"
           : "border-input bg-background text-muted-foreground hover:text-foreground",
@@ -252,14 +259,16 @@ function CardGallery({
   compare: CompareState;
 }) {
   return (
-    <ul className="grid grid-cols-2 gap-3 @xl/main:grid-cols-3 @3xl/main:grid-cols-4 @6xl/main:grid-cols-5">
-      {rows.map((row) => (
-        <li key={row.slug} className="relative">
+    <ul className="stagger grid grid-cols-2 gap-3 @xl/main:grid-cols-3 @3xl/main:grid-cols-4 @6xl/main:grid-cols-5">
+      {rows.map((row, index) => (
+        <li key={row.slug} className="relative" style={{ "--i": index } as CSSProperties}>
           <Link
             href={`/cartas/${row.slug}/`}
-            className="group flex h-full flex-col gap-3 rounded-lg border border-border bg-card p-2.5 transition-colors hover:border-input"
+            className="lift group flex h-full flex-col gap-3 rounded-xl border border-border bg-card p-2.5"
           >
-            <CardThumb src={row.image} size="lg" />
+            <span className="block overflow-hidden rounded-lg">
+              <CardThumb src={row.image} size="lg" />
+            </span>
             <div className="flex min-w-0 flex-1 flex-col gap-2 px-0.5">
               <div>
                 <p className="truncate font-semibold group-hover:text-primary">{row.name}</p>
@@ -306,14 +315,14 @@ function CardGallery({
 function CompareBar({ slugs, names, onClear }: { slugs: string[]; names: string[]; onClear: () => void }) {
   const ready = slugs.length >= 2;
   return (
-    <div className="sticky bottom-3 z-20 mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 rounded-lg border border-border bg-popover px-4 py-3 shadow-[var(--shadow-popover)]">
+    <div className="sticky bottom-3 z-20 mt-4 flex animate-slide-up flex-wrap items-center gap-x-4 gap-y-2 rounded-xl border border-border bg-popover/90 px-4 py-3 shadow-[var(--shadow-lift)] backdrop-blur-md">
       <p className="min-w-0 flex-1 text-sm">
         <span className="font-semibold tabular-nums">
           {slugs.length}/{COMPARE_LIMIT}
         </span>{" "}
         <span className="text-muted-foreground">
           {names.join(", ")}
-          {!ready && " · marque mais uma carta"}
+          {!ready && " · marque mais uma carta para comparar"}
         </span>
       </p>
       <Button variant="ghost" size="sm" onClick={onClear}>
@@ -451,9 +460,11 @@ export function CardsTable({ data }: { data: CardRow[] }) {
                 )}
               </Button>
               {moreFilters && (
-                <div className="grid w-full gap-4 rounded-lg border border-border bg-card p-4 @3xl/main:grid-cols-2">
+                <div className="grid w-full animate-fade-up gap-4 rounded-xl border border-border bg-card p-4 shadow-[var(--shadow-card)] @3xl/main:grid-cols-2">
                   <div className="grid gap-1.5 text-sm">
-                    <span className="text-muted-foreground">Tipo</span>
+                    <LabelWithTip term="material" className="text-muted-foreground">
+                      Tipo
+                    </LabelWithTip>
                     <Segmented<Kind>
                       label="Tipo de carta"
                       value={kind}
@@ -466,7 +477,9 @@ export function CardsTable({ data }: { data: CardRow[] }) {
                     />
                   </div>
                   <div className="grid gap-1.5 text-sm">
-                    <span className="text-muted-foreground">Obtenção</span>
+                    <LabelWithTip term="indisponivel" className="text-muted-foreground">
+                      Obtenção
+                    </LabelWithTip>
                     <Segmented<Availability>
                       label="Disponibilidade"
                       value={availability}
@@ -494,7 +507,9 @@ export function CardsTable({ data }: { data: CardRow[] }) {
                     </select>
                   </label>
                   <div className="grid gap-1.5 text-sm">
-                    <span className="text-muted-foreground">Habilidades</span>
+                    <LabelWithTip term="passiva" className="text-muted-foreground">
+                      Habilidades
+                    </LabelWithTip>
                     <ChipGroup<"passiva">
                       label="Habilidades"
                       value={passiveOnly ? ["passiva"] : []}
@@ -525,7 +540,9 @@ export function CardsTable({ data }: { data: CardRow[] }) {
         controls={
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="text-sm text-muted-foreground">Status em</span>
+              <LabelWithTip term="status-em" className="text-sm text-muted-foreground">
+                Status em
+              </LabelWithTip>
               <Segmented<StarChoice>
                 label="Estrela dos status exibidos"
                 value={choice}
@@ -553,7 +570,7 @@ export function CardsTable({ data }: { data: CardRow[] }) {
                   onChange={(event) =>
                     setSorting([{ id: event.target.value, desc: event.target.value !== "name" }])
                   }
-                  className="h-8 rounded-md border border-input bg-background px-2 text-sm"
+                  className="h-8 rounded-md border border-input bg-background px-2 text-sm transition-colors hover:border-border-strong"
                 >
                   {(Object.keys(SORT_LABELS) as SortKey[]).map((key) => (
                     <option key={key} value={key}>
@@ -562,6 +579,7 @@ export function CardsTable({ data }: { data: CardRow[] }) {
                   ))}
                 </select>
               </label>
+              {sortKey === "total" && <InfoTip term="ataque-hp" />}
               <Button
                 variant="outline"
                 size="icon-sm"

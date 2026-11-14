@@ -14,6 +14,7 @@ import { items } from "@/data/items";
 import { progression } from "@/data/progression";
 import { runeRules, runes } from "@/data/runes";
 import { updates } from "@/data/updates";
+import { GLOSSARY } from "@/lib/glossary";
 import type {
   Bijuu,
   Card,
@@ -303,6 +304,15 @@ export async function getSearchEntries(): Promise<SearchEntry[]> {
       detail: "Guia",
       keywords: guide.summary,
     })),
+    ...Object.values(GLOSSARY).flatMap((group) =>
+      Object.entries(group.terms).map(([key, term]) => ({
+        kind: "termo" as const,
+        title: term.term,
+        href: `/glossario/#${key}`,
+        detail: "Glossário",
+        keywords: term.short,
+      })),
+    ),
   ];
   return entries;
 }

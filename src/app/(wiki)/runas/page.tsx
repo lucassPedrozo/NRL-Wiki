@@ -24,6 +24,7 @@ export default async function RunesPage() {
       <PageHeader
         title="Runas"
         icon="runas"
+        kind="Catálogo"
         lede={`O jogo tem ${runes.length} runas, uma para cada atributo. Todas começam no nível 1 e sobem até o nível ${rules.maxLevel} por fusão: ${rules.fusionInputs} runas de um nível formam 1 runa do nível seguinte.`}
       />
 

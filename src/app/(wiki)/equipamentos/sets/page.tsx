@@ -28,6 +28,7 @@ export default async function SetsPage() {
       <PageHeader
         title="Sets de equipamento"
         icon="sets"
+        kind="Catálogo"
         lede="Um set reúne 3 peças, uma para cada slot, da mesma raridade. Completar o set na mesma carta ativa um bônus adicional."
         mock={sets.some((set) => set.mock)}
       />

@@ -1,6 +1,9 @@
+import { ArrowRight } from "lucide-react";
 import Link from "next/link";
-import { Topbar } from "@/components/layout/topbar";
+import type { CSSProperties } from "react";
 import { PageHeader } from "@/components/layout/page-header";
+import { Topbar } from "@/components/layout/topbar";
+import { IconTile } from "@/components/wiki/icon-tile";
 import { formatDate } from "@/lib/format";
 import { pageMetadata } from "@/lib/metadata";
 import { getGuides } from "@/lib/repository";
@@ -26,25 +29,33 @@ export default async function GuidesPage() {
       <PageHeader
         title="Guias"
         icon="guias"
-        lede="Explicações das regras do jogo, com indicação clara do que está confirmado e do que ainda depende de verificação."
+        lede="Explicações das regras do jogo, passo a passo. Cada guia separa com clareza o que já está confirmado do que ainda depende de verificação."
       />
-      <ol className="divide-y divide-border border-y border-border">
-        {guides.map((guide) => (
-          <li key={guide.slug}>
+      <ol className="stagger grid gap-3 @3xl/main:grid-cols-2">
+        {guides.map((guide, index) => (
+          <li key={guide.slug} style={{ "--i": index } as CSSProperties}>
             <Link
               href={`/guias/${guide.slug}/`}
-              className="group grid gap-x-8 gap-y-1 py-4 sm:grid-cols-[minmax(0,1fr)_9rem]"
+              className="lift group flex h-full gap-4 rounded-xl border border-border bg-card p-5"
             >
-              <span>
-                <span className="font-display text-lg font-semibold group-hover:text-primary">
+              <IconTile name={guide.slug} />
+              <span className="flex min-w-0 flex-1 flex-col">
+                <span className="eyebrow">{CATEGORY_LABELS[guide.category]}</span>
+                <span className="mt-1 font-display text-lg font-semibold transition-colors group-hover:text-primary">
                   {guide.title}
                 </span>
-                <span className="mt-0.5 block text-muted-foreground">{guide.summary}</span>
-              </span>
-              <span className="text-sm text-muted-foreground sm:text-right">
-                {CATEGORY_LABELS[guide.category]}
-                <span className="block tabular-nums">
-                  <time dateTime={guide.updatedAt}>{formatDate(guide.updatedAt)}</time>
+                <span className="mt-1 flex-1 text-muted-foreground">{guide.summary}</span>
+                <span className="mt-4 flex items-center justify-between gap-3">
+                  <span className="text-xs text-muted-foreground">
+                    Revisado em <time dateTime={guide.updatedAt}>{formatDate(guide.updatedAt)}</time>
+                  </span>
+                  <span className="inline-flex items-center gap-1 text-sm font-medium text-primary">
+                    Ler guia
+                    <ArrowRight
+                      className="size-3.5 transition-transform duration-200 group-hover:translate-x-0.5"
+                      aria-hidden
+                    />
+                  </span>
                 </span>
               </span>
             </Link>

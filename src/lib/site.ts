@@ -2,7 +2,7 @@ export const SITE_NAME = "NRL Wiki";
 export const SITE_TITLE = "Ninja Return Legends Wiki";
 export const SITE_DESCRIPTION =
   "Wiki não oficial de Ninja Return Legends: cartas, equipamentos, sets, bijuus, runas, itens e guias.";
-export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://nrl-wiki.pages.dev").replace(/\/$/, "");
+export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://nrl-wiki.pedrozo.dev.br").replace(/\/$/, "");
 export const OFFICIAL_SITE = "https://nrlegend.com/";
 
 /** Imagem de compartilhamento: cena da vila do site oficial, recortada em 1200×630. */

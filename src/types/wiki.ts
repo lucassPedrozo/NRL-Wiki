@@ -209,7 +209,7 @@ export interface CardFilters {
   query?: string;
 }
 
-export type SearchKind = "carta" | "equipamento" | "set" | "bijuu" | "runa" | "item" | "guia";
+export type SearchKind = "carta" | "equipamento" | "set" | "bijuu" | "runa" | "item" | "guia" | "termo";
 
 export interface SearchEntry {
   kind: SearchKind;
