@@ -8,6 +8,12 @@ import { Pending } from "@/components/wiki/pending";
 import { Section } from "@/components/wiki/section";
 import { JutsuList, StatRows } from "@/components/wiki/stats";
 import { WikiImage } from "@/components/wiki/wiki-image";
+import {
+  IN_DEVELOPMENT_SLUG,
+  InDevelopmentPage,
+  inDevelopmentMetadata,
+  staticParamsOrPlaceholder,
+} from "@/components/wiki/in-development-page";
 import { pageMetadata } from "@/lib/metadata";
 import { getBijuuBySlug, getBijuus } from "@/lib/repository";
 
@@ -17,11 +23,13 @@ export const dynamicParams = false;
 
 export async function generateStaticParams() {
   const bijuus = await getBijuus();
-  return bijuus.map((bijuu) => ({ slug: bijuu.slug }));
+  return staticParamsOrPlaceholder(bijuus.map((bijuu) => bijuu.slug));
 }
 
 export async function generateMetadata({ params }: Props) {
-  const bijuu = await getBijuuBySlug((await params).slug);
+  const { slug } = await params;
+  if (slug === IN_DEVELOPMENT_SLUG) return inDevelopmentMetadata;
+  const bijuu = await getBijuuBySlug(slug);
   if (!bijuu) return {};
   return pageMetadata({
     title: bijuu.name,
@@ -31,7 +39,10 @@ export async function generateMetadata({ params }: Props) {
 }
 
 export default async function BijuuPage({ params }: Props) {
-  const bijuu = await getBijuuBySlug((await params).slug);
+  const { slug } = await params;
+  if (slug === IN_DEVELOPMENT_SLUG)
+    return <InDevelopmentPage section="Bijuus" href="/bijuus/" kind="Bijuu" />;
+  const bijuu = await getBijuuBySlug(slug);
   if (!bijuu) notFound();
 
   return (
@@ -39,13 +50,7 @@ export default async function BijuuPage({ params }: Props) {
       <Topbar items={[{ title: "Bijuus", href: "/bijuus/" }, { title: bijuu.name }]} />
       <EntryLayout
         header={
-          <PageHeader
-            title={bijuu.name}
-            kind="Bijuu"
-            lede={bijuu.summary}
-            mock={bijuu.mock}
-            updatedAt={bijuu.updatedAt}
-          />
+          <PageHeader title={bijuu.name} kind="Bijuu" lede={bijuu.summary} updatedAt={bijuu.updatedAt} />
         }
         title={bijuu.name}
         media={<WikiImage image={bijuu.image} name={bijuu.name} ratio="1/1" priority />}

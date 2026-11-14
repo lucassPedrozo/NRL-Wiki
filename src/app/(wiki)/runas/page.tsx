@@ -33,8 +33,8 @@ export default async function RunesPage() {
         <p className="mt-3 max-w-[68ch] text-sm text-muted-foreground">
           Clique no nome de uma runa para ver os detalhes. Entre parênteses, a sigla do bônus no jogo. Números
           normais foram vistos no jogo. Valores em itálico com “≈” ainda não foram vistos naquela runa: vêm de
-          outra runa com os mesmos valores, de interpolação entre níveis conhecidos ou, nos níveis 9 e 10, do
-          crescimento dos níveis anteriores. Envie os valores que você conhecer para completar a tabela.
+          outra runa com os mesmos valores ou de interpolação entre níveis conhecidos. Envie os valores que
+          você conhecer para completar a tabela.
         </p>
       </Section>
 

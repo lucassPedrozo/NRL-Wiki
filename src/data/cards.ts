@@ -8,8 +8,6 @@ import type { Card, CardClass, CardSetBonus, CardStarLevel, Jutsu, Stars } from 
 
 /** Nível máximo por estrela, igual em todas as cartas registradas. */
 const LEVEL_CAPS: Record<number, number> = { 2: 10, 3: 30, 4: 60, 5: 100, 6: 160 };
-/** Quinto valor da ficha (ícone de ninja), igual em todas as cartas registradas. */
-const UNLABELED: Record<number, number> = { 2: 1, 3: 3, 4: 7, 5: 18, 6: 30 };
 
 /** Monta os status de 2★ a 6★ a partir dos pares [ataque, vida]. */
 function levels(slug: string, name: string, values: [number, number][]): CardStarLevel[] {
@@ -20,7 +18,6 @@ function levels(slug: string, name: string, values: [number, number][]): CardSta
       levelCap: LEVEL_CAPS[stars] ?? 0,
       ataque,
       vida,
-      unlabeled: UNLABELED[stars],
       image: {
         src: `/img/cartas/${slug}-${stars}.webp`,
         width: 256,
@@ -97,7 +94,6 @@ export function atlasCard(input: AtlasCardInput): Card {
     levelCap: LEVEL_CAPS[stars] ?? 0,
     ataque,
     vida,
-    unlabeled: UNLABELED[stars],
     image: levelImage(input.slug, input.name, stars),
   }));
   const top = levels.at(-1)!;
@@ -117,7 +113,6 @@ export function atlasCard(input: AtlasCardInput): Card {
     material: input.material,
     setBonuses: input.noSetBonus ? [] : SET_BONUSES[input.class],
     recommendedEquipment: [],
-    mock: false,
     updatedAt: "2026-11-13",
     image: top.image,
   };
@@ -163,7 +158,6 @@ function card(input: CardInput): Card {
     obtainedFrom: input.obtainedFrom,
     setBonuses: SET_BONUSES[input.class],
     recommendedEquipment: [],
-    mock: false,
     updatedAt: "2026-11-13",
     image: {
       src: `/img/cartas/${input.slug}-6.webp`,

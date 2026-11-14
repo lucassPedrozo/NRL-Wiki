@@ -49,7 +49,6 @@ export default async function RunePage({ params }: Props) {
             title={`Runa de ${rune.name}`}
             kind="Runa"
             lede={rune.summary}
-            mock={rune.mock}
             updatedAt={rune.updatedAt}
           />
         }

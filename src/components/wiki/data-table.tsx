@@ -23,7 +23,7 @@ import {
   Search,
   SearchX,
 } from "lucide-react";
-import { type ReactNode, useEffect, useState } from "react";
+import { type ReactNode, useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
@@ -36,10 +36,26 @@ declare module "@tanstack/react-table" {
     numeric?: boolean;
     /** Coluna fixa à esquerda quando a tabela rola na horizontal. */
     sticky?: boolean;
+    /**
+     * Fração da largura da tabela (ex.: "14%"). Quando as colunas definem a largura, a tabela usa
+     * layout fixo: o espaço fica distribuído por igual em vez de se acumular numa coluna só.
+     */
+    width?: string;
   }
 }
 
 type View = "tabela" | "galeria";
+
+const PAGE_SIZES = [20, 50, 100];
+
+/** Páginas exibidas na paginação: primeira, última e vizinhas da atual, com reticências entre elas. */
+function pageItems(current: number, count: number): (number | "gap")[] {
+  const pages = new Set([0, count - 1, current - 1, current, current + 1]);
+  const sorted = [...pages].filter((page) => page >= 0 && page < count).sort((a, b) => a - b);
+  return sorted.flatMap((page, index) =>
+    index > 0 && page - sorted[index - 1]! > 1 ? (["gap", page] as const) : [page],
+  );
+}
 
 interface DataTableProps<T> {
   data: T[];
@@ -76,8 +92,9 @@ export function DataTable<T>({
   initialSorting = [],
   sorting: controlledSorting,
   onSortingChange,
-  pageSize = 50,
+  pageSize = 20,
 }: DataTableProps<T>) {
+  const rootRef = useRef<HTMLDivElement>(null);
   const [innerSorting, setInnerSorting] = useState<SortingState>(initialSorting);
   const sorting = controlledSorting ?? innerSorting;
   const setSorting = (updater: SortingState | ((old: SortingState) => SortingState)) => {
@@ -118,7 +135,18 @@ export function DataTable<T>({
   const rows = table.getRowModel().rows;
   const pageCount = table.getPageCount();
   const { pageIndex } = table.getState().pagination;
+  const { pageSize: currentPageSize } = table.getState().pagination;
+  const firstShown = total === 0 ? 0 : pageIndex * currentPageSize + 1;
+  const lastShown = Math.min(total, (pageIndex + 1) * currentPageSize);
   const filtered = globalFilter !== "" || columnFilters.length > 0;
+  const fixedLayout = columns.some((column) => column.meta?.width);
+
+  // Ao trocar de página, volta ao topo da lista se ele tiver saído da tela.
+  const goToPage = (page: number) => {
+    table.setPageIndex(page);
+    const top = rootRef.current?.getBoundingClientRect().top ?? 0;
+    if (top < 0) rootRef.current?.scrollIntoView({ block: "start" });
+  };
   const empty = (
     <div className="flex animate-fade-in flex-col items-center gap-3 rounded-xl border border-dashed border-border-strong px-4 py-12 text-center">
       <SearchX className="size-6 text-muted-foreground" aria-hidden />
@@ -144,7 +172,7 @@ export function DataTable<T>({
   );
 
   return (
-    <div className="space-y-4">
+    <div ref={rootRef} className="scroll-mt-20 space-y-4">
       <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
         <label className="relative w-full @xl/main:w-64">
           <span className="sr-only">{searchPlaceholder}</span>
@@ -163,7 +191,7 @@ export function DataTable<T>({
         {filters?.(table)}
       </div>
 
-      <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+      <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
         {controls}
         <p className="ml-auto text-sm text-muted-foreground tabular-nums" aria-live="polite">
           {total} {total === 1 ? noun.singular : noun.plural}
@@ -190,7 +218,10 @@ export function DataTable<T>({
       ) : rows.length === 0 ? (
         empty
       ) : (
-        <Table aria-label={`Lista de ${noun.plural}`}>
+        <Table
+          aria-label={`Lista de ${noun.plural}`}
+          className={cn(fixedLayout && "min-w-[64rem] table-fixed")}
+        >
           <TableHeader>
             {table.getHeaderGroups().map((group) => (
               <TableRow key={group.id} className="hover:bg-transparent">
@@ -204,7 +235,8 @@ export function DataTable<T>({
                       aria-sort={
                         sorted === "asc" ? "ascending" : sorted === "desc" ? "descending" : undefined
                       }
-                      className={cn(meta?.sticky && "sticky left-0 z-10 bg-card")}
+                      className={cn(meta?.sticky && "sticky left-0 z-10 bg-muted")}
+                      style={meta?.width ? { width: meta.width } : undefined}
                     >
                       {header.isPlaceholder ? null : header.column.getCanSort() ? (
                         <button
@@ -243,7 +275,9 @@ export function DataTable<T>({
                     <TableCell
                       key={cell.id}
                       data-numeric={meta?.numeric || undefined}
-                      className={cn(meta?.sticky && "sticky left-0 z-10 bg-background group-hover:bg-card")}
+                      className={cn(
+                        meta?.sticky && "sticky left-0 z-10 bg-card transition-colors group-hover:bg-muted",
+                      )}
                     >
                       {flexRender(cell.column.columnDef.cell, cell.getContext())}
                     </TableCell>
@@ -255,30 +289,70 @@ export function DataTable<T>({
         </Table>
       )}
 
-      {pageCount > 1 && (
-        <div className="flex items-center justify-end gap-1 text-sm text-muted-foreground">
-          <Button
-            variant="ghost"
-            size="sm"
-            onClick={() => table.previousPage()}
-            disabled={!table.getCanPreviousPage()}
-          >
-            <ChevronLeft aria-hidden />
-            Anterior
-          </Button>
-          <span className="px-1 tabular-nums">
-            {pageIndex + 1} / {pageCount}
-          </span>
-          <Button
-            variant="ghost"
-            size="sm"
-            onClick={() => table.nextPage()}
-            disabled={!table.getCanNextPage()}
-          >
-            Próxima
-            <ChevronRight aria-hidden />
-          </Button>
-        </div>
+      {total > 0 && (
+        <nav
+          aria-label="Paginação"
+          className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3 text-sm text-muted-foreground"
+        >
+          <p className="tabular-nums">
+            {firstShown}–{lastShown} de {total} {total === 1 ? noun.singular : noun.plural}
+          </p>
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+            <label className="flex items-center gap-2">
+              Por página
+              <select
+                value={currentPageSize}
+                onChange={(event) => table.setPageSize(Number(event.target.value))}
+                className="h-8 rounded-md border border-input bg-background px-2 text-sm text-foreground transition-colors hover:border-border-strong"
+              >
+                {PAGE_SIZES.map((size) => (
+                  <option key={size} value={size}>
+                    {size}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <div className="flex items-center gap-1">
+              <Button
+                variant="outline"
+                size="icon-sm"
+                aria-label="Página anterior"
+                onClick={() => goToPage(pageIndex - 1)}
+                disabled={!table.getCanPreviousPage()}
+              >
+                <ChevronLeft aria-hidden />
+              </Button>
+              {pageItems(pageIndex, Math.max(pageCount, 1)).map((item, index) =>
+                item === "gap" ? (
+                  <span key={`gap-${index}`} aria-hidden className="w-6 text-center">
+                    …
+                  </span>
+                ) : (
+                  <Button
+                    key={item}
+                    variant="ghost"
+                    size="icon-sm"
+                    aria-label={`Página ${item + 1}`}
+                    aria-current={item === pageIndex ? "page" : undefined}
+                    onClick={() => goToPage(item)}
+                    className="tabular-nums aria-[current=page]:bg-accent aria-[current=page]:text-foreground aria-[current=page]:shadow-[inset_0_0_0_1px_var(--border-strong)]"
+                  >
+                    {item + 1}
+                  </Button>
+                ),
+              )}
+              <Button
+                variant="outline"
+                size="icon-sm"
+                aria-label="Próxima página"
+                onClick={() => goToPage(pageIndex + 1)}
+                disabled={!table.getCanNextPage()}
+              >
+                <ChevronRight aria-hidden />
+              </Button>
+            </div>
+          </div>
+        </nav>
       )}
     </div>
   );

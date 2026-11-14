@@ -78,7 +78,7 @@ export const GLOSSARY = {
         term: "Adicional do conjunto",
         short:
           "Bônus extra de Ataque ou HP que a carta ganha em 5★+1, 5★+2, 5★+3 e 6★. Ligue a opção para somar esse bônus aos números.",
-        more: "Nas cartas registradas, o valor do bônus depende só da classe da carta.",
+        more: "Só vale com 3 peças de equipamento da mesma raridade na carta. Nas cartas registradas, o valor do bônus depende só da classe da carta.",
       },
       "status-em": {
         term: "Status em (estrela)",
@@ -122,7 +122,7 @@ export const GLOSSARY = {
       formacao: {
         term: "Formação",
         short:
-          "A posição das cartas em filas. A fila da frente recebe a maior parte dos ataques; a de trás fica mais protegida.",
+          "Onde ficam as 5 cartas da equipe: um campo de 2 filas com 3 posições cada, com uma posição vazia. A fila da frente recebe a maior parte dos ataques; a de trás fica mais protegida.",
         href: "/guias/formacao-e-combate/",
       },
       bijuu: {
@@ -152,7 +152,7 @@ export const GLOSSARY = {
       set: {
         term: "Set de equipamento",
         short:
-          "Grupo de 3 peças. A partir de 5★, usar as 3 peças do mesmo set, todas da mesma raridade, dá um bônus adicional.",
+          "Grupo de 3 peças da mesma raridade, uma por slot. Com as 3 equipadas, a carta ganha o próprio adicional do conjunto.",
         href: "/equipamentos/sets/",
       },
       runa: {
@@ -181,10 +181,11 @@ export const GLOSSARY = {
           "A informação ainda não foi verificada no jogo. Em vez de inventar um número, a wiki marca o espaço e lista tudo em “A confirmar”.",
         href: "/a-confirmar/",
       },
-      provisorio: {
-        term: "Valores provisórios",
+      "em-desenvolvimento": {
+        term: "Em desenvolvimento",
         short:
-          "Os números da página são de exemplo e ainda não foram conferidos no jogo. Use só como referência.",
+          "Seção que ainda não foi mapeada no jogo. A wiki não inventa nomes nem valores: o conteúdo entra quando for confirmado.",
+        href: "/a-confirmar/",
       },
       aproximado: {
         term: "≈ Aproximado",

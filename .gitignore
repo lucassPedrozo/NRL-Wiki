@@ -6,3 +6,8 @@ next-env.d.ts
 .env*.local
 .wrangler
 public/search-index.json
+
+# Segredos locais (wrangler dev lê .dev.vars; nunca versionar)
+.env
+.dev.vars
+.dev.vars.*

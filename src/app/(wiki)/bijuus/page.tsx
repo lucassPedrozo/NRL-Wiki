@@ -3,6 +3,7 @@ import Link from "next/link";
 import type { CSSProperties } from "react";
 import { PageHeader } from "@/components/layout/page-header";
 import { Topbar } from "@/components/layout/topbar";
+import { InDevelopment } from "@/components/wiki/in-development";
 import { LabelWithTip } from "@/components/wiki/info-tip";
 import { formatStatBonus } from "@/lib/format";
 import { pageMetadata } from "@/lib/metadata";
@@ -24,8 +25,8 @@ export default async function BijuusPage() {
         icon="bijuus"
         kind="Catálogo"
         lede="Bijuus são invocações que lutam ao lado da sua equipe. No início da batalha, elas fortalecem todas as cartas. Durante o combate, um medidor de fúria enche e, quando completo, a bijuu ataca sozinha."
-        mock={bijuus.some((bijuu) => bijuu.mock)}
       />
+      {bijuus.length === 0 && <InDevelopment />}
       <ul className="stagger grid gap-4 @3xl/main:grid-cols-2 @6xl/main:grid-cols-3">
         {bijuus.map((bijuu, index) => (
           <li key={bijuu.slug} style={{ "--i": index } as CSSProperties}>

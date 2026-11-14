@@ -1,12 +1,25 @@
 // Cloudflare Workers com static assets: publica a pasta out/ gerada por `npm run build`.
+// O Worker (worker/index.ts) só roda nas rotas /api/*; o resto é servido direto dos arquivos.
 {
   "name": "nrl-wiki",
+  "main": "worker/index.ts",
   "compatibility_date": "2026-11-01",
   // Domínio customizado: no deploy a Cloudflare cria o registro DNS e o certificado.
   "routes": [{ "pattern": "nrl-wiki.pedrozo.dev.br", "custom_domain": true }],
   "assets": {
     "directory": "./out",
+    "binding": "ASSETS",
     "html_handling": "auto-trailing-slash",
     "not_found_handling": "404-page",
+    "run_worker_first": ["/api/*"],
   },
+  // Banco das curtidas. Crie com `npx wrangler d1 create nrl-wiki-likes` e cole o id abaixo.
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "nrl-wiki-likes",
+      "database_id": "992e2e6a-406e-419a-84c6-c33ca87b44c9",
+      "migrations_dir": "migrations",
+    },
+  ],
 }

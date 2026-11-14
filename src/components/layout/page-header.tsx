@@ -1,7 +1,6 @@
 import { CalendarCheck } from "lucide-react";
 import type { ReactNode } from "react";
 import { IconTile } from "@/components/wiki/icon-tile";
-import { MockBadge } from "@/components/wiki/mock-badge";
 import { formatDate } from "@/lib/format";
 
 /** Ícone padrão de cada tipo de verbete. */
@@ -23,12 +22,11 @@ interface PageHeaderProps {
   /** Ícone da seção. Sem ele, usa o ícone do `kind`. */
   icon?: string;
   lede?: ReactNode;
-  mock?: boolean;
   updatedAt?: string;
   children?: ReactNode;
 }
 
-export function PageHeader({ title, kind, icon, lede, mock, updatedAt, children }: PageHeaderProps) {
+export function PageHeader({ title, kind, icon, lede, updatedAt, children }: PageHeaderProps) {
   const iconKey = icon ?? (kind ? KIND_ICONS[kind] : undefined);
 
   return (
@@ -41,10 +39,9 @@ export function PageHeader({ title, kind, icon, lede, mock, updatedAt, children 
         </div>
       </div>
       {lede && <p className="mt-4 max-w-[68ch] text-md leading-relaxed text-muted-foreground">{lede}</p>}
-      {(mock || updatedAt || children) && (
+      {(updatedAt || children) && (
         <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-2 text-xs text-muted-foreground">
           {children}
-          {mock && <MockBadge />}
           {updatedAt && (
             <span className="inline-flex items-center gap-1.5">
               <CalendarCheck className="size-3.5" aria-hidden />

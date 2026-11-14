@@ -3,6 +3,7 @@ import { Topbar } from "@/components/layout/topbar";
 import { PageHeader } from "@/components/layout/page-header";
 import { EntryLayout } from "@/components/wiki/entry-layout";
 import { InfoboxRow } from "@/components/wiki/infobox";
+import { GeneralSourcesLink } from "@/components/wiki/item-sources";
 import { Pending } from "@/components/wiki/pending";
 import { Section } from "@/components/wiki/section";
 import { WikiImage } from "@/components/wiki/wiki-image";
@@ -37,21 +38,13 @@ export default async function ItemPage({ params }: Props) {
     <>
       <Topbar items={[{ title: "Itens", href: "/itens/" }, { title: item.name }]} />
       <EntryLayout
-        header={
-          <PageHeader
-            title={item.name}
-            kind="Item"
-            lede={item.summary}
-            mock={item.mock}
-            updatedAt={item.updatedAt}
-          />
-        }
+        header={<PageHeader title={item.name} kind="Item" lede={item.summary} updatedAt={item.updatedAt} />}
         title={item.name}
         media={<WikiImage image={item.image} name={item.name} ratio="1/1" priority />}
         facts={
           <>
             <InfoboxRow label="Categoria">{ITEM_CATEGORY_LABELS[item.category]}</InfoboxRow>
-            <InfoboxRow label="Obtenção">{item.source ?? <Pending />}</InfoboxRow>
+            <InfoboxRow label="Obtenção">{item.source ?? <GeneralSourcesLink />}</InfoboxRow>
             <InfoboxRow label="Taxa">{item.dropRate ?? <Pending />}</InfoboxRow>
           </>
         }

@@ -109,7 +109,7 @@ export function RuneMatrix({ runes }: { runes: Rune[] }) {
     <Table aria-label="Valores de todas as runas por nível">
       <TableHeader>
         <TableRow className="hover:bg-transparent">
-          <TableHead className="sticky left-0 z-10 bg-card">Runa</TableHead>
+          <TableHead className="sticky left-0 z-10 bg-muted">Runa</TableHead>
           <TableHead>Confirmados</TableHead>
           {levels.map((level) => (
             <TableHead key={level} data-numeric>
@@ -121,7 +121,7 @@ export function RuneMatrix({ runes }: { runes: Rune[] }) {
       <TableBody>
         {runes.map((rune) => (
           <TableRow key={rune.slug} className="group">
-            <TableCell className="sticky left-0 z-10 bg-background font-medium whitespace-nowrap group-hover:bg-card">
+            <TableCell className="sticky left-0 z-10 bg-card font-medium whitespace-nowrap transition-colors group-hover:bg-muted">
               <Link href={`/runas/${rune.slug}/`} className="hover:text-primary hover:underline">
                 {rune.name}
               </Link>

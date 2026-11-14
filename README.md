@@ -110,6 +110,20 @@ npm run build
 npx wrangler deploy
 ```
 
+### Curtidas (Worker + D1)
+
+As curtidas das cartas são servidas por `worker/index.ts` em `/api/likes` e guardadas num banco D1. O resto do site continua estático. A Opção B (Pages) não roda o Worker: as curtidas exigem a Opção A.
+
+Configuração inicial (uma vez):
+
+1. `npx wrangler login`
+2. `npx wrangler d1 create nrl-wiki-likes` e copie o `database_id` para o `wrangler.jsonc`.
+3. `npx wrangler d1 migrations apply nrl-wiki-likes --remote`
+4. Gere um valor aleatório (`node -e "console.log(crypto.randomUUID())"`) e grave como segredo: `npx wrangler secret put IP_SALT`. Sem ele, a API recusa curtidas.
+5. Faça commit do `wrangler.jsonc` e push na `main`.
+
+Para testar localmente: crie `.dev.vars` com `IP_SALT=qualquer-valor` (o arquivo é ignorado pelo Git), depois `npm run build`, `npx wrangler d1 migrations apply nrl-wiki-likes --local` e `npx wrangler dev`. No `npm run dev` as curtidas aparecem como indisponíveis.
+
 ### Build no Windows
 
 Na versão 16.4 do Next, o export estático gera os arquivos de prefetch em pastas aninhadas quando o build roda no Windows, e o navegador recebe 404 ao buscá-los. `scripts/fix-segment-files.mjs` roda depois do build e renomeia esses arquivos para o nome esperado. No Linux, que é onde a Cloudflare faz o build, o script não faz nada. Quando o bug for corrigido no Next, o script pode ser removido.

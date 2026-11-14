@@ -1,13 +1,15 @@
 import { Topbar } from "@/components/layout/topbar";
 import { PageHeader } from "@/components/layout/page-header";
 import { EquipmentTable, type EquipmentRow } from "@/components/wiki/equipment-table";
+import { InDevelopment } from "@/components/wiki/in-development";
 import { SetRule } from "@/components/wiki/set-rule";
 import { pageMetadata } from "@/lib/metadata";
 import { getEquipment, getEquipmentSets } from "@/lib/repository";
 
 export const metadata = pageMetadata({
   title: "Equipamentos",
-  description: "Equipamentos de Ninja Return Legends por raridade e slot, com bônus de status e sets.",
+  description:
+    "Equipamentos de Ninja Return Legends e como as 3 peças da mesma raridade liberam o adicional do conjunto.",
   path: "/equipamentos/",
 });
 
@@ -25,13 +27,12 @@ export default async function EquipmentPage() {
         title="Equipamentos"
         icon="equipamentos"
         kind="Catálogo"
-        lede="Cada carta tem 3 slots de equipamento. Os equipamentos vão de 1★ a 6★ e somam seus bônus aos status da carta."
-        mock={equipment.some((piece) => piece.mock)}
+        lede="Peças que a carta equipa para somar bônus aos status dela. Com 3 peças da mesma raridade, a carta também ganha o próprio adicional do conjunto."
       />
       <div className="mb-8">
         <SetRule compact />
       </div>
-      <EquipmentTable data={rows} />
+      {rows.length > 0 ? <EquipmentTable data={rows} /> : <InDevelopment />}
     </>
   );
 }

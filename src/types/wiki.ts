@@ -21,8 +21,6 @@ export interface Entity {
   slug: string;
   name: string;
   summary: string;
-  /** Valores provisórios: a página mostra o selo "Valores provisórios". */
-  mock: boolean;
   /** Data ISO (AAAA-MM-DD) da última revisão do verbete. */
   updatedAt: string;
   image?: ImageAsset;
@@ -79,8 +77,6 @@ export interface CardStarLevel {
   levelCap: number;
   ataque: number;
   vida: number;
-  /** Quinto valor da ficha, exibido com um ícone de ninja e sem rótulo. Significado a confirmar. */
-  unlabeled?: number;
   /** Arte da carta nessa estrela. */
   image?: ImageAsset;
 }
@@ -108,7 +104,6 @@ export interface Card extends Entity {
   material?: boolean;
   setBonuses: CardSetBonus[];
   recommendedEquipment: string[];
-  element?: string;
 }
 
 export type EquipmentSlot = 1 | 2 | 3;
@@ -123,8 +118,6 @@ export interface Equipment extends Entity {
 export interface EquipmentSet extends Entity {
   stars: 5 | 6;
   pieces: [string, string, string];
-  /** Valor numérico do bônus de set. A confirmar. */
-  bonus?: Partial<Stats>;
 }
 
 export interface Bijuu extends Entity {

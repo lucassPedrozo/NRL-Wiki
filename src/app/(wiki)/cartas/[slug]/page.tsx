@@ -7,8 +7,8 @@ import { ClassBadge } from "@/components/wiki/class-badge";
 import { EntryLayout } from "@/components/wiki/entry-layout";
 import { CardStats } from "@/components/wiki/card-stats";
 import { InfoboxRow } from "@/components/wiki/infobox";
+import { LikeButton } from "@/components/wiki/like-button";
 import { Obtention } from "@/components/wiki/obtention";
-import { Pending } from "@/components/wiki/pending";
 import { RarityBadge, RarityStars } from "@/components/wiki/rarity";
 import { Section } from "@/components/wiki/section";
 import { JutsuList } from "@/components/wiki/stats";
@@ -58,13 +58,9 @@ export default async function CardPage({ params }: Props) {
       <EntryLayout
         header={
           <>
-            <PageHeader
-              title={card.name}
-              kind="Carta"
-              lede={card.summary}
-              mock={card.mock}
-              updatedAt={card.updatedAt}
-            />
+            <PageHeader title={card.name} kind="Carta" lede={card.summary} updatedAt={card.updatedAt}>
+              <LikeButton slug={card.slug} name={card.name} />
+            </PageHeader>
             <Section
               title="Status"
               className="mb-12"
@@ -72,8 +68,7 @@ export default async function CardPage({ params }: Props) {
             >
               <CardStats name={card.name} levels={card.levels} setBonuses={card.setBonuses} />
               <p className="mt-3 max-w-[68ch] text-sm text-muted-foreground">
-                Valores do nível 1 de cada estrela, como o Atlas do jogo exibe. A coluna “Sem rótulo” é um
-                quinto valor da ficha, mostrado com um ícone de ninja; o que ele representa está <Pending />.
+                Valores do nível 1 de cada estrela, como o Atlas do jogo exibe.
               </p>
             </Section>
           </>
@@ -93,7 +88,6 @@ export default async function CardPage({ params }: Props) {
             <InfoboxRow label="Obtenção">
               <Obtention card={card} />
             </InfoboxRow>
-            <InfoboxRow label="Elemento">{card.element ?? <Pending />}</InfoboxRow>
             <InfoboxRow label="Jutsus">{card.jutsus.map((jutsu) => jutsu.name).join(", ")}</InfoboxRow>
           </>
         }
@@ -105,7 +99,7 @@ export default async function CardPage({ params }: Props) {
         <Section
           title="Adicional do conjunto"
           hint="adicional-conjunto"
-          description="Bônus extra que a carta ganha nos estágios finais da evolução."
+          description="Bônus extra que a carta ganha a partir de 5★+1, quando usa 3 peças de equipamento da mesma raridade."
         >
           {card.setBonuses.length === 0 ? (
             <p className="text-muted-foreground">Nenhum adicional registrado.</p>
@@ -114,7 +108,7 @@ export default async function CardPage({ params }: Props) {
               <Table aria-label={`Adicional do conjunto de ${card.name}`}>
                 <TableHeader>
                   <TableRow className="hover:bg-transparent">
-                    <TableHead>Requisito</TableHead>
+                    <TableHead className="w-32">Requisito</TableHead>
                     <TableHead>Bônus</TableHead>
                   </TableRow>
                 </TableHeader>
@@ -158,7 +152,7 @@ export default async function CardPage({ params }: Props) {
             <Table>
               <TableHeader>
                 <TableRow className="hover:bg-transparent">
-                  <TableHead>Slot</TableHead>
+                  <TableHead className="w-16">Slot</TableHead>
                   <TableHead>Equipamento</TableHead>
                   <TableHead>Raridade</TableHead>
                   <TableHead>Bônus</TableHead>

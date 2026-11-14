@@ -31,15 +31,13 @@ export function BonusControl({
         </label>
         <InfoTip term="adicional-conjunto" />
       </span>
-      {enabled && (
-        <Segmented<BonusStage>
-          className="animate-fade-in"
-          label="Somar o adicional do conjunto até o estágio"
-          value={stage}
-          onChange={onStageChange}
-          options={BONUS_STAGES}
-        />
-      )}
+      <Segmented<BonusStage>
+        label="Somar o adicional do conjunto até o estágio"
+        value={stage}
+        onChange={onStageChange}
+        options={BONUS_STAGES}
+        disabled={!enabled}
+      />
     </div>
   );
 }

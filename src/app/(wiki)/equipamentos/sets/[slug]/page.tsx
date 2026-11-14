@@ -5,11 +5,16 @@ import { PageHeader } from "@/components/layout/page-header";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { EntryLayout } from "@/components/wiki/entry-layout";
 import { InfoboxRow } from "@/components/wiki/infobox";
-import { Pending } from "@/components/wiki/pending";
 import { RarityStars } from "@/components/wiki/rarity";
 import { Section } from "@/components/wiki/section";
 import { SetRule } from "@/components/wiki/set-rule";
 import { formatStatBonus } from "@/lib/format";
+import {
+  IN_DEVELOPMENT_SLUG,
+  InDevelopmentPage,
+  inDevelopmentMetadata,
+  staticParamsOrPlaceholder,
+} from "@/components/wiki/in-development-page";
 import { pageMetadata } from "@/lib/metadata";
 import { getEquipmentBySlugs, getEquipmentSetBySlug, getEquipmentSets } from "@/lib/repository";
 
@@ -19,21 +24,29 @@ export const dynamicParams = false;
 
 export async function generateStaticParams() {
   const sets = await getEquipmentSets();
-  return sets.map((set) => ({ slug: set.slug }));
+  return staticParamsOrPlaceholder(sets.map((set) => set.slug));
 }
 
 export async function generateMetadata({ params }: Props) {
-  const set = await getEquipmentSetBySlug((await params).slug);
+  const { slug } = await params;
+  if (slug === IN_DEVELOPMENT_SLUG) return inDevelopmentMetadata;
+  const set = await getEquipmentSetBySlug(slug);
   if (!set) return {};
   return pageMetadata({
     title: set.name,
-    description: `${set.summary} Peças, status e bônus de set.`,
+    description: `${set.summary} Peças, status e como o set libera o adicional do conjunto da carta.`,
     path: `/equipamentos/sets/${set.slug}/`,
   });
 }
 
 export default async function SetPage({ params }: Props) {
-  const set = await getEquipmentSetBySlug((await params).slug);
+  const { slug } = await params;
+  if (slug === IN_DEVELOPMENT_SLUG) {
+    return (
+      <InDevelopmentPage section="Sets de equipamento" href="/equipamentos/sets/" kind="Set de equipamento" />
+    );
+  }
+  const set = await getEquipmentSetBySlug(slug);
   if (!set) notFound();
   const pieces = await getEquipmentBySlugs(set.pieces);
 
@@ -52,7 +65,6 @@ export default async function SetPage({ params }: Props) {
             title={set.name}
             kind="Set de equipamento"
             lede={set.summary}
-            mock={set.mock}
             updatedAt={set.updatedAt}
           />
         }
@@ -63,9 +75,7 @@ export default async function SetPage({ params }: Props) {
               <RarityStars stars={set.stars} />
             </InfoboxRow>
             <InfoboxRow label="Peças">{pieces.length}</InfoboxRow>
-            <InfoboxRow label="Bônus de set">
-              {set.bonus ? formatStatBonus(set.bonus) : <Pending />}
-            </InfoboxRow>
+            <InfoboxRow label="Bônus de set">Adicional do conjunto da carta</InfoboxRow>
           </>
         }
       >

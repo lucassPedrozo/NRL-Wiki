@@ -1,18 +1,15 @@
-import { ArrowRight, FlaskConical } from "lucide-react";
+import { ArrowRight, Hammer } from "lucide-react";
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import { Topbar } from "@/components/layout/topbar";
 import { SearchTrigger } from "@/components/search/search-trigger";
-import { ClassBadge } from "@/components/wiki/class-badge";
 import { IconTile } from "@/components/wiki/icon-tile";
-import { InfoTip } from "@/components/wiki/info-tip";
 import { Infobox, InfoboxRow } from "@/components/wiki/infobox";
 import { OfficialLogo } from "@/components/wiki/official-logo";
 import { Pending } from "@/components/wiki/pending";
 import { RarityBadge } from "@/components/wiki/rarity";
 import { Section } from "@/components/wiki/section";
-import { SectionIcon } from "@/components/wiki/section-icon";
-import { formatDate, formatNumber } from "@/lib/format";
+import { formatDate } from "@/lib/format";
 import { pageMetadata } from "@/lib/metadata";
 import {
   getBijuus,
@@ -20,7 +17,6 @@ import {
   getEquipment,
   getEquipmentSets,
   getGaps,
-  getGuides,
   getItems,
   getRunes,
   getUpdates,
@@ -62,38 +58,20 @@ const FIRST_STEPS = [
   },
 ];
 
-const QUICK_LINKS = [
-  { title: "Cartas", href: "/cartas/", icon: "cartas" },
-  { title: "Evoluir cartas", href: "/guias/melhoria-de-cartas/", icon: "melhoria-de-cartas" },
-  { title: "Códigos", href: "/guias/codigos/", icon: "codigos" },
-  { title: "Glossário", href: "/glossario/", icon: "glossario" },
-];
-
 const stagger = (index: number) => ({ "--i": index }) as CSSProperties;
 
 export default async function HomePage() {
-  const [cards, equipment, sets, bijuus, runes, items, guides, updates, gaps] = await Promise.all([
+  const [cards, equipment, sets, bijuus, runes, items, updates, gaps] = await Promise.all([
     getCards(),
     getEquipment(),
     getEquipmentSets(),
     getBijuus(),
     getRunes(),
     getItems(),
-    getGuides(),
     getUpdates(5),
     getGaps(),
   ]);
 
-  // Cartas que dá para conseguir hoje, comparadas em 6★ pela soma de Ataque + HP.
-  const featured = cards
-    .filter((card) => !card.material && !card.unobtainable)
-    .flatMap((card) => {
-      const top = card.levels.find((level) => level.stars === 6);
-      return top?.image ? [{ card, top, total: top.ataque + top.vida }] : [];
-    })
-    .sort((a, b) => b.total - a.total)
-    .slice(0, 6);
-  const fan = featured.slice(0, 3);
   const characters = cards.filter((card) => !card.material);
 
   const sections = [
@@ -116,7 +94,7 @@ export default async function HomePage() {
       href: "/equipamentos/sets/",
       icon: "sets",
       count: sets.length,
-      text: "Grupos de 3 peças que, juntas, dão um bônus extra a partir de 5★.",
+      text: "Grupos de 3 peças da mesma raridade. Com as 3 equipadas, a carta ganha o adicional do conjunto.",
     },
     {
       title: "Bijuus",
@@ -165,18 +143,13 @@ export default async function HomePage() {
           className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-background to-transparent"
         />
 
-        <div className="relative grid items-center gap-10 px-4 pt-12 pb-14 sm:px-6 lg:px-8 @4xl/main:grid-cols-[minmax(0,1fr)_20rem] @4xl/main:pt-16 @4xl/main:pb-20">
+        <div className="relative px-4 pt-12 pb-14 sm:px-6 lg:px-8 @4xl/main:pt-16 @4xl/main:pb-20">
           <div className="stagger max-w-[40rem]">
             <p className="eyebrow" style={stagger(0)}>
               Wiki da comunidade · não oficial
             </p>
-            <h1
-              id="titulo"
-              className="mt-3 text-3xl leading-[1.05] @3xl/main:text-[2.75rem]"
-              style={stagger(1)}
-            >
-              Ninja Return Legends,
-              <span className="block text-primary">explicado do começo ao fim.</span>
+            <h1 id="titulo" className="mt-4" style={stagger(1)}>
+              <OfficialLogo size="large" className="h-24 @3xl/main:h-32" />
             </h1>
             <p className="mt-4 max-w-[52ch] text-md leading-relaxed text-muted-foreground" style={stagger(2)}>
               Ninja Return Legends é um jogo de cartas para celular com tema ninja: você monta uma equipe de
@@ -186,70 +159,9 @@ export default async function HomePage() {
             <div className="mt-7 max-w-[34rem]" style={stagger(3)}>
               <SearchTrigger />
             </div>
-            <ul className="mt-4 flex flex-wrap gap-2" style={stagger(4)} aria-label="Atalhos">
-              {QUICK_LINKS.map((link) => (
-                <li key={link.href}>
-                  <Link
-                    href={link.href}
-                    className="inline-flex h-8 items-center gap-1.5 rounded-full border border-border bg-background/70 px-3 text-sm text-muted-foreground backdrop-blur transition-colors hover:border-border-strong hover:text-foreground"
-                  >
-                    <SectionIcon name={link.icon} className="size-3.5" />
-                    {link.title}
-                  </Link>
-                </li>
-              ))}
-            </ul>
           </div>
-
-          {/* Três cartas em leque; abrem um pouco no hover. */}
-          {fan.length === 3 && (
-            <div className="group/fan relative mx-auto hidden h-72 w-72 @4xl/main:block" aria-hidden>
-              {fan.map(({ card, top }, index) => {
-                const pose = [
-                  "-rotate-10 -translate-x-20 translate-y-4 group-hover/fan:-rotate-14 group-hover/fan:-translate-x-28",
-                  "z-10 -translate-y-2 group-hover/fan:-translate-y-5",
-                  "rotate-10 translate-x-20 translate-y-4 group-hover/fan:rotate-14 group-hover/fan:translate-x-28",
-                ][index];
-                return (
-                  <div
-                    key={card.slug}
-                    className="absolute inset-x-0 top-0 mx-auto w-44 animate-fade-up"
-                    style={{ animationDelay: `${200 + index * 90}ms` }}
-                  >
-                    <div
-                      className={`overflow-hidden rounded-xl border border-r6/60 bg-card shadow-[var(--shadow-lift)] transition-transform duration-500 ease-(--ease-out) ${pose}`}
-                    >
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img
-                        src={top.image!.src}
-                        width={top.image!.width}
-                        height={top.image!.height}
-                        alt=""
-                        className="aspect-[4/5] w-full object-cover"
-                      />
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-          )}
         </div>
       </section>
-
-      {/* Números da wiki ----------------------------------------------------- */}
-      <dl className="stagger mt-8 grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-border bg-border @2xl/main:grid-cols-4">
-        {[
-          { label: "cartas catalogadas", value: characters.length },
-          { label: "equipamentos", value: equipment.length },
-          { label: "runas", value: runes.length },
-          { label: "guias", value: guides.length },
-        ].map((stat, index) => (
-          <div key={stat.label} className="flex flex-col-reverse bg-card px-5 py-4" style={stagger(index)}>
-            <dt className="text-sm text-muted-foreground">{stat.label}</dt>
-            <dd className="font-display text-2xl font-semibold tabular-nums">{formatNumber(stat.value)}</dd>
-          </div>
-        ))}
-      </dl>
 
       {/* Primeiros passos ---------------------------------------------------- */}
       <Section
@@ -301,7 +213,9 @@ export default async function HomePage() {
                     <span className="font-semibold transition-colors group-hover:text-primary">
                       {section.title}
                     </span>
-                    <span className="text-sm text-muted-foreground tabular-nums">{section.count}</span>
+                    <span className="text-sm text-muted-foreground tabular-nums">
+                      {section.count > 0 ? section.count : "Em desenvolvimento"}
+                    </span>
                   </span>
                   <span className="mt-1 block text-sm leading-relaxed text-muted-foreground">
                     {section.text}
@@ -312,63 +226,6 @@ export default async function HomePage() {
           ))}
         </ul>
       </Section>
-
-      {/* Cartas em destaque -------------------------------------------------- */}
-      {featured.length > 0 && (
-        <Section
-          title="Destaques em 6★"
-          id="destaques"
-          description={
-            <span className="inline-flex flex-wrap items-center gap-1">
-              Entre as cartas que dá para conseguir hoje, ordenadas pela soma de Ataque + HP.
-              <InfoTip term="ataque-hp" />
-            </span>
-          }
-          action={
-            <Link href="/cartas/" className="inline-flex items-center gap-1 text-primary hover:underline">
-              Ver todas
-              <ArrowRight className="size-3.5" aria-hidden />
-            </Link>
-          }
-        >
-          <ol className="grid grid-cols-2 gap-3 @2xl/main:grid-cols-3 @5xl/main:grid-cols-6">
-            {featured.map(({ card, top }, index) => (
-              <li key={card.slug}>
-                <Link
-                  href={`/cartas/${card.slug}/`}
-                  className="lift group flex h-full flex-col overflow-hidden rounded-xl border border-border bg-card"
-                >
-                  <span className="relative block overflow-hidden">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src={top.image!.src}
-                      width={top.image!.width}
-                      height={top.image!.height}
-                      alt=""
-                      loading="lazy"
-                      decoding="async"
-                      className="zoom-img aspect-[4/5] w-full object-cover"
-                    />
-                    <span className="absolute top-2 left-2 flex size-6 items-center justify-center rounded-full bg-background/85 font-display text-xs font-semibold backdrop-blur">
-                      {index + 1}
-                    </span>
-                  </span>
-                  <span className="flex flex-1 flex-col gap-1.5 p-3">
-                    <span className="truncate font-semibold transition-colors group-hover:text-primary">
-                      {card.name}
-                    </span>
-                    <ClassBadge value={card.class} className="text-xs text-muted-foreground" />
-                    <span className="mt-auto pt-1 text-xs text-muted-foreground tabular-nums">
-                      <span className="text-stat-attack">{formatNumber(top.ataque)}</span> ataque ·{" "}
-                      <span className="text-stat-hp">{formatNumber(top.vida)}</span> HP
-                    </span>
-                  </span>
-                </Link>
-              </li>
-            ))}
-          </ol>
-        </Section>
-      )}
 
       {/* Como ler ------------------------------------------------------------ */}
       <Section
@@ -406,13 +263,13 @@ export default async function HomePage() {
           <div className="rounded-xl border border-border bg-card p-4">
             <dt>
               <span className="inline-flex h-6 items-center gap-1.5 rounded-full border border-dashed border-border-strong px-2.5 text-xs text-muted-foreground">
-                <FlaskConical className="size-3.5" aria-hidden />
-                Valores provisórios
+                <Hammer className="size-3.5" aria-hidden />
+                Em desenvolvimento
               </span>
             </dt>
             <dd className="mt-2.5 text-sm text-muted-foreground">
-              <strong className="font-semibold text-foreground">Números de exemplo.</strong> A página existe,
-              mas os valores ainda não foram conferidos no jogo. Use só como referência.
+              <strong className="font-semibold text-foreground">Seção ainda não mapeada.</strong> A wiki não
+              inventa nomes nem valores: o conteúdo entra quando for confirmado no jogo.
             </dd>
           </div>
           <div className="rounded-xl border border-border bg-card p-4">

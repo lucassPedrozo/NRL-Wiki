@@ -2,6 +2,11 @@ import type { Update } from "@/types/wiki";
 
 export const updates: Update[] = [
   {
+    date: "2026-11-14",
+    title: "Runas: níveis 9 e 10 confirmados para os 7 atributos",
+    href: "/runas/",
+  },
+  {
     date: "2026-11-13",
     title: "Runas: níveis 3 a 8 conferidos em capturas do jogo, com siglas e formato do ícone por nível",
     href: "/runas/",

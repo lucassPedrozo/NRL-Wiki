@@ -9,6 +9,12 @@ import { Section } from "@/components/wiki/section";
 import { SetRule } from "@/components/wiki/set-rule";
 import { StatRows } from "@/components/wiki/stats";
 import { WikiImage } from "@/components/wiki/wiki-image";
+import {
+  IN_DEVELOPMENT_SLUG,
+  InDevelopmentPage,
+  inDevelopmentMetadata,
+  staticParamsOrPlaceholder,
+} from "@/components/wiki/in-development-page";
 import { pageMetadata } from "@/lib/metadata";
 import {
   getCardsUsingEquipment,
@@ -24,11 +30,13 @@ export const dynamicParams = false;
 
 export async function generateStaticParams() {
   const equipment = await getEquipment();
-  return equipment.map((piece) => ({ slug: piece.slug }));
+  return staticParamsOrPlaceholder(equipment.map((piece) => piece.slug));
 }
 
 export async function generateMetadata({ params }: Props) {
-  const piece = await getEquipmentBySlug((await params).slug);
+  const { slug } = await params;
+  if (slug === IN_DEVELOPMENT_SLUG) return inDevelopmentMetadata;
+  const piece = await getEquipmentBySlug(slug);
   if (!piece) return {};
   return pageMetadata({
     title: `${piece.name} (${piece.stars}★)`,
@@ -38,7 +46,11 @@ export async function generateMetadata({ params }: Props) {
 }
 
 export default async function EquipmentDetailPage({ params }: Props) {
-  const piece = await getEquipmentBySlug((await params).slug);
+  const { slug } = await params;
+  if (slug === IN_DEVELOPMENT_SLUG) {
+    return <InDevelopmentPage section="Equipamentos" href="/equipamentos/" kind="Equipamento" />;
+  }
+  const piece = await getEquipmentBySlug(slug);
   if (!piece) notFound();
 
   const [set, users] = await Promise.all([
@@ -56,7 +68,6 @@ export default async function EquipmentDetailPage({ params }: Props) {
             title={piece.name}
             kind="Equipamento"
             lede={piece.summary}
-            mock={piece.mock}
             updatedAt={piece.updatedAt}
           />
         }

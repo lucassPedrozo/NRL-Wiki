@@ -12,10 +12,10 @@ export const guides: Guide[] = [
   {
     slug: "formacao-e-combate",
     title: "Formação e combate",
-    summary: "Posições em filas, turnos, jutsus, combos e o papel das bijuus.",
+    summary: "As 5 cartas no campo 2×3, turnos, jutsus, combos e o papel das bijuus.",
     category: "combate",
     order: 2,
-    updatedAt: "2026-11-13",
+    updatedAt: "2026-11-14",
   },
   {
     slug: "eventos",

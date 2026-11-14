@@ -1,11 +1,20 @@
 "use client";
 
 import type { ColumnDef, SortingState } from "@tanstack/react-table";
-import { ArrowDownWideNarrow, ArrowUpNarrowWide, Check, Plus, SlidersHorizontal, Star } from "lucide-react";
+import {
+  ArrowDownWideNarrow,
+  ArrowUpNarrowWide,
+  Check,
+  Heart,
+  Plus,
+  SlidersHorizontal,
+  Star,
+} from "lucide-react";
 import Link from "next/link";
 import { type CSSProperties, useMemo, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { COMPARE_LIMIT, compareHref, useCompareSelection } from "@/lib/compare";
+import { type LikesState, useLikes } from "@/lib/likes";
 import { type BonusStage, setBonusTotal } from "@/lib/set-bonus";
 import { cn } from "@/lib/utils";
 import type { Card, CardClass, CardSetBonus, Stars } from "@/types/wiki";
@@ -48,13 +57,14 @@ type ResolvedRow = CardRow & {
   bonusAtaque: number;
   bonusVida: number;
   image?: string;
+  likes: number;
 };
 
 /** "max" mostra cada carta na maior estrela registrada. */
 type StarChoice = Stars | "max";
 type Availability = "todas" | "disponiveis" | "indisponiveis";
 type Kind = "personagens" | "materiais" | "todas";
-type SortKey = "total" | "ataque" | "vida" | "stars" | "name";
+type SortKey = "total" | "ataque" | "vida" | "likes" | "stars" | "name";
 type CompareState = { selected: string[]; full: boolean; toggle: (slug: string) => void };
 
 const CLASSES: CardClass[] = ["Ataque", "Defesa", "Cura", "Equilíbrio", "Híbrido"];
@@ -62,6 +72,7 @@ const SORT_LABELS: Record<SortKey, string> = {
   total: "Ataque + HP",
   ataque: "Ataque",
   vida: "HP",
+  likes: "Curtidas",
   stars: "Raridade",
   name: "Nome",
 };
@@ -145,10 +156,10 @@ function Stat({
   stat: "ataque" | "vida";
 }) {
   return (
-    <span className="flex flex-col items-end gap-0.5">
-      <StatMeter stat={stat} value={value} max={max} />
+    <span className="flex flex-col items-end">
+      <StatMeter stat={stat} value={value} max={max} layout="inline" />
       {bonus > 0 && (
-        <span className="text-[0.6875rem] text-muted-foreground tabular-nums">
+        <span className="text-[0.6875rem] leading-tight text-muted-foreground tabular-nums">
           +{bonus.toLocaleString("pt-BR")} conj.
         </span>
       )}
@@ -159,15 +170,16 @@ function Stat({
 function buildColumns(
   max: { ataque: number; vida: number },
   compare: CompareState,
+  likes: Pick<LikesState, "status" | "liked">,
 ): ColumnDef<ResolvedRow>[] {
   return [
     {
       accessorKey: "name",
       header: "Carta",
-      meta: { sticky: true },
+      meta: { sticky: true, width: "22%" },
       sortingFn: (a, b) => a.original.name.localeCompare(b.original.name, "pt-BR"),
       cell: ({ row }) => (
-        <div className="flex items-center gap-3">
+        <div className="flex min-w-0 items-center gap-3">
           <CompareToggle
             name={row.original.name}
             checked={compare.selected.includes(row.original.slug)}
@@ -176,10 +188,11 @@ function buildColumns(
           />
           <Link
             href={`/cartas/${row.original.slug}/`}
-            className="flex items-center gap-3 font-medium whitespace-nowrap hover:text-primary"
+            className="flex min-w-0 items-center gap-3 font-medium hover:text-primary"
+            title={row.original.name}
           >
             <CardThumb src={row.original.image} size="sm" />
-            {row.original.name}
+            <span className="truncate">{row.original.name}</span>
           </Link>
         </div>
       ),
@@ -187,6 +200,7 @@ function buildColumns(
     {
       accessorKey: "stars",
       header: "Raridade",
+      meta: { width: "10%" },
       sortDescFirst: true,
       filterFn: (row, _id, value: Stars[] | undefined) => starsFilterFn(row.original.stars, value),
       cell: ({ row }) => (
@@ -203,14 +217,15 @@ function buildColumns(
     {
       accessorKey: "class",
       header: "Classe",
+      meta: { width: "11%" },
       filterFn: (row, _id, value: CardClass[] | undefined) =>
         !value?.length || value.includes(row.original.class),
-      cell: ({ row }) => <ClassBadge value={row.original.class} />,
+      cell: ({ row }) => <ClassBadge value={row.original.class} className="flex" />,
     },
     {
       accessorKey: "ataque",
       header: "Ataque",
-      meta: { numeric: true },
+      meta: { numeric: true, width: "12%" },
       sortDescFirst: true,
       cell: ({ row }) => (
         <Stat stat="ataque" value={row.original.ataque} bonus={row.original.bonusAtaque} max={max.ataque} />
@@ -219,7 +234,7 @@ function buildColumns(
     {
       accessorKey: "vida",
       header: "HP",
-      meta: { numeric: true },
+      meta: { numeric: true, width: "12%" },
       sortDescFirst: true,
       cell: ({ row }) => (
         <Stat stat="vida" value={row.original.vida} bonus={row.original.bonusVida} max={max.vida} />
@@ -228,7 +243,7 @@ function buildColumns(
     {
       accessorKey: "total",
       header: "Ataque + HP",
-      meta: { numeric: true },
+      meta: { numeric: true, width: "11%" },
       sortDescFirst: true,
       cell: ({ getValue }) => (
         <span className="font-medium tabular-nums">{getValue<number>().toLocaleString("pt-BR")}</span>
@@ -237,14 +252,34 @@ function buildColumns(
     {
       accessorKey: "obtainedFrom",
       header: "Obtenção",
+      meta: { width: "16%" },
       cell: ({ getValue }) => (
-        <span
-          className="block max-w-56 truncate text-muted-foreground"
-          title={getValue<string | undefined>()}
-        >
+        <span className="block truncate text-muted-foreground" title={getValue<string | undefined>()}>
           {getValue<string | undefined>() ?? "—"}
         </span>
       ),
+    },
+    {
+      accessorKey: "likes",
+      header: () => (
+        <span title="Curtidas" className="inline-flex">
+          <Heart className="size-3.5" aria-hidden />
+          <span className="sr-only">Curtidas</span>
+        </span>
+      ),
+      meta: { numeric: true, width: "6%" },
+      sortDescFirst: true,
+      cell: ({ row }) =>
+        likes.status === "ready" ? (
+          <span className="inline-flex items-center gap-1 tabular-nums">
+            {likes.liked.has(row.original.slug) && (
+              <Heart className="size-3 fill-current text-primary" aria-label="Você curtiu" />
+            )}
+            {row.original.likes.toLocaleString("pt-BR")}
+          </span>
+        ) : (
+          <span className="text-muted-foreground">–</span>
+        ),
     },
   ];
 }
@@ -359,6 +394,7 @@ export function CardsTable({ data }: { data: CardRow[] }) {
   const [moreFilters, setMoreFilters] = useState(false);
   const [sorting, setSorting] = useState<SortingState>([{ id: "total", desc: true }]);
   const { selected, toggle, clear, full } = useCompareSelection();
+  const { status: likesStatus, counts: likeCounts, liked } = useLikes();
 
   const jutsuOptions = useMemo(
     () =>
@@ -392,11 +428,12 @@ export function CardsTable({ data }: { data: CardRow[] }) {
             total: ataque + vida,
             bonusAtaque: bonus.ataque,
             bonusVida: bonus.vida,
+            likes: likeCounts[row.slug] ?? 0,
             image: level.image,
           },
         ];
       }),
-    [data, choice, withBonus, stage, availability, kind, jutsu, passiveOnly],
+    [data, choice, withBonus, stage, availability, kind, jutsu, passiveOnly, likeCounts],
   );
   const max = useMemo(
     () => ({
@@ -406,7 +443,10 @@ export function CardsTable({ data }: { data: CardRow[] }) {
     [rows],
   );
   const compare = useMemo<CompareState>(() => ({ selected, full, toggle }), [selected, full, toggle]);
-  const columns = useMemo(() => buildColumns(max, compare), [max, compare]);
+  const columns = useMemo(
+    () => buildColumns(max, compare, { status: likesStatus, liked }),
+    [max, compare, likesStatus, liked],
+  );
   const rarities = useMemo(
     () => [...new Set(data.map((row) => row.stars))].sort((a, b) => a - b) as Stars[],
     [data],
@@ -453,11 +493,14 @@ export function CardsTable({ data }: { data: CardRow[] }) {
               >
                 <SlidersHorizontal aria-hidden />
                 Mais filtros
-                {extraActive > 0 && (
-                  <span className="rounded-sm bg-primary px-1 text-[0.6875rem] text-primary-foreground tabular-nums">
-                    {extraActive}
-                  </span>
-                )}
+                <span
+                  className={cn(
+                    "min-w-4 rounded-sm px-1 text-center text-[0.6875rem] tabular-nums transition-colors",
+                    extraActive > 0 ? "bg-primary text-primary-foreground" : "bg-muted text-muted-foreground",
+                  )}
+                >
+                  {extraActive}
+                </span>
               </Button>
               {moreFilters && (
                 <div className="grid w-full animate-fade-up gap-4 rounded-xl border border-border bg-card p-4 shadow-[var(--shadow-card)] @3xl/main:grid-cols-2">
@@ -517,28 +560,27 @@ export function CardsTable({ data }: { data: CardRow[] }) {
                       options={[{ value: "passiva", label: "Com habilidade passiva" }]}
                     />
                   </div>
-                  {extraActive > 0 && (
-                    <Button
-                      variant="ghost"
-                      size="sm"
-                      className="justify-self-start"
-                      onClick={() => {
-                        setKind("personagens");
-                        setAvailability("todas");
-                        setJutsu("");
-                        setPassiveOnly(false);
-                      }}
-                    >
-                      Limpar estes filtros
-                    </Button>
-                  )}
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    className="justify-self-start"
+                    disabled={extraActive === 0}
+                    onClick={() => {
+                      setKind("personagens");
+                      setAvailability("todas");
+                      setJutsu("");
+                      setPassiveOnly(false);
+                    }}
+                  >
+                    Limpar estes filtros
+                  </Button>
                 </div>
               )}
             </>
           );
         }}
         controls={
-          <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+          <>
             <div className="flex flex-wrap items-center gap-2">
               <LabelWithTip term="status-em" className="text-sm text-muted-foreground">
                 Status em
@@ -579,7 +621,7 @@ export function CardsTable({ data }: { data: CardRow[] }) {
                   ))}
                 </select>
               </label>
-              {sortKey === "total" && <InfoTip term="ataque-hp" />}
+              <InfoTip term="ataque-hp" />
               <Button
                 variant="outline"
                 size="icon-sm"
@@ -599,7 +641,7 @@ export function CardsTable({ data }: { data: CardRow[] }) {
               stage={stage}
               onStageChange={setStage}
             />
-          </div>
+          </>
         }
         renderGrid={(visible) => <CardGallery rows={visible} max={max} compare={compare} />}
       />

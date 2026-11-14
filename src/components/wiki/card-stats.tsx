@@ -155,11 +155,10 @@ export function CardStats({
         <Table aria-label={`Status de ${name} por estrela`}>
           <TableHeader>
             <TableRow className="hover:bg-transparent">
-              <TableHead>Estrela</TableHead>
+              <TableHead className="w-24">Estrela</TableHead>
               <TableHead data-numeric>Nível máx.</TableHead>
               <TableHead data-numeric>Ataque</TableHead>
               <TableHead data-numeric>HP</TableHead>
-              <TableHead data-numeric>Sem rótulo</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
@@ -169,7 +168,7 @@ export function CardStats({
                 onClick={() => setStars(item.stars)}
                 className={cn(
                   "cursor-pointer",
-                  item.stars === stars && "bg-accent shadow-[inset_2px_0_0_var(--primary)] hover:bg-accent",
+                  item.stars === stars && "bg-accent font-medium hover:bg-accent",
                 )}
               >
                 <TableCell>
@@ -178,9 +177,6 @@ export function CardStats({
                 <TableCell data-numeric>{item.levelCap}</TableCell>
                 <TableCell data-numeric>{formatNumber(item.ataque + bonusAt(item.stars).ataque)}</TableCell>
                 <TableCell data-numeric>{formatNumber(item.vida + bonusAt(item.stars).vida)}</TableCell>
-                <TableCell data-numeric className="text-muted-foreground">
-                  {item.unlabeled ?? "—"}
-                </TableCell>
               </TableRow>
             ))}
           </TableBody>

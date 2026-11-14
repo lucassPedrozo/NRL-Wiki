@@ -1,6 +1,6 @@
 import type { IconKey } from "@/lib/icons";
 import { getBijuus, getEquipmentSets, getGuides, getItems, getRunes } from "@/lib/repository";
-import { OFFICIAL_SITE } from "@/lib/site";
+import { AUTHOR, OFFICIAL_SITE } from "@/lib/site";
 
 export interface NavLink {
   title: string;
@@ -78,6 +78,9 @@ export async function getNavData(): Promise<NavData> {
       { title: "Glossário", href: "/glossario/", icon: "glossario" },
       { title: "A confirmar", href: "/a-confirmar/", icon: "a-confirmar" },
     ],
-    external: [{ title: "Site oficial", href: OFFICIAL_SITE, icon: "externo" }],
+    external: [
+      { title: `Desenvolvido por ${AUTHOR.name}`, href: AUTHOR.url, icon: "autor" },
+      { title: "Site oficial", href: OFFICIAL_SITE, icon: "externo" },
+    ],
   };
 }

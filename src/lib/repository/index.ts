@@ -1,7 +1,7 @@
 /**
  * Camada de repositório: único ponto de acesso aos dados da wiki.
  *
- * Hoje lê os arquivos mock de src/data. Para trocar por um banco, reimplemente estas
+ * Hoje lê os arquivos de dados de src/data. Para trocar por um banco, reimplemente estas
  * funções mantendo as assinaturas (todas já são assíncronas). Nenhuma página importa
  * src/data diretamente; a regra de lint `no-restricted-imports` garante isso.
  */
@@ -165,7 +165,6 @@ export async function getUpdates(limit?: number): Promise<Update[]> {
 
 /** Monta a lista de regras não confirmadas a partir dos campos vazios nos dados. */
 export async function getGaps(): Promise<Gap[]> {
-  const cardLink = (card: Card) => ({ name: card.name, href: `/cartas/${card.slug}/` });
   const missingQuantity = progression.some((step) =>
     step.costs.some((cost) => cost.kind === "item" && cost.quantity === undefined),
   );
@@ -183,63 +182,39 @@ export async function getGaps(): Promise<Gap[]> {
         : [],
     },
     {
-      topic: "Valor numérico dos bônus de set",
-      description:
-        "Equipar 3 peças da mesma raridade, a partir de 5★, concede um bônus adicional. O valor desse bônus em cada raridade não foi confirmado.",
-      affects: equipmentSets
-        .filter((set) => !set.bonus)
-        .map((set) => ({ name: set.name, href: `/equipamentos/sets/${set.slug}/` })),
-    },
-    {
-      topic: "Elementos das cartas",
-      description:
-        "As classes (Ataque, Defesa, Cura, Equilíbrio e Híbrido) estão confirmadas. Não está confirmado se as cartas também têm elemento.",
-      affects: cards.filter((card) => !card.element).map(cardLink),
-    },
-    {
-      topic: "Valor sem rótulo na ficha da carta",
-      description:
-        "A ficha de cada carta mostra um quinto valor com ícone de ninja e sem rótulo. Nas cartas registradas ele vale 1, 3, 7, 18 e 30 de 2★ a 6★, igual para todas. O que ele representa ainda não foi confirmado.",
-      affects: cards
-        .filter((card) => card.levels.some((level) => level.unlabeled !== undefined))
-        .map(cardLink),
-    },
-    {
-      topic: "Número de posições na formação",
-      description:
-        "A formação é organizada em filas, mas a quantidade de posições e de cartas por fila ainda não foi confirmada.",
-      affects: [{ name: "Guia de formação e combate", href: "/guias/formacao-e-combate/" }],
-    },
-    {
       topic: "Medidor de fúria das bijuus",
       description: "Não está confirmado quanto o medidor de fúria precisa acumular nem o que o enche.",
-      affects: bijuus
-        .filter((bijuu) => bijuu.furyMax === undefined)
-        .map((bijuu) => ({ name: bijuu.name, href: `/bijuus/${bijuu.slug}/` })),
+      affects: [
+        { name: "Guia de formação e combate", href: "/guias/formacao-e-combate/" },
+        ...bijuus
+          .filter((bijuu) => bijuu.furyMax === undefined)
+          .map((bijuu) => ({ name: bijuu.name, href: `/bijuus/${bijuu.slug}/` })),
+      ],
     },
     {
       topic: "Valores das runas por nível",
       description:
-        "Os níveis 1 e 3 a 8 já foram vistos no jogo, mas não em todas as runas; faltam o nível 2, os níveis 9 e 10 e alguns níveis de cada runa. Também falta confirmar se a fusão cobra ouro além do preço das runas nível 1.",
+        "Os níveis 1 e 3 a 10 já foram vistos no jogo, mas não em todas as runas; faltam o nível 2 e alguns níveis intermediários de cada runa. Também falta confirmar se a fusão cobra ouro além do preço das runas nível 1.",
       affects: runes
         .filter((rune) => rune.values.length < 10 || rune.values.some((value) => value === null))
         .map((rune) => ({ name: rune.name, href: `/runas/${rune.slug}/` })),
     },
     {
-      topic: "Moedas e taxas de obtenção",
-      description: "As fontes de cada item e moeda e as taxas de obtenção não foram confirmadas.",
+      topic: "Taxas de obtenção de itens e moedas",
+      description:
+        "As fontes gerais já são conhecidas: jornada, prêmios diários, semanais e mensais e compra com dinheiro real, entre outras. Ainda não se sabe quais itens vêm de cada fonte nem em que quantidade.",
       affects: items
-        .filter((item) => !item.source || !item.dropRate)
+        .filter((item) => !item.dropRate)
         .map((item) => ({ name: item.name, href: `/itens/${item.slug}/` })),
     },
     {
-      topic: "Nomes oficiais e valores de status",
+      topic: "Seções em desenvolvimento",
       description:
-        "As cartas já usam nomes e status do jogo. Equipamentos, bijuus, runas e itens ainda têm nomes descritivos e valores provisórios, marcados com o selo “Valores provisórios”.",
+        "Equipamentos, sets e bijuus ainda não foram mapeados no jogo, e a lista de itens tem só os que já foram vistos. A wiki não inventa nomes nem valores: essas seções aparecem como “Em desenvolvimento” até haver dados confirmados.",
       affects: [
         { name: "Equipamentos", href: "/equipamentos/" },
+        { name: "Sets de equipamento", href: "/equipamentos/sets/" },
         { name: "Bijuus", href: "/bijuus/" },
-        { name: "Runas", href: "/runas/" },
         { name: "Itens", href: "/itens/" },
       ],
     },

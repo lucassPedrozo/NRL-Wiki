@@ -11,7 +11,7 @@ interface Option<V> {
 }
 
 const itemClass =
-  "inline-flex h-8 items-center justify-center gap-1.5 rounded-md px-2.5 text-sm font-medium whitespace-nowrap transition-[color,background-color,border-color,box-shadow,transform] duration-150 outline-none focus-visible:ring-2 active:scale-[0.96] focus-visible:ring-ring [&_svg]:size-3.5 [&_svg]:shrink-0";
+  "inline-flex h-8 items-center justify-center gap-1.5 rounded-md px-2.5 text-sm font-medium whitespace-nowrap transition-[color,background-color,border-color,box-shadow,transform] duration-150 outline-none focus-visible:ring-2 active:scale-[0.96] focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-40 [&_svg]:size-3.5 [&_svg]:shrink-0";
 
 /**
  * Seleção única em botões segmentados (ex.: estrela exibida, modo de visualização).
@@ -22,20 +22,24 @@ export function Segmented<V extends string | number>({
   options,
   value,
   onChange,
+  disabled,
   className,
 }: {
   label: string;
   options: Option<V>[];
   value: V;
   onChange: (value: V) => void;
+  /** Mantém o controle no lugar, acinzentado, para o layout não mudar quando ele for liberado. */
+  disabled?: boolean;
   className?: string;
 }) {
   return (
     <div
       role="radiogroup"
       aria-label={label}
+      aria-disabled={disabled || undefined}
       className={cn(
-        "inline-flex max-w-full items-center gap-0.5 overflow-x-auto rounded-lg border border-border bg-card p-0.5",
+        "inline-flex max-w-full items-center gap-0.5 overflow-x-auto rounded-lg border border-border bg-card p-0.5 transition-opacity duration-150 aria-disabled:opacity-50",
         className,
       )}
     >
@@ -48,9 +52,11 @@ export function Segmented<V extends string | number>({
             role="radio"
             aria-checked={checked}
             aria-label={option.ariaLabel}
+            disabled={disabled}
             onClick={() => onChange(option.value)}
             className={cn(
               itemClass,
+              "disabled:opacity-100",
               checked
                 ? "bg-accent text-foreground shadow-[inset_0_0_0_1px_var(--border-strong)]"
                 : "text-muted-foreground hover:text-foreground",
@@ -104,15 +110,14 @@ export function ChipGroup<V extends string | number>({
           </button>
         );
       })}
-      {value.length > 0 && (
-        <button
-          type="button"
-          onClick={() => onChange([])}
-          className={cn(itemClass, "text-muted-foreground hover:text-foreground")}
-        >
-          Limpar
-        </button>
-      )}
+      <button
+        type="button"
+        disabled={value.length === 0}
+        onClick={() => onChange([])}
+        className={cn(itemClass, "text-muted-foreground hover:text-foreground")}
+      >
+        Limpar
+      </button>
     </div>
   );
 }
