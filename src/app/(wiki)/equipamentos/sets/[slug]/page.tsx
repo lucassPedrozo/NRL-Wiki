@@ -8,7 +8,7 @@ import { InfoboxRow } from "@/components/wiki/infobox";
 import { RarityStars } from "@/components/wiki/rarity";
 import { Section } from "@/components/wiki/section";
 import { SetRule } from "@/components/wiki/set-rule";
-import { formatStatBonus } from "@/lib/format";
+import { EQUIPMENT_TYPE_LABELS, formatStatBonus } from "@/lib/format";
 import {
   IN_DEVELOPMENT_SLUG,
   InDevelopmentPage,
@@ -83,7 +83,7 @@ export default async function SetPage({ params }: Props) {
           <Table>
             <TableHeader>
               <TableRow className="hover:bg-transparent">
-                <TableHead>Slot</TableHead>
+                <TableHead>Tipo</TableHead>
                 <TableHead>Peça</TableHead>
                 <TableHead>Bônus da peça</TableHead>
               </TableRow>
@@ -91,7 +91,7 @@ export default async function SetPage({ params }: Props) {
             <TableBody>
               {pieces.map((piece) => (
                 <TableRow key={piece.slug}>
-                  <TableCell className="tabular-nums">{piece.slot}</TableCell>
+                  <TableCell>{EQUIPMENT_TYPE_LABELS[piece.type]}</TableCell>
                   <TableCell>
                     <Link
                       href={`/equipamentos/${piece.slug}/`}
