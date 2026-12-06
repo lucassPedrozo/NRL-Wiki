@@ -37,62 +37,83 @@ export function RuneCostTable({ steps, shapes }: { steps: RuneCostStep[]; shapes
   );
 }
 
-/** Valor de um nível: confirmado no jogo, aproximado pela curva de crescimento ou ausente. */
-export function runeValueAt(rune: Rune, index: number) {
-  const confirmed = rune.values[index];
-  if (confirmed !== null && confirmed !== undefined) return { value: confirmed, estimated: false };
-  const estimate = rune.estimates?.[index];
-  if (estimate !== null && estimate !== undefined) return { value: estimate, estimated: true };
-  return null;
+export type RuneLevelStatus = "confere" | "diverge" | "catalogo" | "ausente";
+
+/** Valor de um nível: o visto no jogo e o do catálogo, e se os dois conferem. */
+export function runeLevel(rune: Rune, index: number) {
+  const seen = rune.values[index] ?? null;
+  const catalog = rune.catalogValues?.[index] ?? null;
+  const status: RuneLevelStatus =
+    seen !== null && catalog !== null
+      ? seen === catalog
+        ? "confere"
+        : "diverge"
+      : seen !== null
+        ? "confere"
+        : catalog !== null
+          ? "catalogo"
+          : "ausente";
+  return { seen, catalog, status, shown: seen ?? catalog };
 }
 
-function Approx({ value }: { value: number }) {
+const STATUS_LABELS: Record<RuneLevelStatus, string> = {
+  confere: "Visto no jogo",
+  diverge: "Jogo e catálogo divergem",
+  catalogo: "Só no catálogo",
+  ausente: "A confirmar",
+};
+
+/** Valor do catálogo para um nível ainda não visto no jogo. */
+function CatalogOnly({ value }: { value: number }) {
   return (
-    <span
-      className="text-muted-foreground italic"
-      title="Valor aproximado: ainda não visto nesta runa no jogo"
-    >
-      ≈ {formatNumber(value)}
+    <span className="text-muted-foreground italic" title="Valor do catálogo do jogo; ainda não visto no jogo">
+      {formatNumber(value)}
     </span>
   );
 }
 
-/** Valor de uma runa em cada nível, com o crescimento sobre o nível anterior. */
+/** Valor de uma runa em cada nível: o visto no jogo, o do catálogo e o crescimento sobre o nível anterior. */
 export function RuneValueTable({ rune }: { rune: Rune }) {
   return (
     <Table aria-label={`Valores da runa ${rune.name} por nível`}>
       <TableHeader>
         <TableRow className="hover:bg-transparent">
           <TableHead>Nível</TableHead>
-          <TableHead data-numeric>{rune.name}</TableHead>
+          <TableHead data-numeric>No jogo</TableHead>
+          <TableHead data-numeric>Catálogo</TableHead>
           <TableHead data-numeric>Sobre o nível anterior</TableHead>
           <TableHead>Situação</TableHead>
         </TableRow>
       </TableHeader>
       <TableBody>
         {rune.values.map((_, index) => {
-          const current = runeValueAt(rune, index);
-          const previous = index > 0 ? runeValueAt(rune, index - 1) : null;
-          const approxRatio = current?.estimated || previous?.estimated;
+          const current = runeLevel(rune, index);
+          const previous = index > 0 ? runeLevel(rune, index - 1) : null;
           return (
             <TableRow key={index}>
               <TableCell className="font-medium tabular-nums">Nv. {index + 1}</TableCell>
               <TableCell data-numeric>
-                {!current ? (
-                  <Pending />
-                ) : current.estimated ? (
-                  <Approx value={current.value} />
+                {current.seen !== null ? (
+                  formatNumber(current.seen)
                 ) : (
-                  formatNumber(current.value)
+                  <span className="text-muted-foreground">—</span>
                 )}
               </TableCell>
+              <TableCell
+                data-numeric
+                className={
+                  current.status === "diverge" ? "font-medium text-primary" : "text-muted-foreground"
+                }
+              >
+                {current.catalog !== null ? formatNumber(current.catalog) : "—"}
+              </TableCell>
               <TableCell data-numeric className="text-muted-foreground">
-                {current && previous
-                  ? `${approxRatio ? "≈ " : ""}×${(current.value / previous.value).toFixed(2).replace(".", ",")}`
+                {current.shown !== null && previous?.shown
+                  ? `×${(current.shown / previous.shown).toFixed(2).replace(".", ",")}`
                   : "—"}
               </TableCell>
               <TableCell className="text-xs text-muted-foreground">
-                {!current ? "A confirmar" : current.estimated ? "Aproximado" : "Confirmado no jogo"}
+                {current.status === "ausente" ? <Pending /> : STATUS_LABELS[current.status]}
               </TableCell>
             </TableRow>
           );
@@ -110,7 +131,7 @@ export function RuneMatrix({ runes }: { runes: Rune[] }) {
       <TableHeader>
         <TableRow className="hover:bg-transparent">
           <TableHead className="sticky left-0 z-10 bg-muted">Runa</TableHead>
-          <TableHead>Confirmados</TableHead>
+          <TableHead>Vistos no jogo</TableHead>
           {levels.map((level) => (
             <TableHead key={level} data-numeric>
               Nv. {level}
@@ -133,15 +154,25 @@ export function RuneMatrix({ runes }: { runes: Rune[] }) {
               {rune.values.filter((value) => value !== null).length} de {rune.values.length}
             </TableCell>
             {rune.values.map((_, index) => {
-              const current = runeValueAt(rune, index);
+              const current = runeLevel(rune, index);
               return (
                 <TableCell key={index} data-numeric className="whitespace-nowrap">
-                  {!current ? (
+                  {current.status === "ausente" ? (
                     <span className="text-muted-foreground">—</span>
-                  ) : current.estimated ? (
-                    <Approx value={current.value} />
+                  ) : current.status === "catalogo" ? (
+                    <CatalogOnly value={current.catalog!} />
                   ) : (
-                    formatNumber(current.value)
+                    <>
+                      {formatNumber(current.seen!)}
+                      {current.status === "diverge" && (
+                        <sup
+                          className="ml-0.5 text-primary"
+                          title={`Catálogo do jogo: ${formatNumber(current.catalog!)}`}
+                        >
+                          ≠
+                        </sup>
+                      )}
+                    </>
                   )}
                 </TableCell>
               );
