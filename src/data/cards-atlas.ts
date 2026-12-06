@@ -3147,4 +3147,661 @@ export const atlasCards: Card[] = [
     noSetBonus: true,
     unobtainable: true,
   }),
+  // Cartas conferidas no Atlas do jogo em 06/12/2026 (captura de tela de cada estrela, lida por OCR e
+  // conferida à mão nos valores duvidosos). Estas cartas só tinham os atributos base do catálogo.
+  // Todas as estrelas do Atlas aparecem aqui; "Obter caminho" só entra quando a ficha o mostra.
+  atlasCard({
+    slug: "anko-de-natal",
+    updatedAt: "2026-12-06",
+    name: "Anko de Natal",
+    class: "Ataque",
+    stars: 5,
+    levels: [
+      [5, 1365, 1396],
+      [6, 1638, 1675],
+    ],
+    jutsus: [
+      j(
+        "Folha Explosiva",
+        "comum",
+        "Uma explosão capaz de mudar tudo, causando 70% do ataque no inimigo à sua frente!",
+      ),
+      j(
+        "Caminho da serpente",
+        "ativa",
+        "Rajada de serpentes que acerta 2 inimigos aleatórios, causando 95% do ataque e reduzindo o ataque deles em 10% por 2 rodadas.",
+      ),
+    ],
+  }),
+  atlasCard({
+    slug: "chiyo",
+    updatedAt: "2026-12-06",
+    name: "Chiyo",
+    class: "Equilíbrio",
+    stars: 4,
+    levels: [
+      [4, 620, 1696],
+      [5, 705, 1927],
+      [6, 846, 2313],
+    ],
+    jutsus: [
+      j(
+        "Folha Explosiva",
+        "comum",
+        "Uma explosão capaz de mudar tudo, causando 70% do ataque no inimigo à sua frente!",
+      ),
+      j(
+        "Marionete",
+        "ativa",
+        "O fogo que nunca se apaga, moldado pela vontade divina, atinge a linha da frente inimiga, causando 100% do ataque em cada inimigo.",
+      ),
+    ],
+  }),
+  atlasCard({
+    slug: "danzo",
+    updatedAt: "2026-12-06",
+    name: "Danzo",
+    class: "Defesa",
+    stars: 4,
+    levels: [
+      [4, 279, 2772],
+      [5, 317, 3150],
+      [6, 381, 3780],
+    ],
+    jutsus: [
+      j(
+        "Folha Explosiva",
+        "comum",
+        "Uma explosão capaz de mudar tudo, causando 70% do ataque no inimigo à sua frente!",
+      ),
+      j(
+        "Tornado Cortante",
+        "ativa",
+        "Cria um poderoso tornado de vento que atinge todos os inimigos, causando 80% do ataque em cada um.",
+      ),
+    ],
+  }),
+  atlasCard({
+    slug: "guy",
+    updatedAt: "2026-12-06",
+    name: "Guy",
+    class: "Ataque",
+    stars: 4,
+    levels: [
+      [4, 1049, 1157],
+      [5, 1192, 1315],
+      [6, 1431, 1578],
+    ],
+    jutsus: [
+      j(
+        "Investida Direta",
+        "comum",
+        "Avança contra o adversário, acertando um golpe direto que causa 70% do ataque.",
+      ),
+      j("Tigre Diurno", "ativa", "Um tigre veloz que acerta 1 alvo à sua frente, causando 180% do ataque."),
+    ],
+  }),
+  atlasCard({
+    slug: "haku",
+    updatedAt: "2026-12-06",
+    name: "Haku",
+    class: "Equilíbrio",
+    stars: 4,
+    levels: [
+      [4, 706, 1685],
+      [5, 802, 1915],
+      [6, 963, 2298],
+    ],
+    jutsus: [
+      j("Kunai", "comum", "Lança uma Kunai, acertando o adversário e causando 70% do ataque."),
+      j(
+        "Dragão de Água",
+        "ativa",
+        "O Dragão de Água é disparado com precisão letal, atingindo 3 inimigos aleatórios com 70% do ataque, cortante e veloz como uma lâmina d'água.",
+      ),
+    ],
+  }),
+  atlasCard({
+    slug: "hidan",
+    updatedAt: "2026-12-06",
+    name: "Hidan",
+    class: "Defesa",
+    stars: 4,
+    levels: [
+      [4, 387, 2255],
+      [5, 440, 2562],
+      [6, 528, 3075],
+    ],
+    jutsus: [
+      j(
+        "Investida Direta",
+        "comum",
+        "Avança contra o adversário, acertando um golpe direto que causa 70% do ataque.",
+      ),
+      j(
+        "Preço da Maldição",
+        "ativa",
+        "Utiliza o sangue do adversário como forma de lançar uma maldição. Causa graves danos a um alvo: 100% do ataque.",
+      ),
+    ],
+  }),
+  atlasCard({
+    slug: "hiruzen",
+    updatedAt: "2026-12-06",
+    name: "Hiruzen",
+    class: "Defesa",
+    stars: 4,
+    levels: [
+      [4, 502, 2392],
+      [5, 571, 2718],
+      [6, 685, 3262],
+    ],
+    jutsus: [
+      j(
+        "Folha Explosiva",
+        "comum",
+        "Uma explosão capaz de mudar tudo, causando 70% do ataque no inimigo à sua frente!",
+      ),
+      j(
+        "Grande Aniquilação de Fogo",
+        "ativa",
+        "Expele uma muralha de chamas que varre o campo, atingindo todos os inimigos com 80% do ataque.",
+      ),
+    ],
+  }),
+  atlasCard({
+    slug: "jirobo",
+    updatedAt: "2026-12-06",
+    name: "Jirobo",
+    class: "Defesa",
+    stars: 3,
+    levels: [
+      [3, 263, 2082],
+      [4, 278, 2202],
+    ],
+    jutsus: [
+      j(
+        "Folha Explosiva",
+        "comum",
+        "Uma explosão capaz de mudar tudo, causando 70% do ataque no inimigo à sua frente!",
+      ),
+      j(
+        "Pedregulho",
+        "ativa",
+        "Lança uma palma de pedregulho, acertando 1 alvo à sua frente com 100% do ataque.",
+      ),
+    ],
+    noSetBonus: true,
+  }),
+  atlasCard({
+    slug: "jugo",
+    updatedAt: "2026-12-06",
+    name: "Jugo",
+    class: "Defesa",
+    stars: 4,
+    levels: [
+      [4, 313, 2381],
+      [5, 356, 2706],
+      [6, 427, 3247],
+    ],
+    jutsus: [
+      j(
+        "Investida Direta",
+        "comum",
+        "Avança contra o adversário, acertando um golpe direto que causa 70% do ataque.",
+      ),
+      j(
+        "Pedregulho",
+        "ativa",
+        "Lança uma palma de pedregulho, acertando 1 alvo à sua frente com 100% do ataque.",
+      ),
+    ],
+  }),
+  atlasCard({
+    slug: "kabuto",
+    updatedAt: "2026-12-06",
+    name: "Kabuto",
+    class: "Cura",
+    stars: 4,
+    levels: [
+      [4, 924, 1402],
+      [5, 1050, 1593],
+      [6, 1260, 1912],
+    ],
+    jutsus: [
+      j(
+        "Essência",
+        "comum",
+        "Utiliza chakra para curar os ferimentos do aliado com menor HP em 90% do ataque e recuperar sua energia vital.",
+      ),
+      j(
+        "Essência Vital",
+        "ativa",
+        "Concentra o poder da vida nos 3 aliados com menor porcentagem de HP, curando 50% do ataque em cada um.",
+      ),
+    ],
+  }),
+  atlasCard({
+    slug: "kakashi",
+    updatedAt: "2026-12-06",
+    name: "Kakashi",
+    class: "Ataque",
+    stars: 4,
+    levels: [
+      [4, 985, 1181],
+      [5, 1120, 1342],
+      [6, 1344, 1611],
+    ],
+    jutsus: [
+      j(
+        "Investida Direta",
+        "comum",
+        "Avança contra o adversário, acertando um golpe direto que causa 70% do ataque.",
+      ),
+      j("Kamui", "ativa", "Acerta o inimigo com menor HP em outra dimensão, causando 100% do ataque."),
+    ],
+  }),
+  atlasCard({
+    slug: "kakuzu",
+    updatedAt: "2026-12-06",
+    name: "Kakuzu",
+    class: "Ataque",
+    stars: 4,
+    levels: [
+      [4, 1080, 1314],
+      [5, 1227, 1493],
+      [6, 1473, 1792],
+    ],
+    jutsus: [
+      j(
+        "Folha Explosiva",
+        "comum",
+        "Uma explosão capaz de mudar tudo, causando 70% do ataque no inimigo à sua frente!",
+      ),
+      j(
+        "Grande Aniquilação de Fogo",
+        "ativa",
+        "Expele uma muralha de chamas que varre o campo, atingindo todos os inimigos com 80% do ataque.",
+      ),
+    ],
+  }),
+  atlasCard({
+    slug: "kankuro",
+    updatedAt: "2026-12-06",
+    name: "Kankuro",
+    class: "Equilíbrio",
+    stars: 4,
+    levels: [
+      [4, 611, 2024],
+      [5, 695, 2300],
+      [6, 834, 2760],
+    ],
+    jutsus: [
+      j(
+        "Folha Explosiva",
+        "comum",
+        "Uma explosão capaz de mudar tudo, causando 70% do ataque no inimigo à sua frente!",
+      ),
+      j(
+        "Marionete",
+        "ativa",
+        "O fogo que nunca se apaga, moldado pela vontade divina, atinge a linha da frente inimiga, causando 100% do ataque em cada inimigo.",
+      ),
+    ],
+    obtainedFrom: "Jornada dos Garotos",
+  }),
+  atlasCard({
+    slug: "kidomaru",
+    updatedAt: "2026-12-06",
+    name: "Kidomaru",
+    class: "Equilíbrio",
+    stars: 3,
+    levels: [
+      [3, 1040, 1560],
+      [4, 1100, 1650],
+    ],
+    jutsus: [
+      j(
+        "Folha Explosiva",
+        "comum",
+        "Uma explosão capaz de mudar tudo, causando 70% do ataque no inimigo à sua frente!",
+      ),
+      j(
+        "Esfera Espiral",
+        "ativa",
+        "Uma explosão que acerta 3 alvos aleatórios, causando 100% do ataque em cada um.",
+      ),
+    ],
+    noSetBonus: true,
+  }),
+  atlasCard({
+    slug: "killer-bee",
+    updatedAt: "2026-12-06",
+    name: "Killer Bee",
+    class: "Equilíbrio",
+    stars: 4,
+    levels: [
+      [4, 863, 2051],
+      [5, 981, 2331],
+      [6, 1177, 2797],
+    ],
+    jutsus: [
+      j(
+        "Investida Direta",
+        "comum",
+        "Avança contra o adversário, acertando um golpe direto que causa 70% do ataque.",
+      ),
+      j(
+        "Lariat Relâmpago",
+        "ativa",
+        "Arranca na velocidade do raio, freia junto do alvo e o atravessa com o lariat, causando 100% do ataque.",
+      ),
+    ],
+    obtainedFrom: "Avanço ninja / loja de cartas",
+  }),
+  atlasCard({
+    slug: "kimimaro",
+    updatedAt: "2026-12-06",
+    name: "Kimimaro",
+    class: "Equilíbrio",
+    stars: 4,
+    levels: [
+      [4, 1100, 1650],
+      [5, 1250, 1875],
+      [6, 1500, 2250],
+    ],
+    jutsus: [
+      j(
+        "Estilhaço de Osso",
+        "comum",
+        "Um osso é lançado como uma adaga, atingindo o inimigo à sua frente e causando 70% do ataque.",
+      ),
+      j(
+        "Ossos Devastadores",
+        "ativa",
+        "Lanças ósseas emergem do chão, perfurando todos os inimigos da linha de trás e causando 60% do ataque em cada um.",
+      ),
+    ],
+  }),
+  atlasCard({
+    slug: "minato-namikaze",
+    updatedAt: "2026-12-06",
+    name: "Minato Namikaze",
+    class: "Equilíbrio",
+    stars: 4,
+    levels: [
+      [4, 717, 1696],
+      [5, 815, 1927],
+      [6, 978, 2313],
+    ],
+    jutsus: [
+      j("Kunai", "comum", "Lança uma Kunai, acertando o adversário e causando 70% do ataque."),
+      j(
+        "Rasengan",
+        "ativa",
+        "Faz o chakra se concentrar na mão, fluindo sem parar em todas as direções, e o comprime em uma bola que atinge um único alvo à sua frente, causando 70% do ataque.",
+      ),
+    ],
+    obtainedFrom: "Loja de cartas",
+  }),
+  atlasCard({
+    slug: "obito-uchiha",
+    updatedAt: "2026-12-06",
+    name: "Obito Uchiha",
+    class: "Equilíbrio",
+    stars: 4,
+    levels: [
+      [4, 717, 1711],
+      [5, 815, 1945],
+      [6, 978, 2334],
+    ],
+    jutsus: [
+      j(
+        "Folha Explosiva",
+        "comum",
+        "Uma explosão capaz de mudar tudo, causando 70% do ataque no inimigo à sua frente!",
+      ),
+      j("Kamui", "ativa", "Acerta o inimigo com menor HP em outra dimensão, causando 100% do ataque."),
+    ],
+  }),
+  atlasCard({
+    slug: "orochimaru",
+    updatedAt: "2026-12-06",
+    name: "Orochimaru",
+    class: "Ataque",
+    stars: 4,
+    levels: [
+      [4, 988, 1251],
+      [5, 1123, 1422],
+      [6, 1348, 1707],
+    ],
+    jutsus: [
+      j(
+        "Folha Explosiva",
+        "comum",
+        "Uma explosão capaz de mudar tudo, causando 70% do ataque no inimigo à sua frente!",
+      ),
+      j(
+        "Caminho da serpente",
+        "ativa",
+        "Rajada de serpentes que acerta 2 inimigos aleatórios, causando 100% do ataque em cada um.",
+      ),
+    ],
+  }),
+  atlasCard({
+    slug: "sakon",
+    updatedAt: "2026-12-06",
+    name: "Sakon",
+    class: "Equilíbrio",
+    stars: 4,
+    levels: [
+      [4, 1100, 1650],
+      [5, 1250, 1875],
+      [6, 1500, 2250],
+    ],
+    jutsus: [
+      j(
+        "Folha Explosiva",
+        "comum",
+        "Uma explosão capaz de mudar tudo, causando 70% do ataque no inimigo à sua frente!",
+      ),
+      j(
+        "Presa sobre Presa",
+        "ativa",
+        "Ataque combinado com Akamaru resultando em um grande impacto em coluna, acertando até 2 inimigos da mesma coluna com 80% do ataque.",
+      ),
+    ],
+  }),
+  atlasCard({
+    slug: "sasori",
+    updatedAt: "2026-12-06",
+    name: "Sasori",
+    class: "Equilíbrio",
+    stars: 4,
+    levels: [
+      [4, 939, 2038],
+      [5, 1067, 2316],
+      [6, 1281, 2779],
+    ],
+    jutsus: [
+      j(
+        "Folha Explosiva",
+        "comum",
+        "Uma explosão capaz de mudar tudo, causando 70% do ataque no inimigo à sua frente!",
+      ),
+      j(
+        "Marionete",
+        "ativa",
+        "O fogo que nunca se apaga, moldado pela vontade divina, atinge a linha da frente inimiga, causando 100% do ataque em cada inimigo.",
+      ),
+    ],
+  }),
+  atlasCard({
+    slug: "shizune",
+    updatedAt: "2026-12-06",
+    name: "Shizune",
+    class: "Cura",
+    stars: 4,
+    levels: [
+      [4, 984, 1133],
+      [5, 1118, 1287],
+      [6, 1342, 1545],
+    ],
+    jutsus: [
+      j(
+        "Essência",
+        "comum",
+        "Utiliza chakra para curar os ferimentos do aliado com menor HP em 90% do ataque e recuperar sua energia vital.",
+      ),
+      j(
+        "Técnica curativa",
+        "ativa",
+        "Utiliza chakra para curar os ferimentos do aliado com menor HP em 110% do ataque e recuperar sua energia vital.",
+      ),
+    ],
+  }),
+  atlasCard({
+    slug: "tayuya",
+    updatedAt: "2026-12-06",
+    name: "Tayuya",
+    class: "Cura",
+    stars: 4,
+    levels: [
+      [4, 946, 1320],
+      [5, 1075, 1500],
+      [6, 1290, 1800],
+    ],
+    jutsus: [
+      j(
+        "Essência",
+        "comum",
+        "Utiliza chakra para curar os ferimentos do aliado com menor HP em 90% do ataque e recuperar sua energia vital.",
+      ),
+      j(
+        "Essência Vital",
+        "ativa",
+        "Concentra o poder da vida nos 3 aliados com menor porcentagem de HP, curando 50% do ataque em cada um.",
+      ),
+    ],
+  }),
+  atlasCard({
+    slug: "tsunade",
+    updatedAt: "2026-12-06",
+    name: "Tsunade",
+    class: "Cura",
+    stars: 4,
+    levels: [
+      [4, 935, 1386],
+      [5, 1062, 1575],
+      [6, 1275, 1890],
+    ],
+    jutsus: [
+      j(
+        "Essência",
+        "comum",
+        "Utiliza chakra para curar os ferimentos do aliado com menor HP em 90% do ataque e recuperar sua energia vital.",
+      ),
+      j(
+        "Bênção Vital",
+        "ativa",
+        "Onde a energia flui, a esperança renasce. Libera uma onda de energia restauradora, curando todos os aliados em 50% do ataque e renovando suas forças no campo de batalha.",
+      ),
+    ],
+  }),
+  atlasCard({
+    slug: "gaara",
+    updatedAt: "2026-12-06",
+    name: "Gaara",
+    class: "Equilíbrio",
+    stars: 2,
+    levels: [
+      [2, 756, 1563],
+      [3, 786, 1625],
+      [4, 831, 1719],
+      [5, 945, 1953],
+      [6, 1134, 2344],
+    ],
+    jutsus: [
+      j("Kunai", "comum", "Lança uma Kunai, acertando o adversário e causando 70% do ataque."),
+      j("Área do Deserto", "ativa", "Uma explosão que acerta o alvo mais próximo, causando 70% do ataque!"),
+    ],
+    obtainedFrom: "Jornada dos Garotos Sábios",
+  }),
+  atlasCard({
+    slug: "kiba-inuzuka",
+    updatedAt: "2026-12-06",
+    name: "Kiba Inuzuka",
+    class: "Ataque",
+    stars: 2,
+    levels: [
+      [2, 995, 1063],
+      [3, 1034, 1105],
+      [4, 1094, 1169],
+      [5, 1243, 1328],
+      [6, 1492, 1594],
+    ],
+    jutsus: [
+      j(
+        "Investida Direta",
+        "comum",
+        "Avança contra o adversário, acertando um golpe direto que causa 70% do ataque.",
+      ),
+      j(
+        "Presa sobre Presa",
+        "ativa",
+        "Ataque combinado com Akamaru resultando em um grande impacto em coluna, acertando até 2 inimigos da mesma coluna com 80% do ataque.",
+      ),
+    ],
+    obtainedFrom: "Jornada dos Garotos",
+  }),
+  atlasCard({
+    slug: "neji-hyuga",
+    updatedAt: "2026-12-06",
+    name: "Neji Hyuga",
+    class: "Equilíbrio",
+    stars: 2,
+    levels: [
+      [2, 654, 1458],
+      [3, 680, 1516],
+      [4, 719, 1603],
+      [5, 817, 1822],
+      [6, 981, 2187],
+    ],
+    jutsus: [
+      j("Kunai", "comum", "Lança uma Kunai, acertando o adversário e causando 70% do ataque."),
+      j(
+        "Parede de Fogo",
+        "ativa",
+        "8 Trigramas do clã Hyuga, passados de geração para geração, acertando todos os inimigos com 80% do ataque.",
+      ),
+    ],
+    obtainedFrom: "Jornada dos Garotos Sábios",
+  }),
+  atlasCard({
+    slug: "hinata",
+    updatedAt: "2026-12-06",
+    name: "Hinata",
+    class: "Cura",
+    stars: 2,
+    levels: [
+      [2, 920, 1000],
+      [3, 956, 1040],
+      [4, 1012, 1100],
+      [5, 1150, 1250],
+      [6, 1380, 1500],
+    ],
+    jutsus: [
+      j(
+        "Essência",
+        "comum",
+        "Utiliza chakra para curar os ferimentos do aliado com menor HP em 90% do ataque e recuperar sua energia vital.",
+      ),
+      j(
+        "Bênção Vital",
+        "ativa",
+        "Onde a energia flui, a esperança renasce. Libera uma onda de energia restauradora, curando todos os aliados em 50% do ataque e renovando suas forças no campo de batalha.",
+      ),
+    ],
+    obtainedFrom: "Jornada das Garotas",
+  }),
 ];

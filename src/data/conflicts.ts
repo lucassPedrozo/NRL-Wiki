@@ -38,6 +38,27 @@ export const manualConflicts: DataConflict[] = [
     affects: [{ name: "Lee", href: "/cartas/lee/" }],
   },
   {
+    topic: "Estrela inicial de Gaara, Kiba, Neji, Jirobo e Kidomaru",
+    description:
+      "O Atlas mostra Gaara, Kiba e Neji desde 2★ (o catálogo diz 3★) e Jirobo e Kidomaru desde 3★ (o catálogo diz 4★), cada uma com os status que a ficha traz.",
+    resolution: "Como no Lee, a wiki mantém a estrela que o Atlas mostra.",
+    affects: [
+      { name: "Gaara", href: "/cartas/gaara/" },
+      { name: "Kiba Inuzuka", href: "/cartas/kiba-inuzuka/" },
+      { name: "Neji Hyuga", href: "/cartas/neji-hyuga/" },
+      { name: "Jirobo", href: "/cartas/jirobo/" },
+      { name: "Kidomaru", href: "/cartas/kidomaru/" },
+    ],
+  },
+  {
+    topic: "Rebalanceamento 3.2.0 do jogo",
+    description:
+      "Em 06/12/2026 o jogo exibia um anúncio da atualização 3.2.0: as batalhas estão sendo rebalanceadas em todos os servidores (atributos, dano das especiais e cura, personagem por personagem), a descrição das habilidades passa a mostrar o valor exato de cada ninja, e a previsão é terminar até 07/12/2026, com alguns valores ainda podendo mudar.",
+    resolution:
+      "Os status e textos de jutsu da wiki foram lidos antes de o balanceamento terminar. Vale reconferir no jogo depois de 07/12/2026.",
+    affects: [{ name: "Cartas", href: "/cartas/" }],
+  },
+  {
     topic: "Estrela inicial do Lee Embriagado",
     description: "A gravação do Atlas só mostrou Lee Embriagado em 6★. O catálogo diz que ele começa em 5★.",
     resolution: "A wiki usa 5★ do catálogo. Os status em 5★ ficam a confirmar.",

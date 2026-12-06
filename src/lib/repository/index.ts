@@ -246,7 +246,7 @@ export async function getConflicts(): Promise<DataConflict[]> {
   const runeConflicts = runes.filter((rune) =>
     rune.values.some((value, index) => value !== null && value !== rune.catalogValues?.[index]),
   );
-  const fury = bijuus.filter((bijuu) => bijuu.furySkillCode && !bijuu.furyAttack);
+  const fury = bijuus.filter((bijuu) => bijuu.furySkillCode && bijuu.furyAttack);
 
   const generated: DataConflict[] = [
     {
@@ -276,8 +276,9 @@ export async function getConflicts(): Promise<DataConflict[]> {
     {
       topic: "Ataque de fúria das bijuus",
       description:
-        "No catálogo, o golpe de cada bijuu aponta para o código de um jutsu de carta (Shukaku e Kokuo → Tornado Cortante; Matatabi e Isobu → Esfera Espiral). Parece reaproveitamento de código, não o golpe real.",
-      resolution: "A wiki guarda o código e deixa o ataque de fúria a confirmar.",
+        "No catálogo, o golpe de cada bijuu aponta para o código de um jutsu de carta (por exemplo, Shukaku e Kokuo → Action_Kokuo; Matatabi e Isobu → Action_Matatabi). O Atlas de Bestas do jogo mostra a “Habilidade Ativa” de cada bijuu, e ela não precisa coincidir com o código.",
+      resolution:
+        "A wiki mostra o nome e o texto vistos na ficha do Atlas e guarda o código do catálogo à parte.",
       affects: fury.map((bijuu) => ({ name: bijuu.name, href: `/bijuus/${bijuu.slug}/` })),
     },
   ];
@@ -299,6 +300,7 @@ export async function getGaps(): Promise<Gap[]> {
   const itemsNoImage = items.filter((item) => !item.image).sort(byName);
   const equipmentNoImage = equipment.filter((piece) => !piece.image);
   const bijuusNoImage = bijuus.filter((bijuu) => !bijuu.image);
+  const petsNoImage = pets.filter((pet) => !pet.image);
 
   const gaps: Gap[] = [
     {
@@ -345,11 +347,11 @@ export async function getGaps(): Promise<Gap[]> {
       affects: noSource.map(cardLink),
     },
     {
-      topic: "Bijuus: bônus de equipe e ataque de fúria",
+      topic: "Bijuus: bônus de equipe e texto do ataque de fúria",
       description:
-        "O catálogo traz o ataque base, o nível máximo e o medidor de fúria (máximo, ganho por ataque e valor inicial), mas não o bônus que a bijuu dá à equipe nem o golpe real de fúria.",
+        "O catálogo traz o ataque base, o nível máximo e o medidor de fúria (máximo, ganho por ataque e valor inicial), mas não o bônus que a bijuu dá à equipe. O texto da habilidade ativa foi lido no Atlas de Bestas; o da Chomei ficou cortado na tela.",
       affects: bijuus
-        .filter((bijuu) => !bijuu.teamBonus || !bijuu.furyAttack)
+        .filter((bijuu) => !bijuu.teamBonus || bijuu.slug === "chomei")
         .map((bijuu) => ({ name: bijuu.name, href: `/bijuus/${bijuu.slug}/` })),
     },
     {
@@ -370,12 +372,12 @@ export async function getGaps(): Promise<Gap[]> {
     },
     {
       topic: "Imagens que faltam",
-      description: `A extração não trouxe imagem para os ${pets.length} pets de batalha, para ${bijuusNoImage.length} bijuus, para ${itemsNoImage.length} itens e para ${equipmentNoImage.length === 1 ? "1 equipamento" : `${equipmentNoImage.length} equipamentos`}.`,
+      description: `A extração não trouxe imagem para ${petsNoImage.length === 1 ? "1 pet" : `${petsNoImage.length} pets`}, para ${bijuusNoImage.length} bijuus, para ${itemsNoImage.length} itens e para ${equipmentNoImage.length === 1 ? "1 equipamento" : `${equipmentNoImage.length} equipamentos`}.`,
       affects: [
+        ...petsNoImage.map((pet) => ({ name: pet.name, href: `/pets/${pet.slug}/` })),
         ...bijuusNoImage.map((bijuu) => ({ name: bijuu.name, href: `/bijuus/${bijuu.slug}/` })),
         ...equipmentNoImage.map((piece) => ({ name: piece.name, href: `/equipamentos/${piece.slug}/` })),
         ...itemsNoImage.map((item) => ({ name: item.name, href: `/itens/${item.slug}/` })),
-        { name: "Pets", href: "/pets/" },
       ],
     },
     {
