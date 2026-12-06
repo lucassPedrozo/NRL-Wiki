@@ -22,4 +22,16 @@
       "migrations_dir": "migrations",
     },
   ],
+  // Previews das branches (`npx wrangler preview`, comando de preview na Cloudflare). As
+  // associações não são herdadas do nível de cima, então o D1 precisa ser repetido aqui.
+  // Decisão: os previews usam o mesmo banco de curtidas da produção.
+  "previews": {
+    "d1_databases": [
+      {
+        "binding": "DB",
+        "database_name": "nrl-wiki-likes",
+        "database_id": "992e2e6a-406e-419a-84c6-c33ca87b44c9",
+      },
+    ],
+  },
 }
