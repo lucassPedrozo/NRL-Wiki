@@ -36,8 +36,8 @@ export default async function RunePage({ params }: Props) {
   if (!rune) notFound();
   const [rules, costs] = await Promise.all([getRuneRules(), getRuneCostTable()]);
   const known = rune.values.filter((value) => value !== null).length;
-  const estimated = rune.values.filter(
-    (value, index) => value === null && rune.estimates?.[index] != null,
+  const diverging = rune.values.filter(
+    (value, index) => value !== null && rune.catalogValues && value !== rune.catalogValues[index],
   ).length;
 
   return (
@@ -58,25 +58,37 @@ export default async function RunePage({ params }: Props) {
             <InfoboxRow label="No jogo">{rune.attribute}</InfoboxRow>
             <InfoboxRow label="Nível 1">{formatNumber(rune.values[0] ?? 0)}</InfoboxRow>
             <InfoboxRow label="Nível máximo">{rules.maxLevel}</InfoboxRow>
-            <InfoboxRow label="Níveis confirmados">
+            <InfoboxRow label="Vistos no jogo">
               {known} de {rules.maxLevel}
             </InfoboxRow>
-            {estimated > 0 && <InfoboxRow label="Níveis aproximados">{estimated}</InfoboxRow>}
+            {rune.catalogValues && (
+              <InfoboxRow label="Divergem do catálogo" hint="catalogo">
+                {diverging} de {known}
+              </InfoboxRow>
+            )}
             <InfoboxRow label="Preço (nv. 1)">{rules.baseGoldCost} de ouro</InfoboxRow>
             <InfoboxRow label="Obtenção">{rune.source ?? <Pending />}</InfoboxRow>
           </>
         }
       >
         <Section title="Valor por nível">
+          {rune.description && <p className="mb-5 max-w-[68ch]">Texto do jogo: “{rune.description}”</p>}
           <RuneValueTable rune={rune} />
           <p className="mt-3 max-w-[68ch] text-sm text-muted-foreground">
-            “×” mostra quantas vezes o valor cresceu sobre o nível anterior.
+            “No jogo” são os valores vistos nas capturas; “Catálogo” são os do catálogo extraído do jogo. “×”
+            mostra quantas vezes o valor cresceu sobre o nível anterior (com o valor do jogo, ou o do catálogo
+            onde o jogo ainda não foi visto).
           </p>
-          {rune.estimateNote && (
+          {diverging > 0 && (
             <div className="mt-4">
-              <Callout title="Valores aproximados">
+              <Callout title="Jogo e catálogo divergem">
                 <p>
-                  Os níveis marcados com “≈” ainda não foram vistos nesta runa no jogo. {rune.estimateNote}
+                  Em {diverging} {diverging === 1 ? "nível" : "níveis"}, o valor do catálogo é diferente do
+                  visto no jogo. A wiki mostra os dois até a diferença ser explicada.{" "}
+                  <Link href="/a-confirmar/#conflitos" className="text-primary hover:underline">
+                    Ver conflitos
+                  </Link>
+                  .
                 </p>
               </Callout>
             </div>

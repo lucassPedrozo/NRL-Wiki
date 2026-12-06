@@ -6,6 +6,7 @@ import {
   getEquipmentSets,
   getGuides,
   getItems,
+  getPets,
   getRunes,
 } from "@/lib/repository";
 import { SITE_URL } from "@/lib/site";
@@ -14,13 +15,14 @@ import { SITE_URL } from "@/lib/site";
 export const dynamic = "force-static";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const [cards, equipment, sets, bijuus, runes, items, guides] = await Promise.all([
+  const [cards, equipment, sets, bijuus, runes, items, pets, guides] = await Promise.all([
     getCards(),
     getEquipment(),
     getEquipmentSets(),
     getBijuus(),
     getRunes(),
     getItems(),
+    getPets(),
     getGuides(),
   ]);
 
@@ -37,6 +39,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     entry("/bijuus/"),
     entry("/runas/"),
     entry("/itens/"),
+    entry("/pets/"),
     entry("/guias/"),
     entry("/a-confirmar/"),
     entry("/glossario/"),
@@ -46,6 +49,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...bijuus.map((b) => entry(`/bijuus/${b.slug}/`, b.updatedAt)),
     ...runes.map((r) => entry(`/runas/${r.slug}/`, r.updatedAt)),
     ...items.map((i) => entry(`/itens/${i.slug}/`, i.updatedAt)),
+    ...pets.map((p) => entry(`/pets/${p.slug}/`, p.updatedAt)),
     ...guides.map((g) => entry(`/guias/${g.slug}/`, g.updatedAt)),
   ];
 }

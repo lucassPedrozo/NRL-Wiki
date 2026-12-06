@@ -35,7 +35,7 @@ export function WikiImage({ image, name, ratio = "3/4", priority = false, classN
           loading={priority ? "eager" : "lazy"}
           decoding="async"
           fetchPriority={priority ? "high" : "auto"}
-          className="size-full object-cover"
+          className={cn("size-full", image.fit === "contain" ? "object-contain p-2" : "object-cover")}
         />
       </div>
     );

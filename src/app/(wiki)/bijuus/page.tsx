@@ -4,6 +4,7 @@ import type { CSSProperties } from "react";
 import { PageHeader } from "@/components/layout/page-header";
 import { Topbar } from "@/components/layout/topbar";
 import { InDevelopment } from "@/components/wiki/in-development";
+import { Pending } from "@/components/wiki/pending";
 import { LabelWithTip } from "@/components/wiki/info-tip";
 import { formatStatBonus } from "@/lib/format";
 import { pageMetadata } from "@/lib/metadata";
@@ -11,7 +12,8 @@ import { getBijuus } from "@/lib/repository";
 
 export const metadata = pageMetadata({
   title: "Bijuus",
-  description: "Bijuus de Ninja Return Legends: bônus de equipe no início da batalha e ataque de fúria.",
+  description:
+    "Bijuus de Ninja Return Legends: raridade, ataque base, medidor de fúria, bônus de equipe e atributos em batalha.",
   path: "/bijuus/",
 });
 
@@ -24,13 +26,25 @@ export default async function BijuusPage() {
         title="Bijuus"
         icon="bijuus"
         kind="Catálogo"
-        lede="Bijuus são invocações que lutam ao lado da sua equipe. No início da batalha, elas fortalecem todas as cartas. Durante o combate, um medidor de fúria enche e, quando completo, a bijuu ataca sozinha."
+        lede="Bijuus são invocações que lutam ao lado da sua equipe. No início da batalha, elas fortalecem todas as cartas. Durante o combate, um medidor de fúria enche e, quando completo, a bijuu ataca sozinha. Ataque, nível máximo e medidor de fúria vêm do catálogo do jogo."
       />
       {bijuus.length === 0 && <InDevelopment />}
       <ul className="stagger grid gap-4 @3xl/main:grid-cols-2 @6xl/main:grid-cols-3">
         {bijuus.map((bijuu, index) => (
           <li key={bijuu.slug} style={{ "--i": index } as CSSProperties}>
             <article className="lift group relative flex h-full flex-col rounded-xl border border-border bg-card p-5">
+              {bijuu.image && (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
+                  src={bijuu.image.src}
+                  width={bijuu.image.width}
+                  height={bijuu.image.height}
+                  alt=""
+                  loading="lazy"
+                  decoding="async"
+                  className="mb-4 aspect-square w-full rounded-lg bg-muted object-contain p-2"
+                />
+              )}
               <h2 className="text-lg">
                 <Link
                   href={`/bijuus/${bijuu.slug}/`}
@@ -46,7 +60,9 @@ export default async function BijuusPage() {
                     <Users className="size-3.5" aria-hidden />
                     Bônus para a equipe
                   </dt>
-                  <dd className="mt-0.5 font-medium tabular-nums">{formatStatBonus(bijuu.teamBonus)}</dd>
+                  <dd className="relative z-10 mt-0.5 justify-self-start font-medium tabular-nums">
+                    {bijuu.teamBonus ? formatStatBonus(bijuu.teamBonus) : <Pending />}
+                  </dd>
                 </div>
                 <div>
                   <dt className="flex items-center gap-1.5 text-xs text-muted-foreground">
@@ -57,8 +73,15 @@ export default async function BijuusPage() {
                     </LabelWithTip>
                   </dt>
                   <dd className="mt-0.5">
-                    <span className="font-medium">{bijuu.furyAttack.name}</span>
-                    <span className="mt-0.5 block text-muted-foreground">{bijuu.furyAttack.description}</span>
+                    {bijuu.furyMax !== undefined && (
+                      <span className="block text-muted-foreground tabular-nums">
+                        Medidor {bijuu.furyMax} · começa com {bijuu.furyInitial ?? "?"} · +
+                        {bijuu.furyPerAttack ?? "?"} por ataque
+                      </span>
+                    )}
+                    <span className="relative z-10 mt-0.5 inline-flex items-center gap-1.5">
+                      Golpe: {bijuu.furyAttack?.name ?? <Pending />}
+                    </span>
                   </dd>
                 </div>
               </dl>

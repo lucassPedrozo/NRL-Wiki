@@ -11,6 +11,7 @@ const COLUMNS = [
       { title: "Bijuus", href: "/bijuus/" },
       { title: "Runas", href: "/runas/" },
       { title: "Itens", href: "/itens/" },
+      { title: "Pets", href: "/pets/" },
     ],
   },
   {

@@ -32,9 +32,8 @@ export default async function RunesPage() {
         <RuneMatrix runes={runes} />
         <p className="mt-3 max-w-[68ch] text-sm text-muted-foreground">
           Clique no nome de uma runa para ver os detalhes. Entre parênteses, a sigla do bônus no jogo. Números
-          normais foram vistos no jogo. Valores em itálico com “≈” ainda não foram vistos naquela runa: vêm de
-          outra runa com os mesmos valores ou de interpolação entre níveis conhecidos. Envie os valores que
-          você conhecer para completar a tabela.
+          normais foram vistos no jogo; “≠” marca os que divergem do catálogo extraído do jogo (passe o mouse
+          para ver o valor do catálogo). Valores em itálico ainda não foram vistos no jogo e vêm do catálogo.
         </p>
       </Section>
 

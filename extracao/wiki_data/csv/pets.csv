@@ -1,0 +1,20 @@
+﻿id,name,type,baseStar,description,path,stats.initialSpeedBonus,stats.maxSpeed,stats.minSpeed
+8000,Gamakichi,Pet,2,Invoca um sapo infantil. A pequenez pode ser um tipo de força. Quando ele atacar um adversário formidável esta força crescerá.,,20,15,11
+8001,Pakkun,Pet,2,"Usamos o mesmo shampoo, é bom para deixar o pelo sedoso.",,10,8,5
+8002,Kamatari,Pet,2,A lâmina é tão afiada como a sua força das suas convicções. A lâmina aparece sem aviso e causa um temor incomparável.,,10,7,5
+8003,Touro Ox,Pet,2,A besta psíquica é convocada pelo Caminho-animal com forte poder de ataque e defesa.,,20,16,11
+8004,Manda,Pet,2,"Ela era originalmente uma combinação de génio e loucura, olhando com desprezo para todas as criaturas do mundo, mas um louco lhe roubou o seu génio.",,20,15,11
+8005,Gamabunta,Pet,2,"O Chefe dos sapos do Monte Myōboku. Fuma cachimbo, maneja uma lâmina gigante e cobra respeito (e sake) de quem ousa invocá-lo.",,20,15,11
+8006,Enma,Pet,2,"O Rei Macaco que serviu ao Terceiro Hokage. Vira um bastão duro como diamante que nunca quebra — a paciência dele com amadores, sim.",,25,15,12
+8007,Camaleão,Pet,2,A besta psíquica é convocada pelo Caminho-animal e é capaz de tornar-se invisível. Sua língua flexível consegue prender rapidamente os inimigos.,,35,20.1445,17.2413
+8008,Salamandra,Pet,2,"A lendária salamandra de Hanzō. Onde ela passa, o ar vira veneno e a grama pede transferência — imune ao próprio estrago, o resto que se cuide.",,40,22,19
+8009,Fukasaku,Pet,2,"Um dos Dois Grandes Sábios do Monte Myōboku. Ensina senjutsu, canta genjutsu e serve larvas no jantar — os alunos aguentam tudo, menos a comida.",,40,24,21
+8010,Nigame,Pet,2,Eu não sou pedra para me pores os pés em cima!,Front.Secreta,15,12.99,8
+8011,Namekuji,Pet,2,Os seus grandes poderes curativos tornam todos os iryõ-nin ridículos por comparação.,Front.Secreta,25,17.99,13
+8012,Corvo (Marionete),Pet,2,Corvo é uma marionete de ataque. Ela inclui vários tipos de armas e pode se separar de qualquer parte do seu corpo para atacar.,Campeão da guerra ninja,50,29.99,25
+8013,Enma de Natal,Pet,2,"O clima de Natal está por toda parte, há doces para todo mundo.",Evento de natal,30,19.99,15
+8014,Gamabunta de Natal,Pet,2,"Na celebração do Monte Myōboku, é o embaixador que distribui presentes a todos — e nunca aparece de forma discreta.",Evento de natal,30,19.99,15
+8015,Camaleão de Natal,Pet,2,"O clima de Natal está por toda parte, há doces para todo mundo.",Evento de natal,40,24.99,20
+8016,Touro Ox de Natal,Pet,2,"O clima de Natal está por toda parte, há doces para todo mundo.",Evento de natal,30,19.99,15
+8017,Amêijoa Gigante,Pet,2,"A amêijoa gigante cria uma ilusão em que os adversários caem, os impedindo de atacar. Ao mesmo tempo possui uma forte concha como proteção e é preciso uma grande arma, selos explosivos ou jutsus muito fortes para a quebrar.",Evento Exclusivo,50,29.99,25
+8018,Rei-Águia,Pet,2,"O Rei-Águia tem o controle total do céu, foi sempre relacionado com a liberdade.",,40,24.99,21

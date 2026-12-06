@@ -2,6 +2,11 @@ import type { Update } from "@/types/wiki";
 
 export const updates: Update[] = [
   {
+    date: "2026-12-05",
+    title: "Catálogo do jogo importado: 34 cartas novas, equipamentos, itens, bijuus e pets",
+    href: "/a-confirmar/#conflitos",
+  },
+  {
     date: "2026-11-14",
     title: "Runas: níveis 9 e 10 confirmados para os 7 atributos",
     href: "/runas/",

@@ -17,6 +17,7 @@ const GROUPS: Record<SearchKind, { label: string; icon: string }> = {
   bijuu: { label: "Bijuus", icon: "bijuus" },
   runa: { label: "Runas", icon: "runas" },
   item: { label: "Itens", icon: "itens" },
+  pet: { label: "Pets", icon: "pets" },
   guia: { label: "Guias", icon: "guias" },
   termo: { label: "Glossário", icon: "glossario" },
 };
