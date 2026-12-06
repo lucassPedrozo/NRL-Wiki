@@ -1,8 +1,11 @@
-import { formatNumber, STAT_KEYS, STAT_LABELS } from "@/lib/format";
-import type { Jutsu, Stats } from "@/types/wiki";
+import { Fragment } from "react";
+import { formatStat, FULL_STAT_KEYS, FULL_STAT_LABELS } from "@/lib/format";
+import type { FullStats, Jutsu } from "@/types/wiki";
 import { JUTSU_KIND_LABELS } from "@/lib/format";
+import { splitPlaceholders } from "@/lib/jutsu-text";
 import { cn } from "@/lib/utils";
 import { InfoboxRow } from "./infobox";
+import { Pending } from "./pending";
 
 /** Cor do selo de cada tipo de jutsu. */
 const KIND_STYLES: Record<Jutsu["kind"], string> = {
@@ -13,26 +16,46 @@ const KIND_STYLES: Record<Jutsu["kind"], string> = {
 };
 
 /** Linhas de status dentro de uma infobox. Só mostra os atributos presentes. */
-export function StatRows({ stats, prefix = "" }: { stats: Partial<Stats>; prefix?: string }) {
-  return STAT_KEYS.filter((key) => stats[key] !== undefined).map((key) => (
-    <InfoboxRow key={key} label={STAT_LABELS[key]}>
+export function StatRows({ stats, prefix = "" }: { stats: Partial<FullStats>; prefix?: string }) {
+  return FULL_STAT_KEYS.filter((key) => stats[key] !== undefined).map((key) => (
+    <InfoboxRow key={key} label={FULL_STAT_LABELS[key]}>
       {prefix}
-      {formatNumber(stats[key] ?? 0)}
+      {formatStat(key, stats[key] ?? 0)}
     </InfoboxRow>
   ));
+}
+
+/**
+ * Texto do jutsu. Os campos que o jogo calcula na partida ({damage}, {rounds}...) aparecem como
+ * "a confirmar", com o nome do campo na dica.
+ */
+export function JutsuText({ text }: { text: string }) {
+  return (
+    <>
+      {splitPlaceholders(text).map((part, index) =>
+        part.field ? (
+          <span key={index} title={`Valor calculado na partida ({${part.field}})`}>
+            <Pending />
+          </span>
+        ) : (
+          <Fragment key={index}>{part.text}</Fragment>
+        ),
+      )}
+    </>
+  );
 }
 
 /** Lista de jutsus: nome, tipo, custo e descrição, separados por linhas finas. */
 export function JutsuList({ jutsus }: { jutsus: Jutsu[] }) {
   return (
     <ul className="grid gap-3">
-      {jutsus.map((jutsu) => (
+      {jutsus.map((jutsu, index) => (
         <li
-          key={jutsu.name}
+          key={`${jutsu.kind}-${jutsu.name ?? jutsu.code ?? index}`}
           className="grid gap-x-6 gap-y-2 rounded-xl border border-border bg-card p-4 sm:grid-cols-[12rem_minmax(0,1fr)]"
         >
           <div>
-            <h3 className="text-base font-semibold">{jutsu.name}</h3>
+            <h3 className="text-base font-semibold">{jutsu.name ?? <Pending label="nome a confirmar" />}</h3>
             <p className="mt-1.5 flex flex-wrap items-center gap-1.5 text-xs text-muted-foreground">
               <span
                 className={cn(
@@ -48,8 +71,30 @@ export function JutsuList({ jutsus }: { jutsus: Jutsu[] }) {
                 </span>
               )}
             </p>
+            {jutsu.altNames?.length ? (
+              <p className="mt-1.5 text-xs text-muted-foreground">
+                No catálogo do jogo: {jutsu.altNames.join(", ")}
+              </p>
+            ) : null}
           </div>
-          <p className="leading-relaxed">{jutsu.description}</p>
+          <div className="leading-relaxed">
+            {jutsu.description ? (
+              <p>
+                <JutsuText text={jutsu.description} />
+              </p>
+            ) : (
+              <p className="text-muted-foreground">
+                Sem texto em português no catálogo
+                {jutsu.code && (
+                  <>
+                    {" "}
+                    (código <code className="text-xs">{jutsu.code}</code>)
+                  </>
+                )}
+                . <Pending />
+              </p>
+            )}
+          </div>
         </li>
       ))}
     </ul>

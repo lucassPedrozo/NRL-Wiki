@@ -95,7 +95,76 @@ export const GLOSSARY = {
       },
       atlas: {
         term: "Atlas",
-        short: "O catálogo de cartas dentro do jogo. É de lá que vêm os status mostrados na wiki.",
+        short:
+          "O catálogo de cartas dentro do jogo. É de lá que vêm os status por estrela mostrados na wiki.",
+      },
+      catalogo: {
+        term: "Catálogo do jogo",
+        short:
+          "Os dados extraídos do aplicativo do jogo (APK): personagens, equipamentos, itens, runas, bijuus e pets. Quando o catálogo e o que se vê no jogo divergem, a wiki registra o conflito em “A confirmar”.",
+        href: "/a-confirmar/#conflitos",
+      },
+      "atributos-base": {
+        term: "Atributos base",
+        short:
+          "Os atributos do personagem no catálogo do jogo. Não são os valores de uma estrela específica: os status por estrela são os vistos no Atlas.",
+      },
+      invocacao: {
+        term: "Na invocação",
+        short: "Se o personagem está no grupo de invocação do catálogo do jogo.",
+      },
+      fragmento: {
+        term: "Fragmento",
+        short:
+          "Fragmento de personagem. O catálogo informa onde cai e quantos fragmentos e quanta prata a síntese pede.",
+      },
+    },
+  },
+  atributos: {
+    title: "Atributos de combate",
+    terms: {
+      armadura: {
+        term: "Armadura",
+        short:
+          "Diminui o dano recebido. Texto da runa no jogo: “aumentar a armadura, diminuindo o dano recebido”.",
+        href: "/runas/armadura/",
+      },
+      penetracao: {
+        term: "Penetração",
+        short:
+          "Reduz a armadura do alvo, aumentando o dano que ele recebe. No catálogo do jogo, o campo se chama armorBreak; a runa com esse efeito se chama Penetração (SEP).",
+        href: "/runas/penetracao/",
+      },
+      "chance-critico": {
+        term: "Chance de crítico",
+        short: "Chance de causar um golpe crítico. Também aparece como CRÍ.",
+        href: "/runas/critico/",
+      },
+      "dano-critico": {
+        term: "Dano crítico",
+        short: "Multiplicador do golpe crítico no catálogo do jogo (1,7 aparece como 170%).",
+      },
+      durabilidade: {
+        term: "Durabilidade",
+        short:
+          "Também aparece como Tenacidade ou RES. Texto da runa no jogo: “diminui a chance de causar um golpe crítico”.",
+        href: "/runas/durabilidade/",
+      },
+      evasao: {
+        term: "Evasão",
+        short: "Quanto maior a evasão, maior a chance de esquivar de golpes.",
+        href: "/runas/evasao/",
+      },
+      precisao: {
+        term: "Precisão",
+        short: "Aumenta a chance de acerto em ataques contra o inimigo.",
+        href: "/runas/precisao/",
+      },
+      "bonus-cura": {
+        term: "Bônus de cura",
+        short:
+          "Campo cured do catálogo do jogo. Só a carta Hagoromo (25) e o equipamento Bolsa de Perna (+1) têm valor. O efeito exato está a confirmar.",
+        href: "/a-confirmar/",
       },
     },
   },
@@ -147,7 +216,8 @@ export const GLOSSARY = {
       },
       slot: {
         term: "Slot",
-        short: "Cada um dos 3 espaços de equipamento de uma carta.",
+        short:
+          "Cada um dos 3 espaços de equipamento de uma carta. No catálogo, as peças são arma, armadura ou bandana.",
       },
       set: {
         term: "Set de equipamento",
@@ -167,8 +237,19 @@ export const GLOSSARY = {
       },
       item: {
         term: "Item",
-        short: "Materiais de evolução, moedas e consumíveis usados na progressão.",
+        short: "Materiais de evolução, moedas, consumíveis e fragmentos usados na progressão.",
         href: "/itens/",
+      },
+      pet: {
+        term: "Pet de batalha",
+        short: "Companheiro com descrição e velocidade próprias no catálogo do jogo.",
+        href: "/pets/",
+      },
+      promocao: {
+        term: "Promoção de pet",
+        short:
+          "Níveis de promoção do pet. Cada nível pede uma velocidade mínima e Pedras de promoção e dá redução de dano, precisão ou durabilidade.",
+        href: "/pets/#promocao",
       },
     },
   },

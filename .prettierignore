@@ -4,3 +4,5 @@ node_modules
 package-lock.json
 public/search-index.json
 src/fonts
+extracao
+scripts/import-extracao.manifest.json

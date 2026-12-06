@@ -11,3 +11,8 @@ public/search-index.json
 .env
 .dev.vars
 .dev.vars.*
+
+# Extração do APK: arquivos brutos e dump completo de assets (~1,2 GB, regeneráveis com extracao/tools)
+extracao/raw/
+extracao/assets/
+extracao/ic/
