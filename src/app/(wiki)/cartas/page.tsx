@@ -27,9 +27,10 @@ export default async function CardsPage() {
     unobtainable: card.unobtainable,
     obtainedFrom: card.obtainedFrom ?? (card.unobtainable ? UNOBTAINABLE_LABEL : undefined),
     setBonuses: card.setBonuses,
-    jutsuNames: card.jutsus.map((jutsu) => jutsu.name),
+    jutsuNames: card.jutsus.flatMap((jutsu) => [jutsu.name ?? "", ...(jutsu.altNames ?? [])]).filter(Boolean),
     activeJutsu: card.jutsus.find((jutsu) => jutsu.kind === "ativa")?.name,
     hasPassive: card.jutsus.some((jutsu) => jutsu.kind === "passiva"),
+    image: card.image?.src,
     levels: card.levels.map(({ stars, ataque, vida, image }) => ({
       stars,
       ataque,

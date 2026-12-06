@@ -39,6 +39,8 @@ export type CardRow = Pick<
   "slug" | "name" | "summary" | "class" | "obtainedFrom" | "stars" | "unobtainable" | "material"
 > & {
   levels: LevelRow[];
+  /** Imagem da carta, usada quando não há status por estrela. */
+  image?: string;
   setBonuses: CardSetBonus[];
   jutsuNames: string[];
   activeJutsu?: string;
@@ -51,9 +53,10 @@ export type CardRow = Pick<
  */
 type ResolvedRow = CardRow & {
   shownStars: Stars;
-  ataque: number;
-  vida: number;
-  total: number;
+  /** Sem valor: a carta ainda não tem status por estrela (a confirmar). */
+  ataque?: number;
+  vida?: number;
+  total?: number;
   bonusAtaque: number;
   bonusVida: number;
   image?: string;
@@ -144,17 +147,26 @@ function CompareToggle({
   );
 }
 
+function NoStats() {
+  return (
+    <span className="text-xs whitespace-nowrap text-muted-foreground" title="Status por estrela a confirmar">
+      a confirmar
+    </span>
+  );
+}
+
 function Stat({
   value,
   bonus,
   max,
   stat,
 }: {
-  value: number;
+  value?: number;
   bonus: number;
   max: number;
   stat: "ataque" | "vida";
 }) {
+  if (value === undefined) return <NoStats />;
   return (
     <span className="flex flex-col items-end">
       <StatMeter stat={stat} value={value} max={max} layout="inline" />
@@ -206,7 +218,7 @@ function buildColumns(
       cell: ({ row }) => (
         <span className="flex items-center gap-1.5">
           <RarityBadge stars={row.original.stars} />
-          {row.original.shownStars !== row.original.stars && (
+          {row.original.total !== undefined && row.original.shownStars !== row.original.stars && (
             <span className="text-xs whitespace-nowrap text-muted-foreground">
               em {row.original.shownStars}★
             </span>
@@ -227,6 +239,7 @@ function buildColumns(
       header: "Ataque",
       meta: { numeric: true, width: "12%" },
       sortDescFirst: true,
+      sortUndefined: "last",
       cell: ({ row }) => (
         <Stat stat="ataque" value={row.original.ataque} bonus={row.original.bonusAtaque} max={max.ataque} />
       ),
@@ -236,6 +249,7 @@ function buildColumns(
       header: "HP",
       meta: { numeric: true, width: "12%" },
       sortDescFirst: true,
+      sortUndefined: "last",
       cell: ({ row }) => (
         <Stat stat="vida" value={row.original.vida} bonus={row.original.bonusVida} max={max.vida} />
       ),
@@ -245,9 +259,15 @@ function buildColumns(
       header: "Ataque + HP",
       meta: { numeric: true, width: "11%" },
       sortDescFirst: true,
-      cell: ({ getValue }) => (
-        <span className="font-medium tabular-nums">{getValue<number>().toLocaleString("pt-BR")}</span>
-      ),
+      sortUndefined: "last",
+      cell: ({ getValue }) => {
+        const value = getValue<number | undefined>();
+        return value === undefined ? (
+          <NoStats />
+        ) : (
+          <span className="font-medium tabular-nums">{value.toLocaleString("pt-BR")}</span>
+        );
+      },
     },
     {
       accessorKey: "obtainedFrom",
@@ -316,18 +336,31 @@ function CardGallery({
                 <div>
                   <dt className="text-muted-foreground">Ataque</dt>
                   <dd>
-                    <StatMeter
-                      stat="ataque"
-                      value={row.ataque}
-                      max={max.ataque}
-                      className="min-w-0 items-start"
-                    />
+                    {row.ataque === undefined ? (
+                      <NoStats />
+                    ) : (
+                      <StatMeter
+                        stat="ataque"
+                        value={row.ataque}
+                        max={max.ataque}
+                        className="min-w-0 items-start"
+                      />
+                    )}
                   </dd>
                 </div>
                 <div>
                   <dt className="text-muted-foreground">HP</dt>
                   <dd>
-                    <StatMeter stat="vida" value={row.vida} max={max.vida} className="min-w-0 items-start" />
+                    {row.vida === undefined ? (
+                      <NoStats />
+                    ) : (
+                      <StatMeter
+                        stat="vida"
+                        value={row.vida}
+                        max={max.vida}
+                        className="min-w-0 items-start"
+                      />
+                    )}
                   </dd>
                 </div>
               </dl>
@@ -415,7 +448,20 @@ export function CardsTable({ data }: { data: CardRow[] }) {
         if (jutsu && row.activeJutsu !== jutsu) return [];
         if (passiveOnly && !row.hasPassive) return [];
         const level = choice === "max" ? row.levels.at(-1) : levelAt(row, choice);
-        if (!level) return [];
+        // Sem status por estrela: a carta aparece só em "Máx.", com os valores a confirmar.
+        if (!level) {
+          if (choice !== "max" || row.levels.length > 0) return [];
+          return [
+            {
+              ...row,
+              shownStars: row.stars,
+              bonusAtaque: 0,
+              bonusVida: 0,
+              likes: likeCounts[row.slug] ?? 0,
+              image: row.image,
+            },
+          ];
+        }
         const bonus = withBonus ? setBonusTotal(row.setBonuses, stage, level.stars) : { ataque: 0, vida: 0 };
         const ataque = level.ataque + bonus.ataque;
         const vida = level.vida + bonus.vida;
@@ -437,8 +483,8 @@ export function CardsTable({ data }: { data: CardRow[] }) {
   );
   const max = useMemo(
     () => ({
-      ataque: Math.max(0, ...rows.map((row) => row.ataque)),
-      vida: Math.max(0, ...rows.map((row) => row.vida)),
+      ataque: Math.max(0, ...rows.map((row) => row.ataque ?? 0)),
+      vida: Math.max(0, ...rows.map((row) => row.vida ?? 0)),
     }),
     [rows],
   );
