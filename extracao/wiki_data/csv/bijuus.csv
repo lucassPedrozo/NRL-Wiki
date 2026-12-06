@@ -1,0 +1,11 @@
+﻿id,name,mainAttribute,baseStar,levelMax,path,stats.baseAttack,stats.armorBreak,stats.defenseBase,stats.armorBase,stats.hpBase,stats.criticoBase,stats.durabilityBase,stats.precisionBase,stats.missBase,fury.max,fury.perAttack,fury.initial,attackSkillId,absorbAtk
+8500,Shukaku,Atack,3,30,,623,20000,0,0,0,0,0,0,0,100,10,10,Action_Kokuo,300
+8501,Matatabi,Atack,3,30,,685,20000,0,0,0,0,0,0,0,100,10,10,Action_Matatabi,300
+8502,Isobu,Atack,3,30,,650,20000,0,0,0,0,0,0,0,100,10,10,Action_Matatabi,300
+8503,Son Goku,Atack,4,80,,879,20000,0,0,0,0,0,0,0,100,10,25,Action_SonGoku,600
+8504,Kokuo,Atack,4,80,,752,20000,0,0,0,0,0,0,0,100,10,30,Action_Kokuo,600
+8505,Saiken,Atack,4,80,,854,20000,0,0,0,0,0,0,0,70,10,25,ActionData_TreeHealCure,600
+8506,Chomei,Armor,5,130,,1000,20000,0,0,0,0,0,0,0,70,10,50,ActionData_AllHeal,900
+8507,Gyuki,Atack,5,130,,1223,20000,0,0,0,0,0,0,0,100,10,50,ActionData_Gyuki,900
+8508,Kurama,Atack,5,130,,1298,20000,0,0,0,0,0,0,0,100,10,50,ActionData_Kurama,900
+8509,Juubi,Atack,6,180,Invocação Otsutsuki,1500,20000,0,0,0,0,0,0,0,100,10,50,ActionData_Juubi,900

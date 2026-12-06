@@ -1,0 +1,430 @@
+﻿id,name,type,description,silverValue,expValue,amount,tags,isRune,attributeType,status,path,synthesisAmount,synthesisSilver
+10,Pedra De Cristal,ExpPet,Material Avançado para upar Bestas,250,1,1,Consumiveis,False,,0,Front. Secreta e Loja Reino Fantasma,,
+100,Minério de Cobre,,Itens necessários para elevar equipamentos até 3E,250,1000,1,Material,False,,0,,,
+1000,Certificado de Arma de 3E +1,,Itens necessários para elevar equipamentos até 3E +1,100,250,1,Material,False,,0,Jornada 4-7 e 5-8,10,100
+1001,Certificado de Arma de 4E,,Itens necessários para elevar equipamentos até 4E,100,250,1,Material,False,,0,Jornada 6-3,10,100
+1002,Certificado de Arma de 4E +1,,Itens necessários para elevar equipamentos até 4E +1,100,250,1,Material,False,,0,Jornada 7-3 e 7-6,10,100
+1003,Certificado de Arma de 4E +2,,Itens necessários para elevar equipamentos até 4E +2,100,250,1,Material,False,,0,Jornada 8-3,10,100
+1004,Certificado de Arma de 5,,Itens necessários para elevar equipamentos até 5E,100,250,1,Material,False,,0,Jornada 12-10,10,100
+1005,Certificado de Arma de 5E +1,,Itens necessários para elevar equipamentos até 5E +1,100,250,1,Material,False,,0,"Jornada 15-4, 15-9 e 15-10",10,100
+1006,Certificado de Arma de 5E +2,,Itens necessários para elevar equipamentos até 5E +2,100,250,1,Material,False,,0,Jornada 17-1 e 17-9,10,100
+1007,Certificado de Arma de 5E +3,,Itens necessários para elevar equipamentos até 5E +3,100,250,1,Material,False,,0,Jornada 19-1 e 19-9,10,100
+1008,Certificado de Arma de 6E,,Itens necessários para elevar equipamentos até 6E,100,250,1,Material,False,,0,Jornada 20-1 e 20-9,10,100
+1009,Certificado de Armadura de 3E +1,,Itens necessários para elevar equipamentos até 3E +1,100,250,1,Material,False,,0,Jornada 4-10 e 5-7,10,100
+101,Minério de Platina,,Itens necessários para elevar equipamentos até 3E,250,1000,1,Material,False,,0,,,
+1010,Certificado de Armadura de 4E,,Itens necessários para elevar equipamentos até 4E,100,250,1,Material,False,,0,Jornada 6-2,10,100
+1011,Certificado de Armadura de 4E +1,,Itens necessários para elevar equipamentos até 4E +1,100,250,1,Material,False,,0,Jornada 7-2 e 7-5,10,100
+1012,Certificado de Armadura de 4E +2,,Itens necessários para elevar equipamentos até 4E +2,100,250,1,Material,False,,0,Jornada 8-2,10,100
+1013,Certificado de Armadura de 5E,,Itens necessários para elevar equipamentos até 5E,100,250,1,Material,False,,0,Jornada 11-3,10,100
+1014,Certificado de Armadura de 5E +1,,Itens necessários para elevar equipamentos até 5E +1,100,250,1,Material,False,,0,Jornada 15-3 e 15-8,10,100
+1015,Certificado de Armadura de 5E +2,,Itens necessários para elevar equipamentos até 5E +2,100,250,1,Material,False,,0,Jornada 17-3 e 17-8,10,100
+1016,Certificado de Armadura de 5E +3,,Itens necessários para elevar equipamentos até 5E +3,100,250,1,Material,False,,0,"Jornada 18-7, 19-4 e 19-8",10,100
+1017,Certificado de Armadura de 6E,,Itens necessários para elevar equipamentos até 6E,100,250,1,Material,False,,0,Jornada 20-4 e 20-8,10,100
+1018,Certificado de Ferramenta de 3E +1,,Itens necessários para elevar equipamentos até 3E +1,100,250,1,Material,False,,0,Jornada 4-4,10,100
+1019,Certificado de Ferramenta de 4E,,Itens necessários para elevar equipamentos até 4E,100,250,1,Material,False,,0,Jornada 6-1,10,100
+102,Lingote de Ferro,,Itens necessários para elevar equipamentos até 4E,250,1000,1,Material,False,,0,,,
+1020,Certificado de Ferramenta de 4E +1,,Itens necessários para elevar equipamentos até 4E +1,100,250,1,Material,False,,0,Jornada 7-1,10,100
+1021,Certificado de Ferramenta de 4E +2,,Itens necessários para elevar equipamentos até 4E +2,100,250,1,Material,False,,0,Jornada 8-1,10,100
+1022,Certificado de Ferramenta de 5E,,Itens necessários para elevar equipamentos até 5E,100,250,1,Material,False,,0,Jornada 11-2 e 11-7,10,100
+1023,Certificado de Ferramenta de 5E +1,,Itens necessários para elevar equipamentos até 5E +1,100,250,1,Material,False,,0,Jornada 15-2 e 15-7,10,100
+1024,Certificado de Ferramenta de 5E +2,,Itens necessários para elevar equipamentos até 5E +2,100,250,1,Material,False,,0,Jornada 17-2 e 17-7,10,100
+1025,Certificado de Ferramenta de 5E +3,,Itens necessários para elevar equipamentos até 5E +3,100,250,1,Material,False,,0,Jornada 19-3 e 19-7,10,100
+1026,Certificado de Ferramenta de 6E,,Itens necessários para elevar equipamentos até 6E,100,250,1,Material,False,,0,Jornada 20-3 e 20-7,10,100
+1027,Lingote de Ferro,,Itens necessários para elevar equipamentos até 3E + 1,100,250,1,Material,False,,0,Jornada 5-6,20,100
+1028,Lingote de Ouro,,Itens necessários para elevar equipamentos até 4E,100,250,1,Material,False,,0,Jornada 6-4,25,100
+1029,Lingote Brita,,Itens necessários para elevar equipamentos até 4E + 1,100,250,1,Material,False,,0,Jornada 7-4 e 7-8,30,100
+103,Lingote de Ouro,,Itens necessários para elevar equipamentos até 4E,250,1000,1,Material,False,,0,,,
+1030,Lingote Platina,,Itens necessários para elevar equipamentos até 4E + 2,100,250,1,Material,False,,0,Jornada 8-4 e 8-8,40,100
+1031,Lingote Místico,,Itens necessários para elevar equipamentos até 5E,100,250,1,Material,False,,0,"Jornada 12-1, 12-7 e 12-10",40,100
+1032,Lingote Lápis Lazuli,,Itens necessários para elevar equipamentos até 5E +1,100,250,1,Material,False,,0,Jornada 16-4 e 16-5,40,100
+1033,Lingote RedStone,,Itens necessários para elevar equipamentos até 5E +2,100,250,1,Material,False,,0,"Jornada 18-1, 18-4 e 18-10",50,100
+1034,Lingote Sábio Épico,,Itens necessários para elevar equipamentos até 5E +3,100,250,1,Material,False,,0,Jornada 19-2 e 19-10,50,100
+1035,Lingote Sábio Lendário,,Itens necessários para elevar equipamentos até 6E,100,250,1,Material,False,,0,"Jornada 20-2, 20-6 e 20-10",50,100
+1036,Tora de Madeira de Lei,,Itens necessários para elevar equipamentos 3E +1,100,250,1,Material,False,,0,"Jornada 5-7, 5-9 e 5-10",20,100
+1037,Ripa de Madeira de Runas,,Itens necessários para elevar equipamentos 4E,100,250,1,Material,False,,0,Jornada 6-9 e 6-10,25,100
+1038,Ripa de Cortiça de Runas,,Itens necessários para elevar equipamentos 4E +1,100,250,1,Material,False,,0,"Jornada 7-6, 7-8 e 7-9",30,100
+1039,Tábua de Madeira de Lei,,Itens necessários para elevar equipamentos 4E +2,100,250,1,Material,False,,0,"Jornada 8-6, 8-9 e 8-10",40,100
+104,Lingote de Brita,,Itens necessários para elevar equipamentos até 4E + 1,250,1000,1,Material,False,,0,,,
+1040,Tábua de Madeira de Runa,,Itens necessários para elevar equipamentos 5E,100,250,1,Material,False,,0,"Jornada 11-10, 12-3, 12-5 e 12-9",40,100
+1041,Tábua de Cortiça de Runa,,Itens necessários para elevar equipamentos 5E +1,100,250,1,Material,False,,0,Jornada 16-6,40,100
+1042,Tábua de Madeira de Lei de Runas,,Itens necessários para elevar equipamentos 5E +2,100,250,1,Material,False,,0,"Jornada 18-3, 18-6 e 18-9",50,100
+1043,Tábua de Madeira em Chamas,,Itens necessários para elevar equipamentos 5E +3,100,250,1,Material,False,,0,Jornada 19-10,50,100
+1044,Tábua de Madeira do Sábio,,Itens necessários para elevar equipamentos 6E,100,250,1,Material,False,,0,Jornada 20-9 e 20-10,50,100
+1045,Tecido de Runas,,Itens necessários para elevar equipamentos 3E +1,100,250,1,Material,False,,0,Jornada 5-3,20,100
+1046,Tecido Misto,,Itens necessários para elevar equipamentos 3+1,100,250,1,Material,False,,0,Jornada 6-5 e 6-8,25,100
+1047,Tecido de Seda,,Itens necessários para elevar equipamentos 4E +1,100,250,1,Material,False,,0,"Jornada 7-7, 7-9 e 7-10",30,100
+1048,Tecido de Seda,,Itens necessários para elevar equipamentos 4E +2,100,250,1,Material,False,,0,Jornada 8-5 e 8-7,40,100
+1049,Tecido de Lá,,Itens necessários para elevar equipamentos 5E,100,250,1,Material,False,,0,"Jornada 11-8, 12-2, 12-6 e 12-8",40,100
+105,Lingote de Mithril,,Itens necessários para elevar equipamentos até 4E +2,250,1000,1,Material,False,,0,,,
+1050,Tecido de Linho,,Itens necessários para elevar equipamentos 5E +1,100,250,1,Material,False,,0,Jornada 16-2 e 16-8,40,100
+1051,Tecido de Almas,,Itens necessários para elevar equipamentos 5E +2,100,250,1,Material,False,,0,Jornada 18-2 e 18-8,50,100
+1052,Tecido Mistico,,Itens necessários para elevar equipamentos 5E +3,100,250,1,Material,False,,0,Jornada 19-3,50,100
+1053,Tecido Mistico,,Itens necessários para elevar equipamentos 6E,100,250,1,Material,False,,0,Jornada 20-3,50,100
+1054,Runa de Liberação de Madeira,,Itens necessários para elevar equipamentos 5E,100,250,1,Material,False,,0,Jornada 11-1 e 11-5,50,100
+1055,Runa de Liberação de Gelo,,Itens necessários para elevar equipamentos 5E +1,100,250,1,Material,False,,0,"Jornada 15-5, 15-6 e 15-9",50,100
+1056,Runa de Liberação de Chamas,,Itens necessários para elevar equipamentos 5E +2,100,250,1,Material,False,,0,Jornada 17-6 e 17-8,50,100
+1057,Runa de Liberação de Relâmpago,,Itens necessários para elevar equipamentos 5E +3,100,250,1,Material,False,,0,"Jornada 18-5, 19-5, 19-6, 19-8 e 19-9",50,100
+1058,Runa de Liberação de Sábio,,Itens necessários para elevar equipamentos 6E,100,250,1,Material,False,,0,Jornada 20-5 e 20-8,50,100
+106,Lingote de Ferro Místico,,Itens necessários para elevar equipamentos até 5 estrelas +1,250,1000,1,Material,False,,0,,,
+107,Lingote de Lápis-lazúli,,Itens necessários para elevar equipamentos até 5 estrelas +1,250,1000,1,Material,False,,0,,,
+108,Minerals Equip Purple Atk 3,,,250,1000,1,Material,False,,0,,,
+109,Lingote de Ferro Yoton,,Itens necessários para elevar equipamentos até 5E + 3,250,1000,1,Material,False,,0,,,
+11,Token Besta,TokenPet,Material Avançado para Fronteira Secreta,250,1000,1,Consumiveis,False,,0,,,
+110,Lingote de Ferro do Sábio,,Itens necessários para elevar equipamentos até 6E,250,1000,1,Material,False,,0,,,
+111,Pano de Juta,,Itens necessários para elevar equipamentos até 3E,250,1000,1,Material,False,,0,,,
+112,Tecido de Algodão,,Itens necessários para elevar equipamentos até 3E,250,1000,1,Material,False,,0,,,
+113,Tecido Misto,,Itens necessários para elevar equipamentos até 4E,250,1000,1,Material,False,,0,,,
+114,Tecido Vermelho,,Itens necessários para elevar equipamentos até 4E +1,250,1000,1,Material,False,,0,,,
+115,Tecido de Seda,,Itens necessários para elevar equipamentos até 4E +2,250,1000,1,Material,False,,0,,,
+116,Tecido de Poliester,,Itens necessários para elevar equipamentos até 5E,250,1000,1,Material,False,,0,,,
+117,Rolo de Tecido de Lã,,Itens necessários para elevar equipamentos até 5E,250,1000,1,Material,False,,0,,,
+118,Rolo de Linho,,Itens necessários para elevar equipamentos até 5E + 1,250,1000,1,Material,False,,0,,,
+119,Rolo de Tecido das Almas,,Itens necessários para elevar equipamentos até 5E + 2,250,1000,1,Material,False,,0,,,
+12,Lua,lua,,250,1000,1,,False,,0,,,
+120,Rolo de Tecido Mistico,,Itens necessários para elevar equipamentos até 5E + 3,250,1000,1,Material,False,,0,,,
+121,Rolo de Tecido do Sábio,,Itens necessários para elevar equipamentos até 6E,250,1000,1,Material,False,,0,,,
+123,Runa de Liberação de Madeira,,Itens necessários para elevar equipamentos 5E,250,1000,1,Material,False,,0,,,
+124,Runa de Liberação de Gelo,,Itens necessários para elevar equipamentos 5E +1,250,1000,1,Material,False,,0,,,
+125,Runa de Liberação de Chamas,,Itens necessários para elevar equipamentos 5E +2,250,1000,1,Material,False,,0,,,
+126,Runa de Liberação de Relâmpago,,Itens necessários para elevar equipamentos 5E +3,250,1000,1,Material,False,,0,,,
+127,Runa de Liberação do Sábio,,Itens necessários para elevar equipamentos 6E,250,1000,1,Material,False,,0,,,
+128,Tora de Madeira Seca,,Itens necessários para elevar equipamentos até 3E,250,1000,1,Material,False,,0,,,
+129,Tora de Cortiça,,Itens necessários para elevar equipamentos até 3E,250,1000,1,Material,False,,0,,,
+13,Token Sennin,TokenLendario,Token Avançado para abrir Pack Loja Especial,250,1000,1,Consumiveis,False,,0,,,
+130,Tora de Madeira de Lei,,Itens necessários para elevar equipamentos até 4E,250,1000,1,Material,False,,0,,,
+131,Ripa de Madeira de Runas,,Itens necessários para elevar equipamentos até 4E +1,250,1000,1,Material,False,,0,,,
+132,Ripa de Cortiça de Runas,,Itens necessários para elevar equipamentos até 4E +2,250,1000,1,Material,False,,0,,,
+133,Tábua de Madeira de Lei,,Itens necessários para elevar equipamentos até 5E,250,1000,1,Material,False,,0,,,
+134,Tábua de Madeira de Runa,,Itens necessários para elevar equipamentos até 5E +1,250,1000,1,Material,False,,0,,,
+135,Tábua de Cortiça de Runas,,Itens necessários para elevar equipamentos até 5E +1,250,1000,1,Material,False,,0,,,
+136,Tábua de Madeira de Lei de Runas,,Itens necessários para elevar equipamentos até 5E +2,250,1000,1,Material,False,,0,,,
+137,Tábua de Madeira em Chamas,,Itens necessários para elevar equipamentos até 5E +3,250,1000,1,Material,False,,0,,,
+138,Tábua de Madeira do Sábio,,Itens necessários para elevar equipamentos até 6E,250,1000,1,Material,False,,0,,,
+139,Magatama nível 1,,Material de elevação de equipamento. Necessário para elevar um equipamento de 4E para 4E+1.,250,1000,1,Material,False,,0,Evento de trocas e loja da guilda,,
+14,Pergaminho de Jutsu: Cura,,Material Avançado para ninja 3 e 3+1 E,250,1000,1,Consumiveis,False,,0,Jornada 3-3 e 3-5,,
+140,Magatama nível 2,,Material de elevação de equipamento. Necessário para elevar um equipamento de 4E+1 para 4E+2.,250,1000,1,Material,False,,0,Evento de trocas e loja da guilda,,
+141,Magatama nível 3,,Material de elevação de equipamento. Necessário para elevar um equipamento de 4E+2 para 5E.,250,1000,1,Material,False,,0,Evento de trocas e loja da guilda,,
+142,Magatama nível 4,,Material de elevação de equipamento. Necessário para elevar um equipamento de 5E para 5E+1.,250,1000,1,Material,False,,0,Evento de trocas e loja da guilda,,
+143,Magatama nível 5,,Material de elevação de equipamento. Necessário para elevar um equipamento de 5E+1 para 5E+2.,250,1000,1,Material,False,,0,Evento de trocas e loja da guilda,,
+144,Magatama nível 6,,Material de elevação de equipamento. Necessário para elevar um equipamento de 5E+2 para 5E+3.,250,1000,1,Material,False,,0,Evento de trocas e loja da guilda,,
+145,Magatama nível 7,,Material de elevação de equipamento. Necessário para elevar um equipamento de 5E+3 para 6E.,250,1000,1,Material,False,,0,Evento de trocas e loja da guilda,,
+15,Estátua de prata sapo,Prata,Pode ser trocado por 250 Pratas,250,100,1,Consumiveis,False,,0,Jornada vários capítulos / Jornada do Sapo,,
+150,Certificado de Arma de 3E +1,,Itens necessários para elevar equipamentos até 3E +1,250,1000,1,Material,False,,0,,,
+151,Certificado de Arma de 4E,,Itens necessários para elevar equipamentos até 4E,250,1000,1,Material,False,,0,,,
+152,Certificado de Arma de 4E +1,,Itens necessários para elevar equipamentos até 4E +1,250,1000,1,Material,False,,0,,,
+153,Certificado de Arma de 4E +2,,Itens necessários para elevar equipamentos até 4E +2,250,1000,1,Material,False,,0,,,
+154,Certificado de Arma de 5E,,Itens necessários para elevar equipamentos até 5E,250,1000,1,Material,False,,0,,,
+155,Certificado de Arma de 5E +1,,Itens necessários para elevar equipamentos até 5E Certificado de Arma de 5E +1,250,1000,1,Material,False,,0,,,
+156,Certificado de Arma de 5E +2,,Itens necessários para elevar equipamentos até 5E Certificado de Arma de 5E +2,250,1000,1,Material,False,,0,,,
+157,Certificado de Arma de 5E +3,,Itens necessários para elevar equipamentos até 5E Certificado de Arma de 5E +3,250,1000,1,Material,False,,0,,,
+158,Certificado de Arma de 6E,,Itens necessários para elevar equipamentos até 5E Certificado de Arma de 6E,250,1000,1,Material,False,,0,,,
+159,Certificado de Arma de 3+1,,Certificado de Ferramenta de 3E +1,250,1000,1,Material,False,,0,,,
+16,Baú da Vovó Chiyo,,"Pode obter vários itens, incluindo runas nível 1 a 3.",100,100,1,Consumiveis,False,,0,"Loja, eventos e prêmios",,
+160,Certificado de Arma de 4E,,Certificado de Ferramenta de 4E,250,1000,1,Material,False,,0,,,
+161,Certificado de Arma de 4E +1,,Certificado de Ferramenta de 4E +1,250,1000,1,Material,False,,0,,,
+162,Certificado de Arma de 4E +2,,Certificado de Ferramenta de 4E +2,250,1000,1,Material,False,,0,,,
+163,Certificado de Arma de 5E,,Certificado de Ferramenta de 5E,250,1000,1,Material,False,,0,,,
+164,Certificado de Arma de 5E +1,,Certificado de Ferramenta de 5E +1,250,1000,1,Material,False,,0,,,
+165,Certificado de Arma de 5E +2,,Certificado de Ferramenta de 5E +2,250,1000,1,Material,False,,0,,,
+166,Certificado de Arma de 5E +3,,Certificado de Ferramenta de 5E +3,250,1000,1,Material,False,,0,,,
+167,Certificado de Arma de 6E,,Certificado de Ferramenta de 6E,250,1000,1,Material,False,,0,,,
+168,Certificado de Armadura de 4E,,Itens necessários para elevar equipamentos até 4E,250,1000,1,Material,False,,0,,,
+169,Certificado de Armadura de 4E +1,,Itens necessários para elevar equipamentos até 4E +1,250,1000,1,Material,False,,0,,,
+17,Baú de Runas,,Pode obter Runas Nível 3 a 4,100,100,1,Consumiveis,False,,0,"Loja, eventos e prêmios",,
+170,Certificado de Armadura de 4E +2,,Itens necessários para elevar equipamentos até 4E +2,250,1000,1,Material,False,,0,,,
+171,Certificado de Armadura de 5E,,Itens necessários para elevar equipamentos até 5E,250,1000,1,Material,False,,0,,,
+172,Certificado de Armadura de 5E +1,,Itens necessários para elevar equipamentos até 5E +1,250,1000,1,Material,False,,0,,,
+173,Certificado de Armadura de 5E +2,,Itens necessários para elevar equipamentos até 5E +2,250,1000,1,Material,False,,0,,,
+174,Certificado de Armadura de 5E +3,,Itens necessários para elevar equipamentos até 5E +3,250,1000,1,Material,False,,0,,,
+175,Certificado de Armadura de 6E,,Itens necessários para elevar equipamentos até 6E,250,1000,1,Material,False,,0,,,
+18,Baú de Ouro,,Pode obter 50 a 1000 de ouro,100,100,1,Consumiveis,False,,0,"Loja, eventos e prêmios",,
+180,Certificado de Armadura de 3E +1,,Itens necessários para elevar equipamentos até 3E +1,250,1000,1,Material,False,,0,,,
+19,Baú de Runas Épico,,Pode obter Runas Nível 4 a 6,100,100,1,Consumiveis,False,,0,"Loja, eventos e prêmios",,
+2,Medalhas,,,250,1000,1,,False,,0,,,
+20,Token de Ouro,TokenGold,Token Avançado para abrir Pack de personagens,250,1000,1,Consumiveis,False,,0,,,
+200,Selo do Colosso,,Material Avançado para ninja 2+1 E,250,1000,1,Consumiveis,False,,0,Jornada 2-1 e 2-3,,
+2000,Lingote de Ferro,,Itens necessários para elevar equipamentos até 2E +1,100,250,1,Material,False,,0,Jornada 4-1 e 4-6,5,100
+2001,Lingote de Ferro,,Itens necessários para elevar equipamentos até 3E,100,250,1,Material,False,,0,Jornada 5-1 e 5-4,10,100
+2002,Tecido de Runas,,Itens necessários para elevar equipamentos 2E +1,100,250,1,Material,False,,0,"Jornada 4-2, 4-5 e 4-9",10,100
+2003,Tecido de Runas,,Itens necessários para elevar equipamentos 3E,100,250,1,Material,False,,0,Jornada 5-2 e 5-5,5,100
+2004,Tora de Madeira,,Itens necessários para elevar equipamentos 2E +1,100,250,1,Material,False,,0,Jornada 4-3 e 4-8,5,100
+2005,Tora de Madeira de Lei,,Itens necessários para elevar equipamentos 3E,100,250,1,Material,False,,0,Jornada 5-3,10,100
+21,Token de Prata,TokenSilver,Material para abrir pack de 280 gold,250,1000,1,Consumiveis,False,,0,,,
+22,Pergaminho de Jutsu: Invocação,,Material Avançado para ninja 3 e 3+1 E,250,1000,1,Consumiveis,False,,0,"Jornada 3-2, 3-8 e 3-10 / Elite 3-2 e 3-8",,
+23,Pergaminho de Jutsu: Terra,,Material Avançado para ninja 3 e 3+1 E,250,1000,1,Consumiveis,False,,0,Jornada 3-1,,
+24,Pergaminho de Jutsu: Fogo,,Material Avançado para ninja 3 e 3+1 E,250,1000,1,Consumiveis,False,,0,Jornada 3-4 e 3-6,,
+25,Picareta de Diamante,,Usada para remover runas,250,100,1,Consumiveis,False,,0,,,
+3,Medals Survival,Medals Survival,,250,1000,1,,False,,0,,,
+30,Pilula Verde,Con0,Material Avançado para ninja 3E e 3E +1,250,1000,1,Consumiveis,False,,0,Jornada 1-10,,
+300,Estátua de ouro sapo,Prata,Pode ser trocado por 2500 Pratas,2500,100,1,Consumiveis,False,,0,Jornada do Sapo,,
+3000,Obito Uchiha,,"Fragmento de personagem. Cai na Jornada Elite, nos capítulos 17, 18, 19, 21 e 23.",1000,2500,1,Frag,False,,0,"Elite caps 17, 18, 19, 21, 23 e 25 / Loja do Ranking",10,5000
+3001,Tsunade,,Fragmento de personagem. Cai na Jornada Elite: 8-2 e 16-3.,1000,2500,1,Frag,False,,0,Elite 8-2 e 16-3,10,5000
+3002,Jiraya,,,1000,2500,1,Frag,False,,0,Elite 8-7,80,15000
+3003,Itachi Uchiha,,"Fragmento de personagem. Cai na Jornada Elite: 7-7, 7-10, 15-1, 15-3, 15-8 e 15-10.",1000,2500,1,Frag,False,,0,"Elite 7-7, 7-10, 15-1, 15-3, 15-8 e 15-10",80,15000
+3004,Kisame,,Fragmento de personagem. Cai na Jornada Elite: 7-6 e 7-10.,1000,2500,1,Frag,False,,0,Elite 7-6 e 7-10,80,15000
+3005,Pain,,"Fragmento de personagem. Cai na Jornada Elite: 16-1, 16-8, 16-9 e 16-10.",1000,2500,1,Frag,False,,0,"Elite 16-1, 16-8, 16-9 e 16-10",80,15000
+3006,Torune Aburame,,,1000,2500,1,Frag,False,,0,"Elite 18-5, 18-9 e 18-10",80,15000
+3007,Certificado de Nivel,,"Fragmento de personagem. Cai na Jornada Elite: 2-10, 6-10, 14-10, 15-10, 16-9 e 17-10.",1000,2500,1,Frag,False,,0,"Missão 16-10 e loja / Jornada 1-10, 5-10, 10-10, 15-10 e 20-10 / Elite 2-10, 6-10, 14-10, 15-10, 16-9 e 17-10 / Loja do Ranking",80,1000
+3008,Kakashi,,"Fragmento de personagem. Cai na Jornada Elite: 3-10, 12-6, 12-7 e 16-5.",1000,2500,1,Frag,False,,0,"Elite 3-10, 12-6, 12-7 e 16-5 / Loja do Ranking",10,5000
+3009,Roshi,,,1000,2500,1,Frag,False,,0,"Elite 21-2, 21-6 e 21-9 / Loja da Sobrevivência",80,15000
+301,Sushi,Comida,Consome 2500 Exp,1000,2500,1,Consumiveis,False,,0,Jornada da Comida,,
+3010,Kabuto,,"Fragmento de personagem. Cai na Jornada Elite: 8-3, 8-8, 8-9 e 8-10.",1000,2500,1,Frag,False,,0,"Elite 8-3, 8-8, 8-9 e 8-10",10,5000
+3011,Konan,,"Fragmento de personagem. Cai na Jornada Elite: 16-10, 20-4 e 20-10.",1000,2500,1,Frag,False,,0,"Elite 16-10, 20-4 e 20-10",80,15000
+3012,Shizune,,Fragmento de personagem. Cai na Jornada Elite: 8-6.,1000,2500,1,Frag,False,,0,Elite 8-6,10,5000
+3013,Zabuza,,"Fragmento de personagem. Cai na Jornada Elite, nos capítulos 2, 18, 19 e 20.",1000,2500,1,Frag,False,,0,"Elite caps 2, 18, 19 e 20",80,5000
+3014,Hashirama,,Fragmento de personagem. Cai na Jornada Elite: 6-7 e 6-10.,1000,2500,1,Frag,False,,0,Elite 6-7 e 6-10,80,15000
+3015,Orochimaru,,"Fragmento de personagem. Cai na Jornada Elite, nos capítulos 6 e 8.",1000,2500,1,Frag,False,,0,Elite caps 6 e 8,10,5000
+3016,Chiyo,,"Fragmento de personagem. Cai na Jornada Elite: 11-3, 11-7 e 11-9.",1000,2500,1,Frag,False,,0,"Elite 11-3, 11-7 e 11-9",10,5000
+3017,Haku,,"Fragmento de personagem. Cai na Jornada Elite: 2-7, 2-10, 20-2 e 20-8.",1000,2500,1,Frag,False,,0,"Elite 2-7, 2-10, 20-2 e 20-8",10,5000
+3018,Tobirama,,Fragmento de personagem. Cai na Jornada Elite: 6-6 e 6-10.,1000,2500,1,Frag,False,,0,Elite 6-6 e 6-10,80,15000
+3019,Hidan,,Fragmento de personagem. Cai na Jornada Elite: 13-5 e 13-10.,1000,2500,1,Frag,False,,0,Elite 13-5 e 13-10,10,5000
+302,Niguiri,Comida,Consome 1000 Exp,250,500,1,Consumiveis,False,,0,Jornada vários capítulos / Jornada da Comida,,
+3020,Kakuzu,,Fragmento de personagem. Cai na Jornada Elite: 13-3 e 13-9.,1000,2500,1,Frag,False,,0,Elite 13-3 e 13-9,10,5000
+3021,Karin,,Fragmento de personagem. Cai na Jornada Elite: 14-3.,1000,2500,1,Frag,False,,0,Elite 14-3,80,15000
+3022,Jugo,,"Fragmento de personagem. Cai na Jornada Elite: 14-2, 14-7, 14-8 e 14-9.",1000,2500,1,Frag,False,,0,"Elite 14-2, 14-7, 14-8 e 14-9",10,5000
+3023,Sasori,,"Fragmento de personagem. Cai na Jornada Elite: 11-2, 11-8 e 11-10.",1000,2500,1,Frag,False,,0,"Elite 11-2, 11-8 e 11-10",10,5000
+3024,Hiruzen,,,1000,2500,1,Frag,False,,0,Avanço ninja / loja de cartas,10,5000
+3025,Sasuke Cangaceiro,,,1000,2500,1,Frag,False,,0,Evento julino,80,15000
+3026,Sasuke Feiticeiro,,,1000,2500,1,Frag,False,,0,Evento halloween,80,15000
+3027,Sakura Cangaceira,,,1000,2500,1,Frag,False,,0,Evento julino,80,15000
+3028,Temari de Natal,,,1000,2500,1,Frag,False,,0,Evento de natal,80,15000
+3029,Fuu Yamanaka,,,1000,2500,1,Frag,False,,0,"Elite 18-8, 18-9, 18-10, 21-5 e 21-8",80,15000
+303,Sushi Lendário,Comida,Consome 25000 de Exp,1000,25000,1,Consumiveis,False,,0,,,
+3030,Madara Uchiha,,,1000,2500,1,Frag,False,,0,"Elite caps 22, 23, 24 e 25 / Loja do Ranking",80,15000
+3031,Deidara,,,1000,2500,1,Frag,False,,0,Elite 11-6,80,15000
+3032,Tayuya,,Fragmento de personagem. Cai na Jornada Elite: 9-3 e 9-7.,1000,2500,1,Frag,False,,0,Elite 9-3 e 9-7,10,5000
+3033,Kimimaro,,Fragmento de personagem. Cai na Jornada Elite: 9-9 e 9-10.,1000,2500,1,Frag,False,,0,Elite 9-9 e 9-10,10,5000
+3034,Jirobo,,Fragmento de personagem. Cai na Jornada Elite: 9-1 e 9-5.,1000,2500,1,Frag,False,,0,Elite 9-1 e 9-5,10,5000
+3035,Sakon,,Fragmento de personagem. Cai na Jornada Elite: 9-4 e 9-8.,1000,2500,1,Frag,False,,0,Elite 9-4 e 9-8,10,5000
+3036,Kidomaru,,Fragmento de personagem. Cai na Jornada Elite: 9-2 e 9-6.,1000,2500,1,Frag,False,,0,Elite 9-2 e 9-6,10,5000
+3037,Asuma,,,1000,2500,1,Frag,False,,0,Elite 13-2,80,15000
+3038,Guy,,,1000,2500,1,Frag,False,,0,Sintese de cartas / Elite 7-8 / Loja da Sobrevivência,10,5000
+3039,Dojo,,Pode trocar por itens valiosos na loja do dojo,250,1000,1,,False,,0,Dojo,,
+3040,Guilda,,Moeda da guilda. Troque por itens na loja e eleve as tecnologias do Laboratório.,1,1000,1,,False,,0,Guild,,
+3041,Obito 6 caminhos,,,1000,2500,1,Frag,False,,0,Desafio Kaguya,80,15000
+3042,Madara 6 caminhos,,,1000,2500,1,Frag,False,,0,Desafio Kaguya,80,15000
+3043,Kaguya,,,1000,2500,1,Frag,False,,0,Desafio Kaguya,80,15000
+3044,Suigetsu Hidrificação,,,1000,2500,1,Frag,False,,0,Loja do Dojo,80,15000
+3046,Estátua de Sapo Lendário,,,1000,2500,1,Frag,False,,0,Loja da Amizade,80,15000
+3047,Essencia Matatabi,,"Essência de treino: eleva as habilidades de personagens. Cada uso rende pontos, com chance de crítico 2x e 5x.",200,0,1,,False,,0,Loja Dojo,,
+3048,Essencia Isobu,,"Essência de treino: eleva as habilidades de personagens. Cada uso rende pontos, com chance de crítico 2x e 5x.",200,0,1,,False,,0,Loja Dojo,,
+3049,Essencia Son Goku,,"Essência de treino: eleva as habilidades de personagens. Cada uso rende pontos, com chance de crítico 2x e 5x.",200,0,1,,False,,0,Loja Dojo,,
+3050,Essencia Kokuo,,"Essência de treino: eleva as habilidades de personagens. Cada uso rende pontos, com chance de crítico 2x e 5x.",200,0,1,,False,,0,Loja Dojo,,
+3051,Essencia Chomei,,"Essência de treino: eleva as habilidades de personagens. Cada uso rende pontos, com chance de crítico 2x e 5x.",200,0,1,,False,,0,Loja Dojo,,
+3052,Cauda Son Goku,,"Parte de invocação: junte Cauda, Cabeça, Pata, Núcleo e Chakra de Son Goku para invocar a besta.",250,0,1,Material,False,,0,Check-in quadro de anúncios guilda,,
+3053,Cabeça Son Goku,,"Parte de invocação: junte Cauda, Cabeça, Pata, Núcleo e Chakra de Son Goku para invocar a besta.",250,0,1,Material,False,,0,Check-in quadro de anúncios guilda,,
+3054,Pata Son Goku,,"Parte de invocação: junte Cauda, Cabeça, Pata, Núcleo e Chakra de Son Goku para invocar a besta.",250,0,1,Material,False,,0,Check-in quadro de anúncios guilda,,
+3055,Núcleo Son Goku,,"Parte de invocação: junte Cauda, Cabeça, Pata, Núcleo e Chakra de Son Goku para invocar a besta.",250,0,1,Material,False,,0,Check-in quadro de anúncios guilda,,
+3056,Chakra Son Goku,,"Parte de invocação: junte Cauda, Cabeça, Pata, Núcleo e Chakra de Son Goku para invocar a besta.",250,0,1,Material,False,,0,Check-in quadro de anúncios guilda,,
+3057,Chakra Matatabi,,"Parte de invocação: junte Cauda, Cabeça, Pata, Núcleo e Chakra de Matatabi para invocar a besta.",250,0,1,Material,False,,0,Check-in quadro de anúncios guilda,,
+3058,Núcleo Matatabi,,"Parte de invocação: junte Cauda, Cabeça, Pata, Núcleo e Chakra de Matatabi para invocar a besta.",250,0,1,Material,False,,0,Check-in quadro de anúncios guilda,,
+3059,Pata Matatabi,,"Parte de invocação: junte Cauda, Cabeça, Pata, Núcleo e Chakra de Matatabi para invocar a besta.",250,0,1,Material,False,,0,Check-in quadro de anúncios guilda,,
+3060,Cabeça Matatabi,,"Parte de invocação: junte Cauda, Cabeça, Pata, Núcleo e Chakra de Matatabi para invocar a besta.",250,0,1,Material,False,,0,Check-in quadro de anúncios guilda,,
+3061,Cauda Matatabi,,"Parte de invocação: junte Cauda, Cabeça, Pata, Núcleo e Chakra de Matatabi para invocar a besta.",250,0,1,Material,False,,0,Check-in quadro de anúncios guilda,,
+3062,Cauda Isobu,,"Parte de invocação: junte Cauda, Cabeça, Pata, Núcleo e Chakra de Isobu para invocar a besta.",250,0,1,Material,False,,0,Check-in quadro de anúncios guilda,,
+3063,Cabeça Isobu,,"Parte de invocação: junte Cauda, Cabeça, Pata, Núcleo e Chakra de Isobu para invocar a besta.",250,0,1,Material,False,,0,Check-in quadro de anúncios guilda,,
+3064,Chakra Isobu,,"Parte de invocação: junte Cauda, Cabeça, Pata, Núcleo e Chakra de Isobu para invocar a besta.",250,0,1,Material,False,,0,Check-in quadro de anúncios guilda,,
+3065,Núcleo Isobu,,"Parte de invocação: junte Cauda, Cabeça, Pata, Núcleo e Chakra de Isobu para invocar a besta.",250,0,1,Material,False,,0,Check-in quadro de anúncios guilda,,
+3066,Pata Isobu,,"Parte de invocação: junte Cauda, Cabeça, Pata, Núcleo e Chakra de Isobu para invocar a besta.",250,0,1,Material,False,,0,Check-in quadro de anúncios guilda,,
+3067,Pata Chomei,,"Parte de invocação: junte Cauda, Cabeça, Pata, Núcleo e Chakra de Chomei para invocar a besta.",250,0,1,Material,False,,0,Check-in quadro de anúncios guilda,,
+3068,Cabeça Chomei,,"Parte de invocação: junte Cauda, Cabeça, Pata, Núcleo e Chakra de Chomei para invocar a besta.",250,0,1,Material,False,,0,Check-in quadro de anúncios guilda,,
+3069,Cauda Chomei,,"Parte de invocação: junte Cauda, Cabeça, Pata, Núcleo e Chakra de Chomei para invocar a besta.",250,0,1,Material,False,,0,Check-in quadro de anúncios guilda,,
+3070,Núcleo Chomei,,"Parte de invocação: junte Cauda, Cabeça, Pata, Núcleo e Chakra de Chomei para invocar a besta.",250,0,1,Material,False,,0,Check-in quadro de anúncios guilda,,
+3071,Chakra Chomei,,"Parte de invocação: junte Cauda, Cabeça, Pata, Núcleo e Chakra de Chomei para invocar a besta.",250,0,1,Material,False,,0,Check-in quadro de anúncios guilda,,
+3072,Cauda Kokuo,,"Parte de invocação: junte Cauda, Cabeça, Pata, Núcleo e Chakra de Kokuo para invocar a besta.",250,0,1,Material,False,,0,Check-in quadro de anúncios guilda,,
+3073,Pata Kokuo,,"Parte de invocação: junte Cauda, Cabeça, Pata, Núcleo e Chakra de Kokuo para invocar a besta.",250,0,1,Material,False,,0,Check-in quadro de anúncios guilda,,
+3074,Cabeça Kokuo,,"Parte de invocação: junte Cauda, Cabeça, Pata, Núcleo e Chakra de Kokuo para invocar a besta.",250,0,1,Material,False,,0,Check-in quadro de anúncios guilda,,
+3075,Núcleo Kokuo,,"Parte de invocação: junte Cauda, Cabeça, Pata, Núcleo e Chakra de Kokuo para invocar a besta.",250,0,1,Material,False,,0,Check-in quadro de anúncios guilda,,
+3076,Chakra Kokuo,,"Parte de invocação: junte Cauda, Cabeça, Pata, Núcleo e Chakra de Kokuo para invocar a besta.",250,0,1,Material,False,,0,Check-in quadro de anúncios guilda,,
+3077,Han,,,1000,2500,1,Frag,False,,0,Elite 21-3 / Loja do Dojo,80,15000
+3078,Yugito,,,1000,2500,1,Frag,False,,0,Elite 21-1 / Loja do Reino Fantasma,80,15000
+3079,Fu,,,1000,2500,1,Frag,False,,0,Elite 21-7,80,15000
+3080,Mu,,,1000,2500,1,Frag,False,,0,Elite 22-2 / Loja da Sobrevivência,80,15000
+3081,Raikage A,,,1000,2500,1,Frag,False,,0,Elite 17-2 / Loja do Ranking,80,15000
+3082,Yagura Karatachi,,,1000,2500,1,Frag,False,,0,Elite 21-4 / Loja do Reino Fantasma,80,15000
+3083,Gengetsu Hōzuki,,,1000,2500,1,Frag,False,,0,Elite 22-6 / Loja do Reino Fantasma,80,15000
+3084,Indra,,,1000,2500,1,Frag,False,,0,Elite 24-9,80,15000
+3085,Ashura,,,1000,2500,1,Frag,False,,0,Elite 24-10,80,15000
+3086,Minato Namikaze,,,1000,2500,1,Frag,False,,0,Elite 24-3,10,100
+3087,Estátua Sapo Dourado,,,1000,2500,1,Frag,False,,0,Evento de trocas / Jornada do Sapo,10,100
+3088,Zetsu,,,1000,2500,1,Frag,False,,0,"Elite 23-1, 25-1, 25-2 e 25-10 / Loja do Reino Fantasma",80,15000
+3089,Sushi,,,1000,2500,1,Frag,False,,0,Elite 3-7,10,100
+3095,Pontos de Amizade,,Ganhe levando o líder de amigos na jornada e troque por itens na Loja da Amizade,0,0,1,,False,,0,Pontos de Amizade,,
+3096,Renome,,Reconhecimento conquistado na guilda. Usado no Laboratório para elevar as tecnologias.,1,0,1,Material,False,,0,,,
+3097,Tenten Bruxa,,,1000,2500,1,Frag,False,,0,Evento especial Halloween,80,15000
+3098,Bee,,,1000,2500,1,Frag,False,,0,Elite 18-3 / Loja da Sobrevivência,10,100
+3099,Rin Nohara,,,1000,2500,1,Frag,False,,0,Loja do Dojo,80,15000
+31,Pilula Vermelha,Con1,Material Avançado para ninja 3E e 3E +1,250,1000,1,Consumiveis,False,,0,Jornada 1-9,,
+310,Gold,gold,,1000,2500,1,,False,,0,,,
+3100,Kurama-Naruto,,,1000,2500,1,Frag,False,,0,Evento especial Halloween,120,22500
+3101,Susanoo Sasuke,,,1000,2500,1,Frag,False,,0,Evento especial,120,22500
+3102,Tsume Inuzuka,,,1000,2500,1,Frag,False,,0,Loja do Dojo,80,15000
+3103,Kurenai,,,1000,2500,1,Frag,False,,0,Elite 13-4,10,100
+3104,Onoki,,,1000,2500,1,Frag,False,,0,Elite 17-6,80,15000
+3105,Kisame Samehada,,,1000,2500,1,Frag,False,,0,,80,15000
+3106,Yamato da Floresta,,,1000,2500,1,Frag,False,,0,,80,15000
+3107,Baú de Essências,,"Pode obter de 1 a 2 Essências de Bijuu (Matatabi, Isobu, Son Goku, Kokuo e Chomei) para elevar as habilidades dos ninjas.",100,100,1,Consumiveis,False,,0,,,
+3108,Torre Ninja,,Conquistada ao derrotar os chefes da Torre Ninja. Troque por itens valiosos na loja da torre.,1,1000,1,,False,,0,,,
+3109,Sakura Halloween,,,1000,2500,1,Frag,False,,0,,80,15000
+311,Silver,silver,,100,100,1,,False,,0,,,
+3110,Sakura Halloween,,,1000,2500,1,Frag,False,,0,,80,15000
+3111,Koyuki Kazahana,,,1000,2500,1,Frag,False,,0,"Elite 28-4, 28-9 e 28-10",80,15000
+3112,Dotō Kazahana,,,1000,2500,1,Frag,False,,0,"Elite 28-5, 28-6, 28-7 e 28-10",80,15000
+3113,Fubuki Kakuyoku,,,1000,2500,1,Frag,False,,0,"Elite 27-2, 27-4, 27-8, 27-10, 28-2 e 28-8",80,15000
+3114,Mizore Fuyukuma,,,1000,2500,1,Frag,False,,0,"Elite 27-3, 27-5, 27-7, 27-10, 28-3 e 28-8",80,15000
+3115,Nadare Rōga,,,1000,2500,1,Frag,False,,0,"Elite 27-6, 27-9, 27-10, 28-1 e 28-8",80,15000
+3116,Ino 5★,,,1000,2500,1,Frag,False,,0,,80,15000
+3117,Tenten 5★,,,1000,2500,1,Frag,False,,0,,80,15000
+3118,Lee 5★,,,1000,2500,1,Frag,False,,0,,80,15000
+3119,Shino 5★,,,1000,2500,1,Frag,False,,0,,80,15000
+312,Exp,exp,,1,1,1,,False,,0,,,
+3120,Shikamaru 5★,,,1000,2500,1,Frag,False,,0,,80,15000
+3121,Naruto 5★,,,1000,2500,1,Frag,False,,0,,80,15000
+3122,Sasuke 5★,,,1000,2500,1,Frag,False,,0,"Elite 26-2, 26-4 e 26-6",80,15000
+3123,Sakura 5★,,,1000,2500,1,Frag,False,,0,,80,15000
+3124,Temari 5★,,,1000,2500,1,Frag,False,,0,,80,15000
+3125,Choji 5★,,,1000,2500,1,Frag,False,,0,,80,15000
+3126,Gaara 5★,,,1000,2500,1,Frag,False,,0,,80,15000
+3127,Hinata 5★,,,1000,2500,1,Frag,False,,0,,80,15000
+3128,Kiba 5★,,,1000,2500,1,Frag,False,,0,,80,15000
+3129,Neji 5★,,,1000,2500,1,Frag,False,,0,,80,15000
+3130,Brasão de Guerra,,Conquistado na Guerra das Aldeias. Troque por itens valiosos na Loja da Guerra.,1,1000,1,,False,,0,,,
+3131,Pergaminho de Renomear Aldeia,,Permite ao líder trocar o nome da aldeia. O novo nome não pode repetir o de outra aldeia do servidor.,1,1000,1,,False,,0,,,
+32,Pilula Azul,Con2,Material Avançado para ninja 3E e 3E +1,250,1000,1,Consumiveis,False,,0,Jornada 1-3,,
+321,Estátua de lendário sapo,Prata,Pode ser trocado por 25000 Pratas,25000,100,1,Consumiveis,False,,0,,,
+33,Pilula Marron,Con3,Material Avançado para ninja 3E e 3E +1,250,1000,1,Consumiveis,False,,0,Jornada 1-4,,
+34,Pilula Amarela,Con4,Material Avançado para ninja 3E e 3E +1,250,1000,1,Consumiveis,False,,0,Jornada 1-6,,
+35,Pedra Lendária,PedraLendaria,Material Avançado para ninja 5E+3,250,1000,1,Consumiveis,False,,0,"Elite 20-10, 21-10, 22-10, 23-10 e 24-10",,
+36,Pedra de Alma,BijuuExp,Material para upar Bijuu que consome 500 Exp,100,1,1,Consumiveis,False,,0,Decompor Bijuu,,
+37,Pergaminho de Invocação Básico 1,,"Parte 1 de 2 do Pergaminho de Invocação Básico. Junte as 2 partes para invocar uma Bijuu de 3 estrelas: Shukaku, Matatabi ou Isobu.",250,1000,1,Consumiveis,False,,0,Pesquisar da Bijuu,,
+38,Pergaminho de Invocação Básico 2,,"Parte 2 de 2 do Pergaminho de Invocação Básico. Junte as 2 partes para invocar uma Bijuu de 3 estrelas: Shukaku, Matatabi ou Isobu.",250,1000,1,Consumiveis,False,,0,Pesquisar da Bijuu,,
+39,Pergaminho de Invocação Médio 1,,"Parte 1 de 4 do Pergaminho de Invocação Médio. Junte as 4 partes para invocar uma Bijuu de 4 estrelas: Son Goku, Kokuo ou Saiken.",250,1000,1,Consumiveis,False,,0,Pesquisar da Bijuu,,
+40,Pergaminho de Invocação Médio 2,,"Parte 2 de 4 do Pergaminho de Invocação Médio. Junte as 4 partes para invocar uma Bijuu de 4 estrelas: Son Goku, Kokuo ou Saiken.",250,1000,1,Consumiveis,False,,0,Pesquisar da Bijuu,,
+41,Pergaminho de Invocação Médio 3,,"Parte 3 de 4 do Pergaminho de Invocação Médio. Junte as 4 partes para invocar uma Bijuu de 4 estrelas: Son Goku, Kokuo ou Saiken.",250,1000,1,Consumiveis,False,,0,Pesquisar da Bijuu,,
+42,Pergaminho de Invocação Médio 4,,"Parte 4 de 4 do Pergaminho de Invocação Médio. Junte as 4 partes para invocar uma Bijuu de 4 estrelas: Son Goku, Kokuo ou Saiken.",250,1000,1,Consumiveis,False,,0,Pesquisar da Bijuu,,
+43,Pergaminho de Invocação Avançado 1,,"Parte 1 de 6 do Pergaminho de Invocação Avançado. Junte as 6 partes para invocar uma Bijuu de 5 estrelas: Chomei, Gyuki ou Kurama.",250,1000,1,Consumiveis,False,,0,Pesquisar da Bijuu,,
+44,Pergaminho de Invocação Avançado 2,,"Parte 2 de 6 do Pergaminho de Invocação Avançado. Junte as 6 partes para invocar uma Bijuu de 5 estrelas: Chomei, Gyuki ou Kurama.",250,1000,1,Consumiveis,False,,0,Pesquisar da Bijuu,,
+45,Pergaminho de Invocação Avançado 3,,"Parte 3 de 6 do Pergaminho de Invocação Avançado. Junte as 6 partes para invocar uma Bijuu de 5 estrelas: Chomei, Gyuki ou Kurama.",250,1000,1,Consumiveis,False,,0,Pesquisar da Bijuu,,
+46,Pergaminho de Invocação Avançado 4,,"Parte 4 de 6 do Pergaminho de Invocação Avançado. Junte as 6 partes para invocar uma Bijuu de 5 estrelas: Chomei, Gyuki ou Kurama.",250,1000,1,Consumiveis,False,,0,Pesquisar da Bijuu,,
+47,Pergaminho de Invocação Avançado 5,,"Parte 5 de 6 do Pergaminho de Invocação Avançado. Junte as 6 partes para invocar uma Bijuu de 5 estrelas: Chomei, Gyuki ou Kurama.",250,1000,1,Consumiveis,False,,0,Pesquisar da Bijuu,,
+48,Pergaminho de Invocação Avançado 6,,"Parte 6 de 6 do Pergaminho de Invocação Avançado. Junte as 6 partes para invocar uma Bijuu de 5 estrelas: Chomei, Gyuki ou Kurama.",250,1000,1,Consumiveis,False,,0,Pesquisar da Bijuu,,
+50,Clone,Clone,Clones universais para sintetizar clones de personagens,250,100,1,Consumiveis,False,,0,Decompor personagens e baú da vovo,,
+500,Medalha de Aniversário Épica,,Pode trocar por itens valiosos durante o evento de aniversário,250,1000,1,Consumiveis,False,,0,,,
+5000,Doce Halloween 2025,,Troque por itens na loja,100,2500,1,Consumiveis,False,,0,,,
+5001,Bolsa Épica de Aniversário,,"Runas nível 2 a 3, energia, ouro e mais",1000,2500,1,Consumiveis,False,,0,,,
+5002,Bolsa Roxa de Natal 2026,,"Bolsa do evento de Natal 2026. Pode conter Niguiri, Sushi, Estátuas de Sapo e Sushi Lendário.",100,100,1,Consumiveis,False,,0,Evento Carnaval 2026,,
+5003,Bolsa lendária de Aniversário,,Runas nível 4 a 5 e ouro,1000,2500,1,Consumiveis,False,,0,,,
+5004,Ovo de Páscoa 2026,,Troque por itens na loja,100,2500,1,Consumiveis,False,,0,,,
+5005,Meia de Natal 2025,,Troque por itens na loja,100,2500,1,Consumiveis,False,,0,,,
+5006,Caixa de Pandora,,Troque por itens na loja durante o evento de Carnaval 2026,100,2500,1,Consumiveis,False,,0,,,
+5007,Maskara de Carnaval 2026,,Item de drop frequente durante o evento de Carnaval 2026. Pode ser trocado por itens valiosos na loja de trocas de itens.,100,2500,1,Consumiveis,False,,0,,,
+5008,Sino Natal 2025,,Item do evento de Natal 2025.,250,0,1,,False,,0,,,
+5009,Bolsa de Halloween 2026,,Item do evento de Halloween 2026.,100,2500,1,Consumiveis,False,,0,,,
+501,Medalha de Aniversário Lendária,,Pode trocar por itens valiosos durante o evento de aniversário,250,1000,1,Consumiveis,False,,0,,,
+5010,Bolsa Épica de Halloween 2026,,Item épico do evento de Halloween 2026.,250,2500,1,Consumiveis,False,,0,,,
+5011,Baú de Halloween 2026,,"Baú do evento de Halloween 2026. Pode conter Niguiri, Sushi, Estátuas de Sapo e Sushi Lendário.",100,100,1,Consumiveis,False,,0,,,
+5012,Baú Épico de Halloween 2026,,Baú épico do evento de Halloween 2026. Pode conter fragmentos da Sakura Halloween e da Tenten Bruxa.,250,100,1,Consumiveis,False,,0,,,
+5013,Baú Lendário de Halloween 2026,,Baú lendário do evento de Halloween 2026. Pode conter fragmentos do Sasuke Feiticeiro.,500,100,1,Consumiveis,False,,0,,,
+5014,Sino de Natal 2026,,Item do evento de Natal 2026.,100,2500,1,Consumiveis,False,,0,,,
+5015,Meia de Natal 2026,,Item do evento de Natal 2026.,100,2500,1,Consumiveis,False,,0,,,
+5016,Bolsa Lendária de Natal 2026,,"Bolsa lendária do evento de Natal 2026. Pode conter Sushi Lendário, Estátuas de Sapo e Meias de Natal.",500,100,1,Consumiveis,False,,0,,,
+51,Certificado,Certificado,Clones universais para sintetizar clones de personagens,250,1000,1,Consumiveis,False,,0,,,
+6,Selo da Tempestade,,Material Avançado para ninja 2+1 E,250,1000,1,Consumiveis,False,,0,Jornada 2-3,,
+66,Pergaminho de Jutsu: Agua,,Material Avançado para ninja 3 e 3+1 E,250,1000,1,Consumiveis,False,,0,Jornada 3-7 e 3-9,,
+7,Selo Carmesim,,Material Avançado para ninja 2+1 E,250,1000,1,Consumiveis,False,,0,Jornada 2-5 e 2-6,,
+8,Selo da Tempestade Elétrica,,Material Avançado para ninja 2+1 E,250,1000,1,Consumiveis,False,,0,"Jornada 2-2, 2-7, 2-8, 2-9 e 2-10 / Elite 2-2 e 2-8",,
+80,Energia,energy,,250,500,1,,False,,0,,,
+9,Selo das Águas Profundas,,Material Avançado para ninja 2+1 E,250,1000,1,Consumiveis,False,,0,Jornada 2-4,,
+998,Pedra de promoção,,Usado para elevar atributos das bestas,250,100,1,Consumiveis,False,,0,,,
+BauChiyo,Baú da Vovó Chiyo,,"Pode obter vários itens, incluindo runas nível 1 a 3.",100,100,1,Consumiveis,False,,0,"Loja, eventos e prêmios",,
+BauRunas,Baú de Runas,,Pode obter Runas Nível 3 a 4,100,100,1,Consumiveis,False,,0,"Loja, eventos e prêmios",,
+EquipBlue1,Baú de Equipamentos 4E,,Baú de equipamentos 4E estrelas,100,2500,1,Consumiveis,False,,0,"Loja, eventos e prêmios",,
+EquipBlue2,Baú de Equipamentos 4E +1,,Baú de equipamentos 4E +1 estrelas,100,2500,1,Consumiveis,False,,0,"Loja, eventos e prêmios",,
+EquipBlue3,Baú de Equipamentos 4E +2,,Baú de equipamentos 4E +2 estrelas,100,2500,1,Consumiveis,False,,0,"Loja, eventos e prêmios",,
+EquipGreen1,Baú de Equipamentos 3,,Baú de equipamentos 3 estrelas,100,2500,1,Consumiveis,False,,0,"Loja, eventos e prêmios",,
+EquipGreen2,Baú de Equipamentos 3+1,,Baú de equipamentos 3E +1 estrelas,100,2500,1,Consumiveis,False,,0,"Loja, eventos e prêmios",,
+EquipOrange1,Baú de Equipamentos 6E,,Baú de equipamentos 6E estrelas,100,2500,1,Consumiveis,False,,0,"Loja, eventos e prêmios",,
+EquipPurple1,Baú de Equipamentos 5E,,Baú de equipamentos 5E estrelas,100,2500,1,Consumiveis,False,,0,"Loja, eventos e prêmios",,
+EquipPurple2,Baú de Equipamentos 5E +1,,Baú de equipamentos 5E +1 estrelas,100,2500,1,Consumiveis,False,,0,"Loja, eventos e prêmios",,
+EquipPurple3,Baú de Equipamentos 5E +2,,Baú de equipamentos 5E +2 estrelas,100,2500,1,Consumiveis,False,,0,"Loja, eventos e prêmios",,
+EquipPurple4,Baú de Equipamentos 5E +3,,Baú de equipamentos 5E +3 estrelas,100,2500,1,Consumiveis,False,,0,"Loja, eventos e prêmios",,
+RuneA-1,Armadura Nível 1,Runa,"Usado para aumentar a armadura, diminuindo o dano recebido.",100,100,8,Runa,True,Armor,8,Síntese de Runas e Lojas de Eventos,,
+RuneA-10,Armadura Nível 10,Runa,"Usado para aumentar a armadura, diminuindo o dano recebido.",100,100,4600,Runa,True,Armor,6354,Síntese de Runas,,
+RuneA-2,Armadura Nível 2,Runa,"Usado para aumentar a armadura, diminuindo o dano recebido.",100,100,16,Runa,True,Armor,17,Síntese de Runas e Lojas de Eventos,,
+RuneA-3,Armadura Nível 3,Runa,"Usado para aumentar a armadura, diminuindo o dano recebido.",100,100,34,Runa,True,Armor,35,Síntese de Runas e Lojas de Eventos,,
+RuneA-4,Armadura Nível 4,Runa,"Usado para aumentar a armadura, diminuindo o dano recebido.",100,100,70,Runa,True,Armor,74,Síntese de Runas e Lojas de Eventos,,
+RuneA-5,Armadura Nível 5,Runa,"Usado para aumentar a armadura, diminuindo o dano recebido.",100,100,142,Runa,True,Armor,156,Síntese de Runas e Lojas de Eventos,,
+RuneA-6,Armadura Nível 6,Runa,"Usado para aumentar a armadura, diminuindo o dano recebido.",100,100,286,Runa,True,Armor,327,Síntese de Runas e Lojas de Eventos,,
+RuneA-7,Armadura Nível 7,Runa,"Usado para aumentar a armadura, diminuindo o dano recebido.",100,100,575,Runa,True,Armor,686,Síntese de Runas e Lojas de Eventos,,
+RuneA-8,Armadura Nível 8,Runa,"Usado para aumentar a armadura, diminuindo o dano recebido.",100,100,1150,Runa,True,Armor,1441,Síntese de Runas,,
+RuneA-9,Armadura Nível 9,Runa,"Usado para aumentar a armadura, diminuindo o dano recebido.",100,100,2300,Runa,True,Armor,3026,Síntese de Runas,,
+RuneC-1,Crítico Nível 1,Runa,Aumenta a chance de causar um golpe crítico.,100,100,10,Runa,True,Critico,10,Síntese de Runas e Lojas de Eventos,,
+RuneC-10,Crítico Nível 10,Runa,Aumenta a chance de causar um golpe crítico.,100,100,5820,Runa,True,Critico,7943,Síntese de Runas,,
+RuneC-2,Crítico Nível 2,Runa,Aumenta a chance de causar um golpe crítico.,100,100,22,Runa,True,Critico,22,Síntese de Runas e Lojas de Eventos,,
+RuneC-3,Crítico Nível 3,Runa,Aumenta a chance de causar um golpe crítico.,100,100,44,Runa,True,Critico,44,Síntese de Runas e Lojas de Eventos,,
+RuneC-4,Crítico Nível 4,Runa,Aumenta a chance de causar um golpe crítico.,100,100,90,Runa,True,Critico,93,Síntese de Runas e Lojas de Eventos,,
+RuneC-5,Crítico Nível 5,Runa,Aumenta a chance de causar um golpe crítico.,100,100,180,Runa,True,Critico,194,Síntese de Runas e Lojas de Eventos,,
+RuneC-6,Crítico Nível 6,Runa,Aumenta a chance de causar um golpe crítico.,100,100,362,Runa,True,Critico,408,Síntese de Runas e Lojas de Eventos,,
+RuneC-7,Crítico Nível 7,Runa,Aumenta a chance de causar um golpe crítico.,100,100,726,Runa,True,Critico,858,Síntese de Runas e Lojas de Eventos,,
+RuneC-8,Crítico Nível 8,Runa,Aumenta a chance de causar um golpe crítico.,100,100,1455,Runa,True,Critico,1801,Síntese de Runas,,
+RuneC-9,Crítico Nível 9,Runa,Aumenta a chance de causar um golpe crítico.,100,100,2910,Runa,True,Critico,3782,Síntese de Runas,,
+RuneD-1,Durabilidade Nível 1,Runa,Diminui a chance de causar um golpe crítico.,100,100,10,Runa,True,Tenacidade,10,Síntese de Runas e Lojas de Eventos,,
+RuneD-10,Durabilidade Nível 10,Runa,Diminui a chance de causar um golpe crítico.,100,100,5820,Runa,True,Tenacidade,7943,Síntese de Runas,,
+RuneD-2,Durabilidade Nível 2,Runa,Diminui a chance de causar um golpe crítico.,100,100,22,Runa,True,Tenacidade,22,Síntese de Runas e Lojas de Eventos,,
+RuneD-3,Durabilidade Nível 3,Runa,Diminui a chance de causar um golpe crítico.,100,100,44,Runa,True,Tenacidade,44,Síntese de Runas e Lojas de Eventos,,
+RuneD-4,Durabilidade Nível 4,Runa,Diminui a chance de causar um golpe crítico.,100,100,90,Runa,True,Tenacidade,93,Síntese de Runas e Lojas de Eventos,,
+RuneD-5,Durabilidade Nível 5,Runa,Diminui a chance de causar um golpe crítico.,100,100,180,Runa,True,Tenacidade,194,Síntese de Runas e Lojas de Eventos,,
+RuneD-6,Durabilidade Nível 6,Runa,Diminui a chance de causar um golpe crítico.,100,100,362,Runa,True,Tenacidade,408,Síntese de Runas e Lojas de Eventos,,
+RuneD-7,Durabilidade Nível 7,Runa,Diminui a chance de causar um golpe crítico.,100,100,726,Runa,True,Tenacidade,858,Síntese de Runas e Lojas de Eventos,,
+RuneD-8,Durabilidade Nível 8,Runa,Diminui a chance de causar um golpe crítico.,100,100,1455,Runa,True,Tenacidade,1801,Síntese de Runas,,
+RuneD-9,Durabilidade Nível 9,Runa,Diminui a chance de causar um golpe crítico.,100,100,2910,Runa,True,Tenacidade,3782,Síntese de Runas,,
+RuneE-1,Evasão Nível 1,Runa,"Quanto maior a evasão, maior a probabilidade de esquivar de golpes.",100,100,8,Runa,True,Evasao,8,Síntese de Runas e Lojas de Eventos,,
+RuneE-10,Evasão Nível 10,Runa,"Quanto maior a evasão, maior a probabilidade de esquivar de golpes.",100,100,6000,Runa,True,Evasao,8285,Síntese de Runas,,
+RuneE-2,Evasão Nível 2,Runa,"Quanto maior a evasão, maior a probabilidade de esquivar de golpes.",100,100,16,Runa,True,Evasao,17,Síntese de Runas e Lojas de Eventos,,
+RuneE-3,Evasão Nível 3,Runa,"Quanto maior a evasão, maior a probabilidade de esquivar de golpes.",100,100,34,Runa,True,Evasao,35,Síntese de Runas e Lojas de Eventos,,
+RuneE-4,Evasão Nível 4,Runa,"Quanto maior a evasão, maior a probabilidade de esquivar de golpes.",100,100,70,Runa,True,Evasao,74,Síntese de Runas e Lojas de Eventos,,
+RuneE-5,Evasão Nível 5,Runa,"Quanto maior a evasão, maior a probabilidade de esquivar de golpes.",100,100,142,Runa,True,Evasao,156,Síntese de Runas e Lojas de Eventos,,
+RuneE-6,Evasão Nível 6,Runa,"Quanto maior a evasão, maior a probabilidade de esquivar de golpes.",100,100,426,Runa,True,Evasao,426,Síntese de Runas e Lojas de Eventos,,
+RuneE-7,Evasão Nível 7,Runa,"Quanto maior a evasão, maior a probabilidade de esquivar de golpes.",100,100,852,Runa,True,Evasao,895,Síntese de Runas e Lojas de Eventos,,
+RuneE-8,Evasão Nível 8,Runa,"Quanto maior a evasão, maior a probabilidade de esquivar de golpes.",100,100,1704,Runa,True,Evasao,1879,Síntese de Runas,,
+RuneE-9,Evasão Nível 9,Runa,"Quanto maior a evasão, maior a probabilidade de esquivar de golpes.",100,100,3400,Runa,True,Evasao,3945,Síntese de Runas,,
+RuneHP-1,Hp Nível 1,Runa,Aumentar os pontos de vida do personagem.,100,100,200,Runa,True,Hp,200,Síntese de Runas e Lojas de Eventos,,
+RuneHP-10,Hp Nível 10,Runa,Aumentar os pontos de vida do personagem.,100,100,297200,Runa,True,Hp,297200,Síntese de Runas,,
+RuneHP-2,Hp Nível 2,Runa,Aumentar os pontos de vida do personagem.,100,100,440,Runa,True,Hp,440,Síntese de Runas e Lojas de Eventos,,
+RuneHP-3,Hp Nível 3,Runa,Aumentar os pontos de vida do personagem.,100,100,930,Runa,True,Hp,930,Síntese de Runas e Lojas de Eventos,,
+RuneHP-4,Hp Nível 4,Runa,Aumentar os pontos de vida do personagem.,100,100,1860,Runa,True,Hp,1860,Síntese de Runas e Lojas de Eventos,,
+RuneHP-5,Hp Nível 5,Runa,Aumentar os pontos de vida do personagem.,100,100,3910,Runa,True,Hp,3910,Síntese de Runas e Lojas de Eventos,,
+RuneHP-6,Hp Nível 6,Runa,Aumentar os pontos de vida do personagem.,100,100,8610,Runa,True,Hp,8610,Síntese de Runas e Lojas de Eventos,,
+RuneHP-7,Hp Nível 7,Runa,Aumentar os pontos de vida do personagem.,100,100,19810,Runa,True,Hp,19810,Síntese de Runas e Lojas de Eventos,,
+RuneHP-8,Hp Nível 8,Runa,Aumentar os pontos de vida do personagem.,100,100,47550,Runa,True,Hp,47550,Síntese de Runas,,
+RuneHP-9,Hp Nível 9,Runa,Aumentar os pontos de vida do personagem.,100,100,118880,Runa,True,Hp,118880,Síntese de Runas,,
+RuneP-1,Precisão Nível 1,Runa,Aumenta a chance de acerto em ataques contra o inimigo.,100,100,8,Runa,True,Precisao,8,Síntese de Runas e Lojas de Eventos,,
+RuneP-10,Precisão Nível 10,Runa,Aumenta a chance de acerto em ataques contra o inimigo.,100,100,6000,Runa,True,Precisao,8285,Síntese de Runas,,
+RuneP-2,Precisão Nível 2,Runa,Aumenta a chance de acerto em ataques contra o inimigo.,100,100,16,Runa,True,Precisao,17,Síntese de Runas e Lojas de Eventos,,
+RuneP-3,Precisão Nível 3,Runa,Aumenta a chance de acerto em ataques contra o inimigo.,100,100,34,Runa,True,Precisao,35,Síntese de Runas e Lojas de Eventos,,
+RuneP-4,Precisão Nível 4,Runa,Aumenta a chance de acerto em ataques contra o inimigo.,100,100,70,Runa,True,Precisao,74,Síntese de Runas e Lojas de Eventos,,
+RuneP-5,Precisão Nível 5,Runa,Aumenta a chance de acerto em ataques contra o inimigo.,100,100,142,Runa,True,Precisao,156,Síntese de Runas e Lojas de Eventos,,
+RuneP-6,Precisão Nível 6,Runa,Aumenta a chance de acerto em ataques contra o inimigo.,100,100,426,Runa,True,Precisao,426,Síntese de Runas e Lojas de Eventos,,
+RuneP-7,Precisão Nível 7,Runa,Aumenta a chance de acerto em ataques contra o inimigo.,100,100,852,Runa,True,Precisao,895,Síntese de Runas e Lojas de Eventos,,
+RuneP-8,Precisão Nível 8,Runa,Aumenta a chance de acerto em ataques contra o inimigo.,100,100,1704,Runa,True,Precisao,1879,Síntese de Runas,,
+RuneP-9,Precisão Nível 9,Runa,Aumenta a chance de acerto em ataques contra o inimigo.,100,100,3400,Runa,True,Precisao,3945,Síntese de Runas,,
+RuneR-1,Baú de Runa 1,,Runa aleatória ,1000,2500,1,Consumiveis,False,,0,Eventos,,
+RuneR-10,Baú de Runa 10,,Runa aleatória ,1000,2500,1,Consumiveis,False,,0,Eventos,,
+RuneR-2,Baú de Runa 2,,Runa aleatória ,1000,2500,1,Consumiveis,False,,0,Eventos,,
+RuneR-3,Baú de Runa 3,,Runa aleatória ,1000,2500,1,Consumiveis,False,,0,Eventos,,
+RuneR-4,Baú de Runa 4,,Runa aleatória ,1000,2500,1,Consumiveis,False,,0,Eventos,,
+RuneR-5,Baú de Runa 5,,Runa aleatória ,1000,2500,1,Consumiveis,False,,0,Eventos,,
+RuneR-6,Baú de Runa 6,,Runa aleatória ,1000,2500,1,Consumiveis,False,,0,Eventos,,
+RuneR-7,Baú de Runa 7,,Runa aleatória ,1000,2500,1,Consumiveis,False,,0,Eventos,,
+RuneR-8,Baú de Runa 8,,Runa aleatória ,1000,2500,1,Consumiveis,False,,0,Eventos,,
+RuneR-9,Baú de Runa 9,,Runa aleatória ,1000,2500,1,Consumiveis,False,,0,Eventos,,
+RuneSep-1,Penetração Nível 1,Runa,"Usado para reduzir a armadura do alvo, aumentando o dano recebido.",100,100,8,Runa,True,Penetracao,8,Síntese de Runas e Lojas de Eventos,,
+RuneSep-10,Penetração Nível 10,Runa,"Usado para reduzir a armadura do alvo, aumentando o dano recebido.",100,100,4600,Runa,True,Penetracao,6354,Síntese de Runas,,
+RuneSep-2,Penetração Nível 2,Runa,"Usado para reduzir a armadura do alvo, aumentando o dano recebido.",100,100,16,Runa,True,Penetracao,17,Síntese de Runas e Lojas de Eventos,,
+RuneSep-3,Penetração Nível 3,Runa,"Usado para reduzir a armadura do alvo, aumentando o dano recebido.",100,100,34,Runa,True,Penetracao,35,Síntese de Runas e Lojas de Eventos,,
+RuneSep-4,Penetração Nível 4,Runa,"Usado para reduzir a armadura do alvo, aumentando o dano recebido.",100,100,70,Runa,True,Penetracao,74,Síntese de Runas e Lojas de Eventos,,
+RuneSep-5,Penetração Nível 5,Runa,"Usado para reduzir a armadura do alvo, aumentando o dano recebido.",100,100,142,Runa,True,Penetracao,156,Síntese de Runas e Lojas de Eventos,,
+RuneSep-6,Penetração Nível 6,Runa,"Usado para reduzir a armadura do alvo, aumentando o dano recebido.",100,100,286,Runa,True,Penetracao,327,Síntese de Runas e Lojas de Eventos,,
+RuneSep-7,Penetração Nível 7,Runa,"Usado para reduzir a armadura do alvo, aumentando o dano recebido.",100,100,575,Runa,True,Penetracao,686,Síntese de Runas e Lojas de Eventos,,
+RuneSep-8,Penetração Nível 8,Runa,"Usado para reduzir a armadura do alvo, aumentando o dano recebido.",100,100,1150,Runa,True,Penetracao,1441,Síntese de Runas,,
+RuneSep-9,Penetração Nível 9,Runa,"Usado para reduzir a armadura do alvo, aumentando o dano recebido.",100,100,2300,Runa,True,Penetracao,3026,Síntese de Runas,,
