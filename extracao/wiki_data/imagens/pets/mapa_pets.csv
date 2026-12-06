@@ -1,0 +1,19 @@
+﻿id,nome,objeto_do_jogo,arquivo,identificacao
+8000,Gamakichi,mount02_m_0,imagens/pets/8000_Gamakichi__arte.png,visual
+8001,Pakkun,mount04_m_0,imagens/pets/8001_Pakkun__arte.png,visual
+8002,Kamatari,mount05_2_m_0,imagens/pets/8002_Kamatari__arte.png,visual
+8003,Touro Ox,mount14_m_0,imagens/pets/8003_Touro_Ox__arte.png,visual
+8004,Manda,mount06_m_0,imagens/pets/8004_Manda__arte.png,visual
+8005,Gamabunta,mount08_m_0,imagens/pets/8005_Gamabunta__arte.png,visual
+8006,Enma,mount09_m_0,imagens/pets/8006_Enma__arte.png,visual
+8007,Camaleão,mount13_m_0,imagens/pets/8007_Camaleão__arte.png,visual
+8008,Salamandra,mount10_m_0,imagens/pets/8008_Salamandra__arte.png,visual
+8009,Fukasaku,mount15_2_m_0,imagens/pets/8009_Fukasaku__arte.png,visual
+8010,Nigame,mount03_m_0,imagens/pets/8010_Nigame__arte.png,visual
+8011,Namekuji,mount07_m_0,imagens/pets/8011_Namekuji__arte.png,visual
+8012,Corvo (Marionete),mount16_m_0,imagens/pets/8012_Corvo_Marionete__arte.png,visual
+8013,Enma de Natal,mount12_m_0,imagens/pets/8013_Enma_de_Natal__arte.png,visual
+8014,Gamabunta de Natal,mount17_m_0,imagens/pets/8014_Gamabunta_de_Natal__arte.png,visual
+8015,Camaleão de Natal,mount18_m_0,imagens/pets/8015_Camaleão_de_Natal__arte.png,visual
+8016,Touro Ox de Natal,mount19_m_0,imagens/pets/8016_Touro_Ox_de_Natal__arte.png,visual
+8017,Amêijoa Gigante,mount11_m_0,imagens/pets/8017_Amêijoa_Gigante__arte.png,visual

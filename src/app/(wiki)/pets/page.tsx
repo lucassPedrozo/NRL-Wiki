@@ -32,7 +32,11 @@ export default async function PetsPage() {
         lede="Os pets de batalha do catálogo do jogo, com a descrição, a faixa de velocidade e a origem de cada um. Mais abaixo, a tabela de promoção, igual para todos."
       />
 
-      <Section title="Pets de batalha" description="A extração não trouxe imagem destes pets." hint="pet">
+      <Section
+        title="Pets de batalha"
+        description="As artes vêm dos arquivos do jogo e foram ligadas a cada pet comparando o desenho com o nome; a conferência na tela de pets do jogo está a confirmar."
+        hint="pet"
+      >
         <Table aria-label="Pets de batalha">
           <TableHeader>
             <TableRow className="hover:bg-transparent">
@@ -49,8 +53,22 @@ export default async function PetsPage() {
                 <TableCell>
                   <Link
                     href={`/pets/${pet.slug}/`}
-                    className="font-medium whitespace-nowrap hover:text-primary hover:underline"
+                    className="flex items-center gap-3 font-medium whitespace-nowrap hover:text-primary hover:underline"
                   >
+                    {pet.image ? (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img
+                        src={pet.image.src}
+                        width={32}
+                        height={32}
+                        alt=""
+                        loading="lazy"
+                        decoding="async"
+                        className="size-8 shrink-0 rounded-sm object-contain"
+                      />
+                    ) : (
+                      <span className="size-8 shrink-0 rounded-sm bg-muted" aria-hidden />
+                    )}
                     {pet.name}
                   </Link>
                 </TableCell>

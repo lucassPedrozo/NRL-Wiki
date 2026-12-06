@@ -164,6 +164,21 @@ const imageRows = readImageMap();
 const imagesOf = (catalogo: string, id: string) =>
   imageRows.filter((row) => row.catalogo === catalogo && row.id === id);
 
+/**
+ * Arte dos pets. O jogo guarda os sprites como mount02...mount19, sem ligação com o id do pet; a
+ * ligação em imagens/pets/mapa_pets.csv foi feita à mão, comparando cada arte com o nome do pet.
+ */
+function readPetImageMap(): Map<string, string> {
+  const file = path.join(SRC, "imagens", "pets", "mapa_pets.csv");
+  if (!existsSync(file)) return new Map();
+  const [header, ...lines] = readFileSync(file, "utf8").replace(/^﻿/, "").split(/\r?\n/).filter(Boolean);
+  const cols = header!.split(",");
+  const idCol = cols.indexOf("id");
+  const fileCol = cols.indexOf("arquivo");
+  return new Map(lines.map((line) => line.split(",")).map((parts) => [parts[idCol]!, parts[fileCol]!]));
+}
+const petImages = readPetImageMap();
+
 /* Utilidades --------------------------------------------------------------------------- */
 
 const clean = (text: string | null | undefined) => {
@@ -719,17 +734,29 @@ for (const raw of bijuusRaw) {
 
 const PETS_DATE = fileDate("pets.json");
 const petSlug = slugAllocator();
-const petList: Pet[] = petsRaw.map((raw) => ({
-  gameId: raw.id,
-  slug: petSlug(raw.name, raw.id),
-  name: raw.name.trim(),
-  summary: clean(raw.description)?.match(/^[^.!?]+[.!?]?/)?.[0] ?? "",
-  stars: asStars(raw.baseStar),
-  description: clean(raw.description) ?? "",
-  speed: { min: raw.stats.minSpeed, max: raw.stats.maxSpeed, initialBonus: raw.stats.initialSpeedBonus },
-  ...(clean(raw.path) ? { source: clean(raw.path) } : {}),
-  updatedAt: PETS_DATE,
-}));
+const petList: Pet[] = [];
+for (const raw of petsRaw) {
+  const slug = petSlug(raw.name, raw.id);
+  const art = petImages.get(raw.id);
+  const image = art
+    ? await convertImage(art, `pets/${slug}.webp`, `Arte de ${raw.name.trim()}`, {
+        maxSize: 320,
+        fit: "contain",
+      })
+    : undefined;
+  petList.push({
+    gameId: raw.id,
+    slug,
+    name: raw.name.trim(),
+    summary: clean(raw.description)?.match(/^[^.!?]+[.!?]?/)?.[0] ?? "",
+    stars: asStars(raw.baseStar),
+    description: clean(raw.description) ?? "",
+    speed: { min: raw.stats.minSpeed, max: raw.stats.maxSpeed, initialBonus: raw.stats.initialSpeedBonus },
+    ...(clean(raw.path) ? { source: clean(raw.path) } : {}),
+    ...(image ? { image } : {}),
+    updatedAt: PETS_DATE,
+  });
+}
 
 const promoteLevels = petConfig.levels as PetPromotion["levels"];
 const stoneId = String(petConfig.promotionStoneItemId ?? "");

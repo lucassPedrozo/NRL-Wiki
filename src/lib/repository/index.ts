@@ -299,6 +299,7 @@ export async function getGaps(): Promise<Gap[]> {
   const itemsNoImage = items.filter((item) => !item.image).sort(byName);
   const equipmentNoImage = equipment.filter((piece) => !piece.image);
   const bijuusNoImage = bijuus.filter((bijuu) => !bijuu.image);
+  const petsNoImage = pets.filter((pet) => !pet.image);
 
   const gaps: Gap[] = [
     {
@@ -370,13 +371,19 @@ export async function getGaps(): Promise<Gap[]> {
     },
     {
       topic: "Imagens que faltam",
-      description: `A extração não trouxe imagem para os ${pets.length} pets de batalha, para ${bijuusNoImage.length} bijuus, para ${itemsNoImage.length} itens e para ${equipmentNoImage.length === 1 ? "1 equipamento" : `${equipmentNoImage.length} equipamentos`}.`,
+      description: `A extração não trouxe imagem para ${petsNoImage.length === 1 ? "1 pet" : `${petsNoImage.length} pets`}, para ${bijuusNoImage.length} bijuus, para ${itemsNoImage.length} itens e para ${equipmentNoImage.length === 1 ? "1 equipamento" : `${equipmentNoImage.length} equipamentos`}.`,
       affects: [
+        ...petsNoImage.map((pet) => ({ name: pet.name, href: `/pets/${pet.slug}/` })),
         ...bijuusNoImage.map((bijuu) => ({ name: bijuu.name, href: `/bijuus/${bijuu.slug}/` })),
         ...equipmentNoImage.map((piece) => ({ name: piece.name, href: `/equipamentos/${piece.slug}/` })),
         ...itemsNoImage.map((item) => ({ name: item.name, href: `/itens/${item.slug}/` })),
-        { name: "Pets", href: "/pets/" },
       ],
+    },
+    {
+      topic: "Arte dos pets",
+      description:
+        "No jogo, a arte dos pets não está ligada ao id de cada um (os arquivos se chamam mount02 a mount19). A wiki ligou cada arte ao pet comparando o desenho com o nome. Falta conferir na tela de pets do jogo.",
+      affects: pets.filter((pet) => pet.image).map((pet) => ({ name: pet.name, href: `/pets/${pet.slug}/` })),
     },
     {
       topic: "Sets de equipamento",
