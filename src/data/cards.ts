@@ -84,6 +84,8 @@ interface AtlasCardInput {
   /** A ficha não mostra "Obter caminho": a carta ainda não pode ser obtida. */
   unobtainable?: boolean;
   material?: boolean;
+  /** Data da conferência no jogo; sem ela, vale a do Atlas de 13/11/2026. */
+  updatedAt?: string;
 }
 
 /** Monta uma carta registrada no Atlas só nas estrelas em que a gravação a mostra. */
@@ -113,7 +115,7 @@ export function atlasCard(input: AtlasCardInput): Card {
     material: input.material,
     setBonuses: input.noSetBonus ? [] : SET_BONUSES[input.class],
     recommendedEquipment: [],
-    updatedAt: "2026-11-13",
+    updatedAt: input.updatedAt ?? "2026-11-13",
     image: top.image,
   };
 }
