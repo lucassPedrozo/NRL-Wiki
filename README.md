@@ -2,7 +2,7 @@
 
 Wiki não oficial, em pt-BR, de **Ninja Return Legends**: cartas, equipamentos, sets, bijuus, runas, itens e guias.
 
-O site é 100% estático: o `next build` gera a pasta `out/` e ela é publicada na Cloudflare no plano gratuito. Não há servidor, banco de dados nem rotas de API. Nesta fase todos os dados são mock (`mock: true`) e aparecem com o selo “Valores provisórios”.
+O site é 100% estático: o `next build` gera a pasta `out/` e ela é publicada na Cloudflare no plano gratuito. Não há servidor, banco de dados nem rotas de API. Os dados vêm de duas fontes: o que foi visto no jogo (fichas, Atlas, capturas), escrito à mão em `src/data/*.ts`, e o catálogo extraído do APK, gerado em `src/data/generated/`. O que nenhuma das duas confirma aparece como “a confirmar”.
 
 ## Como rodar
 
@@ -13,19 +13,20 @@ npm install
 npm run dev        # http://localhost:3000
 ```
 
-| Script                 | O que faz                                                                                                     |
-| ---------------------- | ------------------------------------------------------------------------------------------------------------- |
-| `npm run dev`          | Gera o índice de busca e sobe o servidor de desenvolvimento.                                                  |
-| `npm run build`        | Gera o índice de busca, faz o export estático em `out/`, corrige os arquivos de prefetch e conta os arquivos. |
-| `npm run preview`      | Serve a pasta `out/` localmente, como ficará em produção.                                                     |
-| `npm run search-index` | Gera só o `public/search-index.json`.                                                                         |
-| `npm run typecheck`    | Checagem de tipos (`tsc --noEmit`).                                                                           |
-| `npm run lint`         | ESLint (regras do Next + TypeScript).                                                                         |
-| `npm run format`       | Formata o projeto com Prettier.                                                                               |
-| `npm run check`        | Typecheck + lint + verificação de formatação. Rode antes de cada push.                                        |
-| `npm run contrast`     | Valida o contraste WCAG AA de todos os tokens de cor, nos dois temas.                                         |
+| Script                               | O que faz                                                                                                     |
+| ------------------------------------ | ------------------------------------------------------------------------------------------------------------- |
+| `npm run dev`                        | Gera o índice de busca e sobe o servidor de desenvolvimento.                                                  |
+| `npm run build`                      | Gera o índice de busca, faz o export estático em `out/`, corrige os arquivos de prefetch e conta os arquivos. |
+| `npm run preview`                    | Serve a pasta `out/` localmente, como ficará em produção.                                                     |
+| `npm run search-index`               | Gera só o `public/search-index.json`.                                                                         |
+| `npx tsx scripts/import-extracao.ts` | Regera `src/data/generated/` e as imagens a partir de `extracao/wiki_data/` (ver abaixo).                     |
+| `npm run typecheck`                  | Checagem de tipos (`tsc --noEmit`).                                                                           |
+| `npm run lint`                       | ESLint (regras do Next + TypeScript).                                                                         |
+| `npm run format`                     | Formata o projeto com Prettier.                                                                               |
+| `npm run check`                      | Typecheck + lint + verificação de formatação. Rode antes de cada push.                                        |
+| `npm run contrast`                   | Valida o contraste WCAG AA de todos os tokens de cor, nos dois temas.                                         |
 
-No fim do build, `scripts/count-output.mjs` mostra quantos arquivos foram gerados. Ele avisa a partir de 10.000 arquivos e falha acima de 20.000 arquivos ou se algum arquivo passar de 25 MiB, que são os limites do plano gratuito da Cloudflare. O build atual gera cerca de 310 arquivos.
+No fim do build, `scripts/count-output.mjs` mostra quantos arquivos foram gerados. Ele avisa a partir de 10.000 arquivos e falha acima de 20.000 arquivos ou se algum arquivo passar de 25 MiB, que são os limites do plano gratuito da Cloudflare. O build atual gera cerca de 4.600 arquivos.
 
 ## Estrutura de pastas
 
@@ -40,7 +41,7 @@ src/
     globals.css              tokens de cor, tipografia e estilos de texto corrido
     (wiki)/                  seções internas (grupo de rotas, sem layout próprio)
       layout.tsx
-      cartas/  equipamentos/  equipamentos/sets/  bijuus/  runas/  itens/  guias/  a-confirmar/
+      cartas/  equipamentos/  equipamentos/sets/  bijuus/  runas/  itens/  pets/  guias/  a-confirmar/
   components/
     app-sidebar.tsx          barra lateral (bloco sidebar-08 do shadcn/ui, variante inset)
     nav-main.tsx             grupo com itens expansíveis (Catálogo)
@@ -51,7 +52,9 @@ src/
     wiki/                    infobox, raridade, “a confirmar”, tabelas TanStack, imagem, jutsus
     search/                  busca global (cmdk)
   content/guias/*.mdx        texto dos guias
-  data/*.ts                  dados mock tipados (só o repositório lê esta pasta)
+  data/*.ts                  dados vistos no jogo, escritos à mão (só o repositório lê esta pasta)
+  data/generated/*.ts        catálogo extraído do jogo, gerado por scripts/import-extracao.ts (não edite)
+  data/conflicts.ts          decisões quando o jogo e o catálogo divergem
   lib/
     repository/              camada de acesso aos dados (assíncrona)
     format.ts, metadata.ts, nav.ts, site.ts, slugify.ts, utils.ts
@@ -63,6 +66,12 @@ public/
 scripts/                     índice de busca, contagem de arquivos, correção de prefetch, contraste
 wrangler.jsonc               configuração do Worker de assets estáticos
 ```
+
+## Dados extraídos do jogo
+
+`extracao/wiki_data/` traz o catálogo extraído do APK (JSON) e as imagens. `npx tsx scripts/import-extracao.ts` lê esses arquivos e gera `src/data/generated/*.ts` e as imagens WebP em `public/img/` (só as que alguma página mostra). O script não sobrescreve imagens que não criou: as que ele gerou ficam listadas em `scripts/import-extracao.manifest.json`. `extracao/raw/`, `extracao/assets/` e `extracao/ic/` são arquivos brutos e não entram no Git.
+
+`src/lib/repository/merge.ts` junta as duas fontes. O valor visto no jogo tem prioridade e o catálogo completa o que falta. As divergências aparecem em `/a-confirmar/#conflitos`, e as exceções decididas à mão ficam em `src/data/conflicts.ts`. O mapeamento completo está em `docs/mapeamento-extracao.md`.
 
 ## Modelo de dados e regras não confirmadas
 
@@ -128,16 +137,16 @@ Para testar localmente: crie `.dev.vars` com `IP_SALT=qualquer-valor` (o arquivo
 
 Na versão 16.4 do Next, o export estático gera os arquivos de prefetch em pastas aninhadas quando o build roda no Windows, e o navegador recebe 404 ao buscá-los. `scripts/fix-segment-files.mjs` roda depois do build e renomeia esses arquivos para o nome esperado. No Linux, que é onde a Cloudflare faz o build, o script não faz nada. Quando o bug for corrigido no Next, o script pode ser removido.
 
-## Trocar os mocks por um banco de dados
+## Trocar os arquivos de dados por um banco de dados
 
 Nenhuma página importa `src/data`, e a regra `no-restricted-imports` do ESLint impede que isso aconteça. Todo acesso passa por `src/lib/repository/index.ts`, cujas funções já são assíncronas (`getCards(filters)`, `getCardBySlug(slug)`, `getEquipmentSets()`, `getGaps()`, `getSearchEntries()` e outras).
 
 Para migrar:
 
 1. Crie o schema no banco seguindo os tipos de `src/types/wiki.ts`. Campos opcionais continuam podendo ser nulos (= “a confirmar”).
-2. Reimplemente as funções do repositório consultando o banco e mantendo as mesmas assinaturas. Converta `null` em `undefined` e devolva `mock: false` nos registros verificados.
+2. Reimplemente as funções do repositório consultando o banco e mantendo as mesmas assinaturas. Converta `null` em `undefined`.
 3. Credenciais ficam em variáveis de build na Cloudflare, nunca no código.
-4. Apague `src/data/` quando não houver mais leitura dos mocks.
+4. Apague `src/data/` quando o repositório não ler mais os arquivos.
 
 Como o site é estático, **o banco é lido no build**: cada página é gerada a partir do banco no momento do deploy. Para publicar mudanças de dados, dispare um novo build. Na Cloudflare, crie um **Deploy Hook** em Settings → Builds e chame a URL dele quando o conteúdo mudar. Se no futuro for preciso leitura em tempo real, aí sim será necessário sair do export estático, e essa camada é o único ponto a mudar.
 
