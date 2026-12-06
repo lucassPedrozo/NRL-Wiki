@@ -19,8 +19,12 @@ function Cost({ cost, cardName }: { cost: UpgradeCost; cardName: string }) {
       </span>
     );
   }
-  const name = cost.itemSlug ? (
-    <Link href={`/itens/${cost.itemSlug}/`} className="text-primary hover:underline">
+  const href =
+    cost.kind === "material"
+      ? cost.cardSlug && `/cartas/${cost.cardSlug}/`
+      : cost.itemSlug && `/itens/${cost.itemSlug}/`;
+  const name = href ? (
+    <Link href={href} className="text-primary hover:underline">
       {cost.name}
     </Link>
   ) : (
@@ -32,6 +36,7 @@ function Cost({ cost, cardName }: { cost: UpgradeCost; cardName: string }) {
         <span className="tabular-nums">{cost.quantity.toLocaleString("pt-BR")}×</span>
       ) : null}
       {name}
+      {cost.kind === "material" && <span className="text-muted-foreground">(carta de material)</span>}
       {cost.quantity === undefined && (
         <>
           <span className="text-muted-foreground">quantidade</span> <Pending />

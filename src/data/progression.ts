@@ -3,6 +3,7 @@ import type { UpgradeStep } from "@/types/wiki";
 /**
  * Progressão de estrelas das cartas, igual para todas (informada pela comunidade em 13/11/2026).
  * Cópias da "carta igual" são cópias do mesmo personagem. Quantidades ausentes estão a confirmar.
+ * O Certificado de Nível é uma carta de material no catálogo do jogo (não um item).
  */
 export const progression: UpgradeStep[] = [
   {
@@ -28,7 +29,7 @@ export const progression: UpgradeStep[] = [
   {
     from: { stars: 4, plus: 2 },
     to: { stars: 5 },
-    costs: [{ kind: "item", name: "Certificado de Nível", itemSlug: "certificado-de-nivel" }],
+    costs: [{ kind: "material", name: "Certificado de Nível", cardSlug: "certificado-de-nivel" }],
   },
   {
     from: { stars: 5 },
