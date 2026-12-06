@@ -34,7 +34,7 @@ export default async function PetsPage() {
 
       <Section
         title="Pets de batalha"
-        description="As artes vêm dos arquivos do jogo e foram ligadas a cada pet comparando o desenho com o nome; a conferência na tela de pets do jogo está a confirmar."
+        description="As artes vêm dos arquivos do jogo; a ligação de cada arte ao pet foi conferida no Atlas de Bestas do jogo."
         hint="pet"
       >
         <Table aria-label="Pets de batalha">

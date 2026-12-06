@@ -12,9 +12,23 @@ export const catalogBijuus: Bijuu[] = [
     levelMax: 30,
     ataque: 623,
     furySkillCode: "Action_Kokuo",
+    furyAttack: {
+      name: "Tornado Cortante",
+      kind: "ativa",
+      description:
+        "Cria um poderoso tornado de vento que atinge todos os inimigos, causando 80% do ataque em cada um.",
+      code: "Action_Kokuo",
+    },
     furyMax: 100,
     furyPerAttack: 10,
     furyInitial: 10,
+    image: {
+      src: "/img/bijuus/shukaku.webp",
+      width: 272,
+      height: 316,
+      alt: "Arte de Shukaku",
+      fit: "contain",
+    },
     updatedAt: "2026-12-05",
   },
   {
@@ -26,6 +40,12 @@ export const catalogBijuus: Bijuu[] = [
     levelMax: 30,
     ataque: 685,
     furySkillCode: "Action_Matatabi",
+    furyAttack: {
+      name: "Esfera Espiral",
+      kind: "ativa",
+      description: "Uma explosão que acerta 3 alvos aleatórios, causando 100% do ataque em cada um.",
+      code: "Action_Matatabi",
+    },
     furyMax: 100,
     furyPerAttack: 10,
     furyInitial: 10,
@@ -81,6 +101,12 @@ export const catalogBijuus: Bijuu[] = [
     levelMax: 30,
     ataque: 650,
     furySkillCode: "Action_Matatabi",
+    furyAttack: {
+      name: "Esfera Espiral",
+      kind: "ativa",
+      description: "Uma explosão que acerta 3 alvos aleatórios, causando 100% do ataque em cada um.",
+      code: "Action_Matatabi",
+    },
     furyMax: 100,
     furyPerAttack: 10,
     furyInitial: 10,
@@ -136,6 +162,13 @@ export const catalogBijuus: Bijuu[] = [
     levelMax: 80,
     ataque: 879,
     furySkillCode: "Action_SonGoku",
+    furyAttack: {
+      name: "Fogos Espirais",
+      kind: "ativa",
+      description:
+        "Bolas de fogo moldadas para queimar os inimigos da linha de trás, causando 100% do ataque em cada um.",
+      code: "Action_SonGoku",
+    },
     furyMax: 100,
     furyPerAttack: 10,
     furyInitial: 25,
@@ -191,6 +224,13 @@ export const catalogBijuus: Bijuu[] = [
     levelMax: 80,
     ataque: 752,
     furySkillCode: "Action_Kokuo",
+    furyAttack: {
+      name: "Tornado Cortante",
+      kind: "ativa",
+      description:
+        "Cria um poderoso tornado de vento que atinge todos os inimigos, causando 80% do ataque em cada um.",
+      code: "Action_Kokuo",
+    },
     furyMax: 100,
     furyPerAttack: 10,
     furyInitial: 30,
@@ -246,9 +286,23 @@ export const catalogBijuus: Bijuu[] = [
     levelMax: 80,
     ataque: 854,
     furySkillCode: "ActionData_TreeHealCure",
+    furyAttack: {
+      name: "Essência Vital",
+      kind: "ativa",
+      description:
+        "Concentra o poder da vida nos 3 aliados com menor porcentagem de HP, curando 50% do ataque em cada um.",
+      code: "ActionData_TreeHealCure",
+    },
     furyMax: 70,
     furyPerAttack: 10,
     furyInitial: 25,
+    image: {
+      src: "/img/bijuus/saiken.webp",
+      width: 272,
+      height: 316,
+      alt: "Arte de Saiken",
+      fit: "contain",
+    },
     updatedAt: "2026-12-05",
   },
   {
@@ -260,6 +314,13 @@ export const catalogBijuus: Bijuu[] = [
     levelMax: 130,
     ataque: 1000,
     furySkillCode: "ActionData_AllHeal",
+    furyAttack: {
+      name: "Bênção Vital",
+      kind: "ativa",
+      description:
+        "Onde a energia flui, a esperança renasce. Libera uma onda de energia restauradora, curando todos os aliados em 50% do ataque e renovando suas forças no campo de … (o texto continua além do que a tela mostrou: a confirmar).",
+      code: "ActionData_AllHeal",
+    },
     furyMax: 70,
     furyPerAttack: 10,
     furyInitial: 50,
@@ -314,9 +375,22 @@ export const catalogBijuus: Bijuu[] = [
     levelMax: 130,
     ataque: 1223,
     furySkillCode: "ActionData_Gyuki",
+    furyAttack: {
+      name: "Onda Raivosa",
+      kind: "ativa",
+      description: "Libera uma onda gigante acertando todos os inimigos.",
+      code: "ActionData_Gyuki",
+    },
     furyMax: 100,
     furyPerAttack: 10,
     furyInitial: 50,
+    image: {
+      src: "/img/bijuus/gyuki.webp",
+      width: 272,
+      height: 316,
+      alt: "Arte de Gyuki",
+      fit: "contain",
+    },
     updatedAt: "2026-12-05",
   },
   {
@@ -328,6 +402,13 @@ export const catalogBijuus: Bijuu[] = [
     levelMax: 130,
     ataque: 1298,
     furySkillCode: "ActionData_Kurama",
+    furyAttack: {
+      name: "Shinra Tensei",
+      kind: "ativa",
+      description:
+        "Invoca um meteorito maciço que cobre todo o céu e cai na terra, causando 80% do ataque a todos os inimigos.",
+      code: "ActionData_Kurama",
+    },
     furyMax: 100,
     furyPerAttack: 10,
     furyInitial: 50,
@@ -365,6 +446,13 @@ export const catalogBijuus: Bijuu[] = [
         },
       ],
     },
+    image: {
+      src: "/img/bijuus/kurama.webp",
+      width: 272,
+      height: 316,
+      alt: "Arte de Kurama",
+      fit: "contain",
+    },
     updatedAt: "2026-12-05",
   },
   {
@@ -376,10 +464,24 @@ export const catalogBijuus: Bijuu[] = [
     levelMax: 180,
     ataque: 1500,
     furySkillCode: "ActionData_Juubi",
+    furyAttack: {
+      name: "Bijuudama",
+      kind: "ativa",
+      description:
+        "Concentra uma esfera de chakra e a arremessa sobre a formação inimiga; a explosão sacode o campo inteiro.",
+      code: "ActionData_Juubi",
+    },
     furyMax: 100,
     furyPerAttack: 10,
     furyInitial: 50,
     source: "Invocação Otsutsuki",
+    image: {
+      src: "/img/bijuus/juubi.webp",
+      width: 272,
+      height: 316,
+      alt: "Arte de Juubi",
+      fit: "contain",
+    },
     updatedAt: "2026-12-05",
   },
 ];

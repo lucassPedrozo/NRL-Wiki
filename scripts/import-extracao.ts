@@ -693,6 +693,58 @@ const catalogRunes: CatalogRune[] = [...runeGroups.entries()].map(([attribute, l
 /* Bijuus ------------------------------------------------------------------------------- */
 
 const BIJUUS_DATE = fileDate("bijuus.json");
+
+/**
+ * "Habilidade Ativa" de cada bijuu, lida na ficha do Atlas de Bestas do jogo em 06/12/2026 (captura
+ * de tela de cada bijuu, conferida à mão). O catálogo só traz o código (attackSkillId), sem texto.
+ * Todos mostram "Grito de Guerra: Ataque".
+ */
+const BIJUU_ACTIVE_SKILL: Record<string, { name: string; description: string }> = {
+  "8500": {
+    name: "Tornado Cortante",
+    description:
+      "Cria um poderoso tornado de vento que atinge todos os inimigos, causando 80% do ataque em cada um.",
+  },
+  "8501": {
+    name: "Esfera Espiral",
+    description: "Uma explosão que acerta 3 alvos aleatórios, causando 100% do ataque em cada um.",
+  },
+  "8502": {
+    name: "Esfera Espiral",
+    description: "Uma explosão que acerta 3 alvos aleatórios, causando 100% do ataque em cada um.",
+  },
+  "8503": {
+    name: "Fogos Espirais",
+    description:
+      "Bolas de fogo moldadas para queimar os inimigos da linha de trás, causando 100% do ataque em cada um.",
+  },
+  "8504": {
+    name: "Tornado Cortante",
+    description:
+      "Cria um poderoso tornado de vento que atinge todos os inimigos, causando 80% do ataque em cada um.",
+  },
+  "8505": {
+    name: "Essência Vital",
+    description:
+      "Concentra o poder da vida nos 3 aliados com menor porcentagem de HP, curando 50% do ataque em cada um.",
+  },
+  "8506": {
+    name: "Bênção Vital",
+    description:
+      "Onde a energia flui, a esperança renasce. Libera uma onda de energia restauradora, curando todos os aliados em 50% do ataque e renovando suas forças no campo de … (o texto continua além do que a tela mostrou: a confirmar).",
+  },
+  "8507": { name: "Onda Raivosa", description: "Libera uma onda gigante acertando todos os inimigos." },
+  "8508": {
+    name: "Shinra Tensei",
+    description:
+      "Invoca um meteorito maciço que cobre todo o céu e cai na terra, causando 80% do ataque a todos os inimigos.",
+  },
+  "8509": {
+    name: "Bijuudama",
+    description:
+      "Concentra uma esfera de chakra e a arremessa sobre a formação inimiga; a explosão sacode o campo inteiro.",
+  },
+};
 const bijuuList: Bijuu[] = [];
 for (const raw of bijuusRaw) {
   const slug = slugify(raw.name);
@@ -705,8 +757,12 @@ for (const raw of bijuusRaw) {
     jutsus: characterJutsus(unitRaw),
   };
   const art = imagesOf("bijuus", raw.id).find((row) => row.imagem === "arte_guilda");
-  const image = art
-    ? await convertImage(art.arquivo, `bijuus/${slug}.webp`, `Arte de ${raw.name}`, {
+  // Cinco bijuus não têm arte nos arquivos do jogo; o recorte da ficha do Atlas (06/12/2026) fica em
+  // imagens/bijuus/<id>_<nome>__atlas.png.
+  const atlasArt = `imagens/bijuus/${raw.id}_${raw.name.trim().replace(/ /g, "_")}__atlas.png`;
+  const artFile = art?.arquivo ?? (existsSync(path.join(SRC, atlasArt)) ? atlasArt : undefined);
+  const image = artFile
+    ? await convertImage(artFile, `bijuus/${slug}.webp`, `Arte de ${raw.name}`, {
         maxSize: 480,
         fit: "contain",
       })
@@ -720,6 +776,16 @@ for (const raw of bijuusRaw) {
     levelMax: raw.levelMax,
     ataque: raw.stats.baseAttack,
     furySkillCode: raw.attackSkillId,
+    ...(BIJUU_ACTIVE_SKILL[raw.id]
+      ? {
+          furyAttack: {
+            name: BIJUU_ACTIVE_SKILL[raw.id]!.name,
+            kind: "ativa" as const,
+            description: BIJUU_ACTIVE_SKILL[raw.id]!.description,
+            code: raw.attackSkillId,
+          },
+        }
+      : {}),
     furyMax: raw.fury.max,
     furyPerAttack: raw.fury.perAttack,
     furyInitial: raw.fury.initial,
