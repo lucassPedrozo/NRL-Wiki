@@ -18,6 +18,7 @@ import {
   getEquipmentSets,
   getGaps,
   getItems,
+  getPets,
   getRunes,
   getUpdates,
 } from "@/lib/repository";
@@ -61,13 +62,14 @@ const FIRST_STEPS = [
 const stagger = (index: number) => ({ "--i": index }) as CSSProperties;
 
 export default async function HomePage() {
-  const [cards, equipment, sets, bijuus, runes, items, updates, gaps] = await Promise.all([
+  const [cards, equipment, sets, bijuus, runes, items, pets, updates, gaps] = await Promise.all([
     getCards(),
     getEquipment(),
     getEquipmentSets(),
     getBijuus(),
     getRunes(),
     getItems(),
+    getPets(),
     getUpdates(5),
     getGaps(),
   ]);
@@ -87,7 +89,7 @@ export default async function HomePage() {
       href: "/equipamentos/",
       icon: "equipamentos",
       count: equipment.length,
-      text: "Peças que deixam suas cartas mais fortes. Cada carta usa até 3.",
+      text: "Armas, armaduras e bandanas: bônus, nomes por estrela e materiais de melhoria.",
     },
     {
       title: "Sets de equipamento",
@@ -115,7 +117,14 @@ export default async function HomePage() {
       href: "/itens/",
       icon: "itens",
       count: items.length,
-      text: "Materiais de evolução, moedas e consumíveis: para que servem e como obter.",
+      text: "Materiais de evolução, moedas, consumíveis e fragmentos: para que servem e como obter.",
+    },
+    {
+      title: "Pets",
+      href: "/pets/",
+      icon: "pets",
+      count: pets.length,
+      text: "Pets de batalha com velocidade e origem, e a tabela de promoção.",
     },
   ];
 

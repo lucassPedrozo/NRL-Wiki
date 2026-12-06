@@ -1,5 +1,5 @@
 import type { IconKey } from "@/lib/icons";
-import { getBijuus, getEquipmentSets, getGuides, getItems, getRunes } from "@/lib/repository";
+import { getBijuus, getEquipmentSets, getGuides, getRunes } from "@/lib/repository";
 import { AUTHOR, OFFICIAL_SITE } from "@/lib/site";
 
 export interface NavLink {
@@ -19,11 +19,10 @@ export interface NavData {
 
 /** Estrutura da barra lateral, montada no build a partir da camada de repositório. */
 export async function getNavData(): Promise<NavData> {
-  const [sets, bijuus, runes, items, guides] = await Promise.all([
+  const [sets, bijuus, runes, guides] = await Promise.all([
     getEquipmentSets(),
     getBijuus(),
     getRunes(),
-    getItems(),
     getGuides(),
   ]);
 
@@ -60,11 +59,16 @@ export async function getNavData(): Promise<NavData> {
         icon: "runas",
         items: runes.map((rune) => ({ title: rune.name, href: `/runas/${rune.slug}/` })),
       },
+      // Com centenas de itens, a barra lateral leva só à lista (a busca acha cada item).
+      { title: "Itens", href: "/itens/", icon: "itens" },
       {
-        title: "Itens",
-        href: "/itens/",
-        icon: "itens",
-        items: items.map((item) => ({ title: item.name, href: `/itens/${item.slug}/` })),
+        title: "Pets",
+        href: "/pets/",
+        icon: "pets",
+        items: [
+          { title: "Todos os pets", href: "/pets/" },
+          { title: "Promoção", href: "/pets/#promocao" },
+        ],
       },
     ],
     guides: guides.map((guide) => ({
